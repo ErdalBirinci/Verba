@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="popupTitle">Verba — translator</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="pop-head">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">›</span>
+        <div>
+          <h1 class="brand__title">Verba</h1>
+          <p class="brand__sub" data-i18n="popupSubtitle">Free AI translator</p>
+        </div>
+      </div>
+      <button
+        id="open-options"
+        class="icon-btn"
+        type="button"
+        title="Settings"
+        data-i18n-title="popupSettings"
+        aria-label="Open settings"
+        data-i18n-aria-label="popupSettingsAria"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="pop-main">
+      <div class="input-card">
+        <textarea
+          id="source"
+          rows="4"
+          maxlength="5000"
+          spellcheck="false"
+          placeholder="Type or paste text — or select a word on any page…"
+          data-i18n-placeholder="popupPlaceholder"
+          aria-label="Text to translate"
+          data-i18n-aria-label="popupSourceAria"
+        ></textarea>
+        <div class="input-foot">
+          <span id="counter" class="meta">0 / 5,000</span>
+          <div class="input-actions">
+            <button id="grab-selection" class="link" type="button" data-i18n="popupUseSelection">
+              Use page selection
+            </button>
+            <button id="clear" class="link" type="button" data-i18n="popupClear">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lang-row">
+        <select
+          id="source-lang"
+          class="select"
+          aria-label="Translate from"
+          data-i18n-aria-label="popupTranslateFrom"
+        ></select>
+        <span class="lang-arrow" aria-hidden="true">→</span>
+        <select
+          id="target-lang"
+          class="select"
+          aria-label="Translate into"
+          data-i18n-aria-label="popupTranslateInto"
+        ></select>
+      </div>
+
+      <div
+        id="engines"
+        class="engines"
+        role="radiogroup"
+        aria-label="Translation engine"
+        data-i18n-aria-label="popupEngineGroup"
+      ></div>
+
+      <div class="tone-row">
+        <label class="tone" for="tone">
+          <span data-i18n="popupTone">Tone</span>
+          <select
+            id="tone"
+            class="select select--sm"
+            title="Tone applies to the AI engine"
+            data-i18n-title="popupToneTitle"
+          ></select>
+        </label>
+        <span class="tone-links">
+          <button id="translate-page" class="link" type="button" data-i18n="popupTranslatePage">
+            Translate whole page
+          </button>
+        </span>
+      </div>
+
+      <button
+        id="translate"
+        class="btn btn--primary btn--block"
+        type="button"
+        data-i18n-html="popupTranslateButton"
+      >
+        Translate <kbd>Ctrl ↵</kbd>
+      </button>
+
+      <button id="open-document" class="btn btn--block file-row" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4" /><path d="m7.5 8.5 4.5-4.5 4.5 4.5" /><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+        </svg>
+        <span data-i18n="popupTranslateFile">Translate a file</span>
+        <span class="file-row__types" data-i18n="popupFileTypes">PDF · Word · Excel</span>
+      </button>
+
+      <p id="error" class="error" hidden></p>
+
+      <section id="result" class="result" hidden aria-live="polite">
+        <div class="result-head">
+          <span id="result-engine" class="badge"></span>
+          <span id="result-meta" class="meta"></span>
+        </div>
+        <p id="result-text" class="result-text" dir="auto"></p>
+        <div class="result-actions">
+          <button id="copy" class="btn btn--ghost btn--sm" type="button" data-i18n="popupCopy">Copy</button>
+          <button id="speak" class="btn btn--ghost btn--sm" type="button" data-i18n="popupListen">
+            Listen
+          </button>
+          <button id="to-input" class="btn btn--ghost btn--sm" type="button" data-i18n="popupUseAsInput">
+            Use as input
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pop-foot">
+      <span data-i18n-html="popupFootShortcut"
+        ><kbd>Alt</kbd> + <kbd>T</kbd> translates the selection on any page</span
+      >
+      <button id="settings-link" class="link" type="button" data-i18n="popupSettings">Settings</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

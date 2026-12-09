@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="welcomeTitle">Welcome to Verba</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="welcome.css" />
+  </head>
+  <body>
+    <main class="welcome">
+      <header class="welcome__head">
+        <span class="brand__mark" aria-hidden="true">›</span>
+        <div>
+          <p class="welcome__kicker" data-i18n="welcomeKicker">Installed</p>
+          <h1 data-i18n="welcomeHeadline">Translate anything you can select.</h1>
+          <p class="welcome__lede" data-i18n="welcomeLede">
+            Three small steps and you are done. No account, no subscription — and with the on-device engine the text
+            never leaves your computer.
+          </p>
+        </div>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <h2 data-i18n-html="welcomeStep1"><span>1</span> Pick the language you read in</h2>
+          <p data-i18n="welcomeStep1Body">Every translation lands here unless you choose another language in the popup.</p>
+          <select id="target" class="select" aria-label="Translate into" data-i18n-aria-label="cardTargetAria"></select>
+        </li>
+
+        <li class="step">
+          <h2 data-i18n-html="welcomeStep2"><span>2</span> Translate a word, a sentence or a page</h2>
+          <div class="chips">
+            <span class="chip" data-i18n-html="welcomeChipShortcut"><kbd>Alt</kbd> + <kbd>T</kbd> translates the selection</span>
+            <span class="chip" data-i18n-html="welcomeChipPage">Right-click → <em>Translate this page</em></span>
+            <span class="chip" data-i18n="welcomeChipToolbar">Toolbar icon opens the popup</span>
+          </div>
+        </li>
+
+        <li class="step">
+          <h2 data-i18n-html="welcomeStep3"><span>3</span> Hover to read faster</h2>
+          <p data-i18n="welcomeStep3Body">Hold the modifier and point at any word. No click, no selection.</p>
+          <label class="check">
+            <input id="hover" type="checkbox" />
+            <span data-i18n="welcomeHoverToggle">Hover to translate</span>
+          </label>
+          <div class="inline">
+            <span class="label" data-i18n="welcomeModifier">Modifier</span>
+            <select id="hover-modifier" class="select" aria-label="Hover modifier" data-i18n-aria-label="welcomeModifierAria">
+              <option value="auto" data-i18n="modifierAuto">Auto — Ctrl, or Option on Mac</option>
+              <option value="alt" data-i18n="modifierAlt">Alt / Option</option>
+              <option value="ctrl" data-i18n="modifierCtrl">Ctrl / Cmd</option>
+              <option value="shift" data-i18n="modifierShift">Shift</option>
+            </select>
+          </div>
+        </li>
+      </ol>
+
+      <footer class="welcome__foot">
+        <div class="welcome__actions">
+          <button id="open-options" class="btn" type="button" data-i18n="welcomeOpenSettings">Open settings</button>
+          <button id="close" class="btn btn--ghost" type="button" data-i18n="welcomeStart">Start browsing</button>
+        </div>
+        <p class="welcome__meta">
+          Verba 1.2.2 · <a id="privacy" href="#" target="_blank" rel="noreferrer">Privacy</a> · No account, no tracking.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="welcome.js"></script>
+  </body>
+</html>

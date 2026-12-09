@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verba — translate anything you can select</title>
+    <meta
+      name="description"
+      content="Verba is a free Chrome extension that translates any word, sentence, paragraph, PDF, Word or Excel file you open. On-device AI, a keyless free API, or your own AI key. 60+ languages, no account."
+    />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <nav class="nav" id="nav">
+      <div class="nav__inner">
+        <a class="logo" href="#top" aria-label="Verba home">
+          <img src="assets/logo.svg" alt="" width="30" height="30" />
+          <span>Verba</span>
+        </a>
+        <div class="nav__links">
+          <a href="#demo">Demo</a>
+          <a href="#features">Features</a>
+          <a href="#engines">Engines</a>
+          <a href="#install">Install</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a class="btn btn--primary btn--nav" href="download/verba-1.2.2.zip" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" /><path d="m6.5 10.5 5.5 5.5 5.5-5.5" /><path d="M4 20h16" />
+          </svg>
+          Add to Chrome
+        </a>
+      </div>
+    </nav>
+
+    <main id="top">
+      <header class="hero">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow" data-reveal>
+              <span class="pulse" aria-hidden="true"></span>
+              Free Chrome extension · no account · no tracking
+            </p>
+            <h1 data-reveal>
+              Translate <em>anything</em><br />
+              you can select.
+            </h1>
+            <p class="lede" data-reveal>
+              Verba sits quietly in your browser. Highlight a word, a sentence or a whole article and press
+              <kbd>Alt</kbd><kbd>T</kbd> — or hold <kbd>Ctrl</kbd> and point at a word. Your language comes back in a
+              breath, from Chrome's on-device AI when it can, from a free keyless API when it can't. PDF, Word and
+              Excel files open in a reader that translates the whole document.
+            </p>
+            <div class="cta" data-reveal>
+              <a class="btn btn--primary btn--lg" href="download/verba-1.2.2.zip" download>
+                Download for Chrome
+                <span class="btn__note">v1.2.2</span>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="#demo">Try it live</a>
+            </div>
+            <ul class="hero__meta" data-reveal>
+              <li><strong>60+</strong> languages</li>
+              <li><strong>3</strong> engines</li>
+              <li><strong>0</strong> sign-ups</li>
+            </ul>
+          </div>
+
+          <div class="hero__visual" data-reveal>
+            <div class="browser">
+              <div class="browser__bar">
+                <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser__url">theatlantic.com/ideas/rivers</span>
+                <span class="browser__ext" aria-hidden="true">
+                  <img src="assets/logo.svg" alt="" width="16" height="16" />
+                </span>
+              </div>
+              <div class="browser__body">
+                <p class="mock-kicker">Cities &amp; Water</p>
+                <p class="mock-title">What a river remembers</p>
+                <div class="mock-lines" aria-hidden="true">
+                  <span style="width: 96%"></span>
+                  <span style="width: 88%"></span>
+                  <span style="width: 72%"></span>
+                </div>
+                <p class="mock-text">
+                  <mark>The quietest part of the city is the river at dawn.</mark> No traffic, no queue, just water
+                  moving through the same stone it has touched for a thousand years.
+                </p>
+                <div class="mock-lines" aria-hidden="true">
+                  <span style="width: 92%"></span>
+                  <span style="width: 64%"></span>
+                </div>
+              </div>
+
+              <div class="mock-card">
+                <div class="mock-card__head">
+                  <span class="mock-brand">
+                    <img src="assets/logo.svg" alt="" width="18" height="18" />
+                    Verba
+                  </span>
+                  <span class="mock-chip">English → Türkçe</span>
+                </div>
+                <p class="mock-label">Selected text</p>
+                <p class="mock-source">The quietest part of the city is the river at dawn.</p>
+                <div class="mock-rule"></div>
+                <p class="mock-label">Translation</p>
+                <p class="mock-result">Şehrin en sessiz yeri, şafakta nehirdir.</p>
+                <div class="mock-card__foot">
+                  <span>On-device · 180 ms</span>
+                  <span class="mock-actions"><i>Copy</i><i>Listen</i></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-key" aria-hidden="true"><kbd>Alt</kbd><kbd>T</kbd></div>
+            <div class="float-pill" aria-hidden="true">60+ languages</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="marquee" aria-label="Languages Verba can translate">
+        <div class="marquee__track">
+          <span>Türkçe</span><span>English</span><span>Deutsch</span><span>日本語</span><span>Français</span>
+          <span>العربية</span><span>Español</span><span>한국어</span><span>Italiano</span><span>Русский</span>
+          <span>Português</span><span>हिन्दी</span><span>Nederlands</span><span>简体中文</span><span>Polski</span>
+          <span>فارسی</span><span>Svenska</span><span>Ελληνικά</span><span>Tiếng Việt</span><span>Українська</span>
+          <span>Türkçe</span><span>English</span><span>Deutsch</span><span>日本語</span><span>Français</span>
+          <span>العربية</span><span>Español</span><span>한국어</span><span>Italiano</span><span>Русский</span>
+          <span>Português</span><span>हिन्दी</span><span>Nederlands</span><span>简体中文</span><span>Polski</span>
+          <span>فارسی</span><span>Svenska</span><span>Ελληνικά</span><span>Tiếng Việt</span><span>Українська</span>
+        </div>
+      </div>
+
+      <section class="section demo" id="demo">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Live demo</p>
+          <h2>Try it without installing.</h2>
+          <p class="section__lede">
+            Same idea, same free engine. Type a sentence, pick a language, and watch it move. No key, no account.
+          </p>
+        </div>
+
+        <div class="demo__card" data-reveal>
+          <div class="demo__input">
+            <div class="demo__bar">
+              <span class="demo__label">Your text</span>
+              <span class="demo__count" id="demo-count">0 / 500</span>
+            </div>
+            <textarea
+              id="demo-text"
+              maxlength="500"
+              rows="6"
+              spellcheck="false"
+              aria-label="Text to translate"
+            >Şehrin en sessiz yeri, şafakta nehirdir.</textarea>
+            <div class="demo__examples" id="demo-examples">
+              <button type="button" data-text="Şehrin en sessiz yeri, şafakta nehirdir.">Turkish</button>
+              <button type="button" data-text="小さな選択が、毎日の読書を変える。">Japanese</button>
+              <button type="button" data-text="Bürokrasi, iyi tasarlanmış bir sistemin görünmez olmasıdır. Onu hissettiğin an, tasarım bitmiştir.">A paragraph</button>
+            </div>
+            <div class="demo__controls">
+              <label class="demo__target">
+                <span>Into</span>
+                <select id="demo-target" aria-label="Translate into">
+                  <option value="en">English</option>
+                  <option value="tr">Türkçe</option>
+                  <option value="de">Deutsch</option>
+                  <option value="fr">Français</option>
+                  <option value="es">Español</option>
+                  <option value="it">Italiano</option>
+                  <option value="ar">العربية</option>
+                  <option value="ja">日本語</option>
+                </select>
+              </label>
+              <button class="btn btn--primary" type="button" id="demo-go">
+                Translate
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h13" /><path d="m13 6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="demo__output" id="demo-output" aria-live="polite">
+            <div class="demo__bar">
+              <span class="demo__label">Translation</span>
+              <button class="demo__copy" type="button" id="demo-copy" hidden>Copy</button>
+            </div>
+            <div class="demo__idle" id="demo-idle">
+              <span class="demo__glyph" aria-hidden="true">››</span>
+              <p>Your translation will appear here.</p>
+              <span class="demo__hint">Powered by MyMemory, with a Google fallback</span>
+            </div>
+            <div class="demo__result" id="demo-result" hidden>
+              <p class="demo__detected" id="demo-detected"></p>
+              <p class="demo__text" id="demo-text-out" dir="auto"></p>
+              <p class="demo__error" id="demo-error" hidden></p>
+            </div>
+            <div class="demo__loading" id="demo-loading" hidden aria-hidden="true">
+              <i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+        <p class="demo__foot" data-reveal>
+          This demo is capped at 500 characters; the extension takes 5,000 at a time and never sends anything you
+          didn't select.
+        </p>
+      </section>
+
+      <section class="section features" id="features">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Built for readers</p>
+          <h2>One shortcut between you and every language.</h2>
+          <p class="section__lede">
+            No copy-paste loop, no second tab, no sign-in wall. Just your text, in your language, where you are.
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="card card--wide" data-reveal>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7V5h9v2" /><path d="M8.5 5v14" /><path d="M6 19h5" />
+                <path d="M14 12h6" /><path d="m17.5 9 3 3-3 3" />
+              </svg>
+            </div>
+            <h3>Select. Press. Done.</h3>
+            <p>
+              A small pill appears next to any text you highlight. Prefer keys? <kbd>Alt</kbd><kbd>T</kbd> works
+              everywhere. Rather not move your hand? Right-click and choose Verba.
+            </p>
+            <div class="card__visual keys">
+              <span class="key">Alt</span><span class="plus">+</span><span class="key">T</span>
+              <span class="keys__note">works on any page</span>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v4" /><path d="M12 17v4" /><path d="M3 12h4" /><path d="M17 12h4" />
+                <circle cx="12" cy="12" r="4.2" />
+              </svg>
+            </div>
+            <h3>Three engines, chosen for you</h3>
+            <p>
+              Auto starts with Chrome's on-device translator, falls back to the free API, and steps aside when you
+              bring your own AI key. You can pin any engine in one click.
+            </p>
+            <div class="card__visual engines-mini">
+              <span>On-device</span><span>Free API</span><span>AI key</span>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3.5 18.5 13l-5.6 1.1 2.7 5.3-2.4 1.2-2.7-5.3L6 19.6z" />
+              </svg>
+            </div>
+            <h3>Hover a word</h3>
+            <p>
+              Hold Ctrl — Option on a Mac — and point at any word. A small tooltip translates it in place. No
+              selection, no click, no lost reading rhythm.
+            </p>
+            <div class="card__visual keys">
+              <span class="key">Ctrl</span><span class="keys__note">+ hover any word</span>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="2.5" /><path d="M8 8h8" /><path d="M8 12h8" /><path d="M8 16h5" />
+              </svg>
+            </div>
+            <h3>Translate the whole page</h3>
+            <p>
+              Right-click and choose “Translate this page”. Verba rewrites the visible text in place and leaves a
+              small bar to stop halfway or restore the original with one click.
+            </p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 4.5h6.5a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H5z" /><path d="M19 4.5h-3.5a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2H19z" /><path d="M8 8h2.5" /><path d="M8 11.5h2.5" />
+              </svg>
+            </div>
+            <h3>Glossary and memory</h3>
+            <p>
+              Pin your own terms so “prompt” always becomes “istem”, and let the local memory answer repeats
+              instantly. Glossary, tone and preferences sync — your API keys stay put.
+            </p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10v4h3l4 3V7L7 10H4Z" /><path d="M15 9a4 4 0 0 1 0 6" /><path d="M18 6.5a8 8 0 0 1 0 11" />
+              </svg>
+            </div>
+            <h3>Speaks it back</h3>
+            <p>Listen with your system voices, copy with one click, or push the translation back into the input box to iterate.</p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6c0-1 1.3-2 3-2h10c1.7 0 3 1 3 2v7c0 1-1.3 2-3 2H9l-5 4V6Z" />
+                <path d="M8.5 9h7" /><path d="M8.5 11.5h4" />
+              </svg>
+            </div>
+            <h3>Reads both directions</h3>
+            <p>60+ languages, from Turkish and Arabic to Japanese, Korean and both Chinese scripts. Right-to-left output is handled properly.</p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="3" /><path d="M9 9h6v6H9z" />
+              </svg>
+            </div>
+            <h3>Never breaks a page</h3>
+            <p>The card lives in a closed shadow root with its own styles. No leaking fonts, no jumping layouts, no fighting with the site.</p>
+          </article>
+
+          <article class="card card--wide" data-reveal>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3.5h7l5 5v12H6z" /><path d="M13 3.5v5h5" /><path d="M9 13h6" /><path d="M9 16.5h4" />
+              </svg>
+            </div>
+            <h3>Documents get their own reader</h3>
+            <p>
+              Open a PDF link, a Word file or an Excel sheet and Verba takes over from Chrome's viewer. Translate the
+              whole document page by page with a running count, keep headings and tables where they are, switch
+              between the layout and text views, then bring the original back with one click.
+            </p>
+          </article>
+
+          <article class="card card--privacy" data-reveal>
+            <div class="card__privacy">
+              <div class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4.5" y="10" width="15" height="10" rx="2.5" /><path d="M8 10V7.5a4 4 0 0 1 8 0V10" />
+                </svg>
+              </div>
+              <h3>Your reading is nobody's business.</h3>
+              <p>
+                No analytics, no accounts, no Verba servers. On-device mode never sends a character anywhere. The
+                free API receives only the text you selected, and your AI key talks straight to the provider you chose.
+              </p>
+            </div>
+            <ul class="privacy-points">
+              <li><span aria-hidden="true">✓</span> Works offline after a language pack downloads</li>
+              <li><span aria-hidden="true">✓</span> Keys stored locally in your browser profile</li>
+              <li><span aria-hidden="true">✓</span> No telemetry, not even a ping</li>
+              <li><span aria-hidden="true">✓</span> Preferences sync across Chrome profiles; API keys never leave this device</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section engines" id="engines">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Three engines</p>
+          <h2>Free to start. Yours to tune.</h2>
+          <p class="section__lede">
+            Most translators make you pick a subscription. Verba gives you three ways to be understood, and lets
+            the machine choose the cheapest good one.
+          </p>
+        </div>
+
+        <div class="engine-grid">
+          <article class="engine-card" data-reveal>
+            <div class="engine-card__top">
+              <span class="engine-card__num">01</span>
+              <span class="tag tag--violet">Private by default</span>
+            </div>
+            <h3>On-device</h3>
+            <p>Chrome's built-in Translator API runs the model on your computer. Fast, free, and entirely offline once the language pack is cached.</p>
+            <ul>
+              <li>Nothing leaves your device</li>
+              <li>No key, no quota, no account</li>
+              <li>Chrome 138+ with built-in AI enabled</li>
+            </ul>
+            <p class="engine-card__when">Choose it when the text is sensitive.</p>
+          </article>
+
+          <article class="engine-card engine-card--focus" data-reveal>
+            <div class="engine-card__top">
+              <span class="engine-card__num">02</span>
+              <span class="tag tag--cyan">No key needed</span>
+            </div>
+            <h3>Free API</h3>
+            <p>MyMemory's public translation API. It works the moment you install Verba, with no setup and a free daily allowance that covers normal reading.</p>
+            <ul>
+              <li>Zero configuration</li>
+              <li>Automatic language detection</li>
+              <li>Long text split into safe chunks</li>
+            </ul>
+            <p class="engine-card__when">This is the default fallback for everyone.</p>
+          </article>
+
+          <article class="engine-card" data-reveal>
+            <div class="engine-card__top">
+              <span class="engine-card__num">03</span>
+              <span class="tag tag--lime">Bring your own key</span>
+            </div>
+            <h3>AI model</h3>
+            <p>Plug in a free-tier key from Groq, Google AI Studio or OpenRouter. Big models handle idioms, tone and long paragraphs noticeably better.</p>
+            <ul>
+              <li>Streaming replies with a tone picker</li>
+              <li>Your glossary is applied inside the prompt</li>
+              <li>Model override, and keys stay on your device</li>
+            </ul>
+            <p class="engine-card__when">Choose it for nuance and messy prose.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section install" id="install">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Install</p>
+          <h2>About forty seconds, start to translation.</h2>
+          <p class="section__lede">
+            Verba is a Manifest V3 extension, delivered as a zip while it waits for its store listing.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li data-reveal>
+            <span class="step__num">1</span>
+            <h3>Download and unzip</h3>
+            <p>Grab the zip below and unpack it anywhere you keep small tools. The folder contains the whole extension.</p>
+            <a class="step__link" href="download/verba-1.2.2.zip" download>verba-1.2.2.zip ↓</a>
+          </li>
+          <li data-reveal>
+            <span class="step__num">2</span>
+            <h3>Load it unpacked</h3>
+            <p>Open <code>chrome://extensions</code>, turn on Developer mode, click Load unpacked and pick the folder you just unzipped.</p>
+            <button class="step__copy" type="button" data-copy="chrome://extensions">Copy chrome://extensions</button>
+          </li>
+          <li data-reveal>
+            <span class="step__num">3</span>
+            <h3>Pin it and forget it</h3>
+            <p>Pin Verba to the toolbar, set your language once, then select text anywhere and press <kbd>Alt</kbd><kbd>T</kbd>.</p>
+            <span class="step__link step__link--muted">Then just read</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section privacy-band">
+        <div class="privacy-band__panel" data-reveal>
+          <div>
+            <p class="eyebrow">Privacy</p>
+            <h2 class="privacy-band__title">A translator should not need to know who you are.</h2>
+          </div>
+          <div class="privacy-band__points">
+            <p><strong>On-device mode</strong> processes text locally and never opens a connection.</p>
+            <p><strong>Free API mode</strong> sends only your selected text to MyMemory, nothing about you.</p>
+            <p><strong>AI mode</strong> sends the request directly to the provider whose key you entered.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2>Honest answers.</h2>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <details>
+            <summary>Is Verba really free?</summary>
+            <p>
+              The extension is free and there is no paid tier. On-device translation costs nothing, the free API is
+              limited by its daily quota, and AI mode runs on your own provider key — which can also be a free tier.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need an API key?</summary>
+            <p>
+              No. Install it, pick a language and translate. A key is only needed if you want the AI engine, where
+              you can use a free Groq, Gemini or OpenRouter key.
+            </p>
+          </details>
+          <details>
+            <summary>Where does my text go?</summary>
+            <p>
+              Only to the engine doing the translation. On-device keeps it on your machine. The free API receives the
+              selected text in a single request. AI mode sends it to the provider you configured. There is no Verba
+              backend and no analytics.
+            </p>
+          </details>
+          <details>
+            <summary>Does it work on every page?</summary>
+            <p>
+              On normal http and https pages, yes. Chrome blocks extensions from injecting into <code>chrome://</code>
+              pages, the Chrome Web Store and some built-in PDF viewers. On those, use the popup instead.
+            </p>
+          </details>
+          <details>
+            <summary>Why is on-device sometimes unavailable?</summary>
+            <p>
+              It needs a recent Chrome with built-in AI turned on and a compatible language pair. When it isn't there,
+              Verba quietly falls back to the free API so you still get your translation.
+            </p>
+          </details>
+          <details>
+            <summary>How does hover translation work?</summary>
+            <p>
+              Hold Ctrl (Option on a Mac) and point at a word. After about a third of a second a tooltip appears with
+              the translation and the engine that produced it. You can pick a different modifier, or turn hover off
+              entirely, in Settings.
+            </p>
+          </details>
+          <details>
+            <summary>Can Verba translate a whole page?</summary>
+            <p>
+              Yes. Right-click the page and choose “Translate this page”, or use the button in the popup. It translates
+              up to 30 visible text blocks in place, keeps inline markup like links intact, and leaves a bar with Stop
+              and Restore. Pages that require a login, <code>chrome://</code> pages and Chrome's own PDF viewer are off
+              limits to every extension — PDFs open in Verba's reader instead.
+            </p>
+          </details>
+          <details>
+            <summary>Can Verba translate a PDF, Word or Excel file?</summary>
+            <p>
+              Yes. A PDF link opens in Verba's own reader, built on pdf.js, where “Translate document” works through
+              the pages one at a time and keeps a progress count. Word (.docx) and Excel (.xlsx) files open in the
+              same reader: use “Translate a file” in the popup, drop the file on the reader page, or right-click a
+              document link and choose “Read this document in Verba”. Headings, paragraphs, tables and cells are
+              translated in place, and “Show original” brings the source back. Layout and text views are both there,
+              and “Open in Chrome” hands a PDF to the browser's viewer for printing or saving. Two gaps: a scan
+              without selectable text needs OCR, which is not part of Verba yet, and the old binary .doc and .xls
+              formats are refused — save those as .docx or .xlsx first.
+            </p>
+          </details>
+          <details>
+            <summary>What do the glossary and memory do?</summary>
+            <p>
+              The glossary pins preferred terms — the AI engine receives them directly, and the other engines get a
+              best-effort fix afterwards. Translation memory keeps recent results on your device so repeated text is
+              instant and consistent. You can clear it any time in Settings.
+            </p>
+          </details>
+          <details>
+            <summary>Do my settings follow me to another computer?</summary>
+            <p>
+              Preferences do, through Chrome's synced storage, when you are signed in to the same profile. API keys are
+              deliberately kept local and never synced.
+            </p>
+          </details>
+          <details>
+            <summary>Can I change the shortcut or the language?</summary>
+            <p>
+              Yes. The language picker lives in the popup and the settings page. Keyboard shortcuts are managed at
+              <code>chrome://extensions/shortcuts</code>; the default is Alt + T.
+            </p>
+          </details>
+          <details>
+            <summary>How many languages are supported?</summary>
+            <p>
+              More than sixty, including Turkish, Arabic, Persian, Hebrew, Hindi, Japanese, Korean, simplified and
+              traditional Chinese, and most European languages. The full list is in the popup.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section final">
+        <div class="final__panel" data-reveal>
+          <div class="final__glow" aria-hidden="true"></div>
+          <p class="eyebrow">Ready when you are</p>
+          <h2>Make the whole web readable.</h2>
+          <p class="final__lede">
+            One shortcut between you and every language on the internet. No account, no subscription, no catch.
+          </p>
+          <div class="cta cta--center">
+            <a class="btn btn--primary btn--lg" href="download/verba-1.2.2.zip" download>
+              Download Verba for Chrome
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#install">See install steps</a>
+          </div>
+          <p class="final__note">Manifest V3 · Chrome 116+ · v1.2.2 · free forever</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a class="logo" href="#top">
+            <img src="assets/logo.svg" alt="" width="26" height="26" />
+            <span>Verba</span>
+          </a>
+          <p>A free, local-first translation layer for Chrome.</p>
+        </div>
+        <div class="footer__links">
+          <a href="#demo">Demo</a>
+          <a href="#features">Features</a>
+          <a href="#engines">Engines</a>
+          <a href="#install">Install</a>
+          <a href="#faq">FAQ</a>
+          <a href="privacy.html">Privacy</a>
+        </div>
+      </div>
+      <div class="footer__fine">
+        <span>Built with Manifest V3. No account required.</span>
+        <span>English → Türkçe, and everywhere in between.</span>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

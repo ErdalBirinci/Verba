@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="panelTitle">Verba history</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="panel-head">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">›</span>
+        <div>
+          <h1 class="brand__title">Verba</h1>
+          <p class="brand__sub" data-i18n="panelSubtitle">Recent translations on this device</p>
+        </div>
+      </div>
+      <button id="clear" class="btn btn--sm" type="button" data-i18n="panelClear">Clear</button>
+    </header>
+
+    <p id="empty" class="panel-empty" data-i18n-html="panelEmpty">
+      Nothing saved yet. Turn on <strong>Keep a local history</strong> in Settings, then translate something.
+    </p>
+
+    <ol id="list" class="entries"></ol>
+
+    <footer class="panel-foot">
+      <button id="settings" class="btn btn--sm" type="button" data-i18n="panelOpenSettings">Open settings</button>
+      <span class="meta" data-i18n="panelStored">Stored locally · never synced</span>
+    </footer>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

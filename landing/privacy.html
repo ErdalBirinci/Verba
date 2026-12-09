@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy — Verba</title>
+    <meta
+      name="description"
+      content="What Verba stores, what it sends, and to whom. No accounts, no analytics, no Verba server."
+    />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <nav class="nav is-scrolled">
+      <div class="nav__inner">
+        <a class="logo" href="index.html" aria-label="Verba home">
+          <img src="assets/logo.svg" alt="" width="30" height="30" />
+          <span>Verba</span>
+        </a>
+        <div class="nav__links">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="index.html#install">Install</a>
+        </div>
+        <a class="btn btn--primary btn--nav" href="index.html#install">Back to Verba</a>
+      </div>
+    </nav>
+
+    <main class="legal">
+      <p class="eyebrow">Privacy</p>
+      <h1>Verba does not collect your data.</h1>
+      <p class="legal__lede">
+        There is no Verba account, no analytics service and no Verba server. This page lists exactly what leaves your
+        browser, and when.
+      </p>
+      <p class="legal__meta">Last updated: December 2026 · applies to Verba 1.2 for Chrome</p>
+
+      <h2>What stays on your device</h2>
+      <p>
+        Your settings, glossary, tone, interface preferences and translation memory live in your browser profile. They
+        are never uploaded to us. Translation memory is a local cache of recent results that you can clear at any time
+        from Settings.
+      </p>
+      <p>
+        Preferences — target language, engine, tone, glossary, toggles and your AI model choice — are stored with
+        Chrome's synced storage when you are signed in, so they follow you to another computer. API keys are
+        deliberately excluded from sync and stay on the device where you entered them.
+      </p>
+
+      <h2>What is sent, and to whom</h2>
+      <ul>
+        <li>
+          <strong>On-device engine.</strong> Text is processed by Chrome's built-in translation model on your computer.
+          Chrome may download a language pack from Google the first time you use a language pair; that download contains
+          no text of yours. Verba itself opens no connection in this mode.
+        </li>
+        <li>
+          <strong>Free API engine.</strong> The text you selected — or the word you hovered, or the page blocks you asked
+          to translate — is sent over HTTPS to MyMemory (<code>api.mymemory.translated.net</code>). MyMemory's own
+          privacy terms apply to that request. Verba sends no identifiers, no cookies and nothing about the page.
+        </li>
+        <li>
+          <strong>AI engine.</strong> Your text is sent directly to the provider whose key you entered — Groq, Google
+          Gemini or OpenRouter — together with your API key. It never passes through a Verba service. Each provider's
+          privacy terms apply.
+        </li>
+      </ul>
+      <p>
+        <strong>Documents.</strong> A PDF, Word (.docx) or Excel (.xlsx) file opened in Verba's reader is read on your
+        computer. The file is never uploaded anywhere; only the text you ask to translate goes to the engine you chose,
+        exactly like a selection on a page.
+      </p>
+
+      <h2>What we never do</h2>
+      <ul>
+        <li>No account, email address or profile is required or collected.</li>
+        <li>No analytics, telemetry, crash reporting, advertising or fingerprinting.</li>
+        <li>No browsing history is read, stored or transmitted.</li>
+        <li>No translation is stored on a server; the extension has no backend at all.</li>
+      </ul>
+
+      <h2>Permissions and why</h2>
+      <ul>
+        <li><strong>storage</strong> — save your settings, glossary and local translation memory.</li>
+        <li><strong>contextMenus</strong> — add the “Translate” items to the right-click menu.</li>
+        <li><strong>activeTab</strong> — read the current selection only when you invoke Verba.</li>
+        <li><strong>scripting</strong> — inject the in-page card on tabs that were already open when you installed it.</li>
+        <li>
+          <strong>sidePanel</strong> — show the optional history panel, which lists your own recent translations and
+          stays on your device.
+        </li>
+        <li>
+          <strong>webNavigation</strong> — notice a tab that opens a PDF so Verba can show it in its own reader. No
+          browsing history is recorded.
+        </li>
+        <li>
+          <strong>Site access (http/https)</strong> — the content script draws the translate pill and result card. It
+          reads a selection or a hovered word only after you act; it does not collect page content on its own.
+        </li>
+        <li>
+          <strong>Host access</strong> — limited to the four translation endpoints listed above, so Verba can call them
+          from the background worker.
+        </li>
+      </ul>
+
+      <h2>Children and sensitive data</h2>
+      <p>
+        Verba is a general-purpose reading tool and is not directed at children under 13. Because the free and AI
+        engines are third-party services, do not run text through them that you would not send to that provider. Use
+        on-device mode for anything you would rather keep on your machine.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If a future version changes what leaves the browser, this page will be updated before that version ships, and
+        the change will be listed in the extension's release notes.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy can go to the support tab of the Chrome Web Store listing for Verba. There is no
+        mailing list and no marketing email, so there is nothing to unsubscribe from.
+      </p>
+
+      <p class="legal__back"><a href="index.html">← Back to Verba</a></p>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a class="logo" href="index.html">
+            <img src="assets/logo.svg" alt="" width="26" height="26" />
+            <span>Verba</span>
+          </a>
+          <p>A free, local-first translation layer for Chrome.</p>
+        </div>
+        <div class="footer__links">
+          <a href="index.html#demo">Demo</a>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#install">Install</a>
+          <a href="privacy.html">Privacy</a>
+        </div>
+      </div>
+      <div class="footer__fine">
+        <span>No account, no tracking, no Verba server.</span>
+        <span>68 languages · 3 engines</span>
+      </div>
+    </footer>
+  </body>
+</html>

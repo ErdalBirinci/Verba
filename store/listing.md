@@ -1,0 +1,185 @@
+# Verba — Chrome Web Store submission sheet
+
+Everything the store asks for, written out so the upload is copy-paste. Publishing itself needs the
+owner's Chrome Web Store developer account, so it is the one item in the roadmap that cannot be done
+from this workspace.
+
+## Basics
+
+- **Name:** Verba — Free AI Translator
+- **Short description (132 max):** Translate a selection, hovered word, page, PDF, Word or Excel file with free AI engines. On-device, keyless API or your own key.
+- **Category:** Productivity → Tools
+- **Language:** English
+- **Version:** 1.2.2
+- **Package:** `landing/download/verba-1.2.2.zip` (manifest at the zip root)
+- **Icon:** `extension/icons/icon128.png`
+- **Homepage:** https://verba-615pwy.freebuff.site/
+- **Privacy policy URL:** https://verba-615pwy.freebuff.site/privacy
+
+## Detailed description
+
+Verba is a free translation layer for Chrome. It does not need an account, a subscription or a key.
+
+**Three engines, one shortcut**
+
+- **On-device** — Chrome's built-in Translator API runs the model on your computer. Fast, free and offline
+  once the language pack is cached. Nothing leaves the device.
+- **Free API** — MyMemory's public translation API works immediately, with no setup. Auto falls back to it
+  when on-device is not available.
+- **AI model** — add a free-tier key from Groq, Google Gemini or OpenRouter for context-aware translation
+  with tone control, glossary terms and streamed replies.
+
+**Ways to translate**
+
+- Select text and click the pill, press Alt + T, or use the right-click menu.
+- Hold Ctrl (Option on Mac) and hover a word for an in-place tooltip.
+- Translate a whole page in place, with Stop and Restore.
+- Open a PDF link and read it in Verba's own reader: translate the document page by page with a progress count,
+  switch between layout and text, restore the original, or hand it back to Chrome's viewer.
+- Read a Word (.docx) or Excel (.xlsx) file in the same reader: open it from the popup, drop it on the page, or
+  use the link menu. Paragraphs, headings, tables and cells are translated in place, with Restore.
+- Replace a single paragraph or just the selected phrase without touching the rest of the page.
+- Paste into the popup for 5,000 characters at a time.
+
+**Read it your way**
+
+- Replace mode rewrites the page; bilingual mode keeps the original and shows the translation underneath.
+- Per-site rules: translate a site automatically when it opens, or never touch it.
+- New content in endless feeds is translated as it arrives, up to a per-page limit that pauses and offers to continue.
+- An optional local history panel keeps your last 100 translations with one-click copy.
+- Keyboard shortcuts for the page (Alt+Shift+T) and the panel (Alt+Shift+V), plus glossary import/export.
+
+**Built for reading**
+
+68 languages with automatic detection and right-to-left output. Copy, listen with system voices, and
+send a result back into the input to iterate. A glossary pins your preferred terms; local translation
+memory makes repeats instant. Preferences sync between signed-in Chrome profiles, while API keys stay on
+the device.
+
+Whole-page mode sends AI translations in batches, so a page costs a fraction of the requests. If a free
+daily limit or a missing key stops the run, the page bar offers the engine that can finish the job and
+continues from the block where it stopped. A first-run tour covers the shortcut, the right-click menu and
+hover; Settings can copy a short diagnostics block for bug reports.
+
+**Private by design**
+
+No account, no analytics, no telemetry, no Verba server. Only the text you choose is sent, and only to
+the engine you chose.
+
+## Permission justifications
+
+| Permission | Justification |
+| --- | --- |
+| `storage` | Save target language, engine, tone, glossary, toggles and the local translation memory. |
+| `contextMenus` | Provide the "Translate selection" and "Translate this page" menu items. |
+| `activeTab` | Read the current selection only when the user invokes Verba from the popup or a shortcut. |
+| `scripting` | Inject the in-page card into tabs that were already open at install time. |
+| `sidePanel` | Optional history panel listing the user's own recent translations, only when local history is enabled. |
+| `webNavigation` | Notice when a tab navigates to a PDF and reopen it in Verba's own reader, which is the only way an extension can translate a PDF. No browsing history is stored. |
+| Host: `api.mymemory.translated.net` | The keyless free translation engine. |
+| Host: `api.groq.com`, `generativelanguage.googleapis.com`, `openrouter.ai` | Optional AI engines; requests are made only after the user adds a key. |
+| Content script on `http/https` | Draw the translate pill and result card; reads text only after a user action. |
+
+## Data usage answers
+
+- Does the extension collect personally identifiable information? **No.**
+- Health, financial, authentication, personal communications, location, web history? **No.**
+- Does it sell or transfer data to third parties? **No.** Selected text is transmitted to the translation
+  provider the user chooses, solely to perform the translation.
+- Is data used for creditworthiness or lending? **No.**
+- Remote code? **No.** All code ships inside the package.
+
+## Screenshot plan (1280×800)
+
+Chrome Web Store takes at most five, so this is the running order and one frame stays in reserve for the
+landing page or a later store update. Each frame comes from the unpacked extension in Chrome 158 at 1280×800,
+device pixel ratio 1; the paths point at the files on disk.
+
+1. Hero: the result card over an article, target Turkish, the translated paragraph in place and the action
+   row on its own line under the meta line — `store/screenshots/01-hero-card.png`. `node tools/screenshots.mjs
+   card` re-takes it.
+2. Word document in Verba's reader: headings, paragraphs and a table taken from a real .docx and translated
+   in place, with "Document translated" in the top bar — `store/screenshots/06-document-reader.png`. `node
+   tools/screenshots.mjs document` re-takes it; the file comes from `tools/doc-fixtures.mjs`
+   (quarterly-report.docx) and goes in through the reader's own "Open file" picker.
+3. PDF in Verba's own reader: the Usenix sample paper (css4.pub/2015/usenix/example.pdf) translated end to
+   end, with "Document translated" in the status line, "Show original" and the "Open file" button in the
+   top bar — `store/screenshots/04-pdf-viewer.png`. `node tools/screenshots.mjs pdf --engine ondevice --ext
+   <unpacked verba-1.2.2.zip>` re-takes it from the package that ships. (The "Translating" counter only
+   shows while the run is going and the restore button appears once it ends, so a frame holds one or the
+   other.)
+4. Whole-page translation in progress, the bar counting through the article's own paragraphs, caught at
+   10 / 17 with the first paragraphs already Turkish — `store/screenshots/03-page-translation.png`. `node
+   tools/screenshots.mjs page` takes just this frame (danluu.com/teach-debugging, light theme); the frame is
+   written as soon as ten blocks are done, because one late block of the article has no on-device model.
+5. Popup with a translated result, the engine and tone pickers, and the full-width "Translate a file" row
+   (PDF · Word · Excel) under the Translate button — `store/screenshots/05-popup.png`. `node
+   tools/screenshots.mjs popup` re-takes it. The result comes from the free API or the on-device engine, not
+   a streamed AI reply, because the AI engine needs the owner's key.
+
+CWS gets 01, 06, 04, 03 and 05 in that order: the document reader comes second because it is the 1.2.0
+feature.
+
+In reserve: the hover tooltip on a single word with Ctrl held (`store/screenshots/02-hover-tooltip.png`),
+settings with glossary rows and per-site rules, the side panel with the local history list.
+
+MyMemory's free daily allowance was spent while these frames were taken, so 01, 03, 04, 05 and 06 come from
+Chrome's on-device engine (`node tools/screenshots.mjs card page pdf popup document --engine ondevice`). The UI
+is the same; only the engine label in the card's meta line differs. Without the flag the script uses the free API
+again.
+
+All five frames show the 1.2.2 UI. 01, 03, 05 and 06 were taken from `extension/`, which is the source of the
+package; 04 was re-taken from the unpacked `verba-1.2.2.zip`, so the reader frame comes from the build that
+ships. Any frame can be taken from the package the same way: `node tools/screenshots.mjs card page pdf popup
+document --ext <unpacked verba-1.2.2.zip> --engine ondevice` reads that folder instead of `extension/`.
+
+Capture these after loading the unpacked extension, on a real content page or a public PDF, with the browser at
+1280×800 and device pixel ratio 1. Store screenshots must show the real UI.
+
+## Small promo tile (440×280)
+
+Logo mark on the indigo→cyan gradient, wordmark "Verba", tagline "Read the world in your language." Keep
+the mark inside the safe area; no screenshots in this tile.
+
+## Submission checklist
+
+1. Create a Chrome Web Store developer account and pay the one-time US$5 fee.
+2. Verify the contact email and enable 2FA on the publisher account.
+3. Hosting is done: `landing/` runs on Freebuff Sites at https://verba-615pwy.freebuff.site/ with the
+   policy at https://verba-615pwy.freebuff.site/privacy. Redeploy with `sites_deploy` after site edits.
+4. Zip the contents of `extension/` so `manifest.json` sits at the zip root —
+   `powershell -File tools/package.ps1` does this.
+5. Upload, paste the description, attach the five screenshots, add the privacy URL.
+6. Fill the permission justifications above; reviewers reject vague answers.
+7. Submit for review. Expect a few days; a policy rejection comes with a specific reason to fix.
+8. After approval, replace the zip download with the store link on the landing page.
+
+## Release notes for 1.2.2
+
+The file reader is easier to find: the popup has a full-width "Translate a file" button under Translate, marked
+with the file types it takes (PDF · Word · Excel). It opens the reader, where the file can also be dropped on the
+page.
+
+## Release notes for 1.2.1
+
+Small update to the document reader: "Open file" is a real button now, so it can be reached with Tab and opened
+with Enter or Space. Mouse and touch work as before, and the look is unchanged.
+
+## Release notes for 1.2.0
+
+Verba now reads Word and Excel files as well as PDFs. Open a .docx or .xlsx with the popup's new "Translate a
+file" button, drop the file on the reader page, or right-click a document link and choose "Read this document
+in Verba". Headings, paragraphs, tables and cells are taken from the file itself and translated in place, with
+Show original to put the source text back; numbers and dates are left alone. Old .doc and .xls files get a clear
+message, and the readers ship inside the package with no new dependency. The reader page also accepts a PDF from
+the disk, and its Layout/Text switch now appears only when a PDF is open.
+
+## Release notes for 1.1.0
+
+Hover-to-translate with a configurable modifier, whole-page translation with restore, glossary terms,
+local translation memory, tone control, streamed AI replies, and synced preferences (API keys stay local).
+Page mode batches AI requests and can switch engines mid-run; bilingual mode keeps the original text;
+per-site auto/never rules; selected phrases and whole paragraphs can be replaced in place; new content
+in infinite feeds is translated as it arrives, capped per page so a feed cannot translate forever, with a one-click continue; PDF links open in Verba's own reader, where the whole document can be translated page by
+page with progress and restored in one click; an opt-in local history panel, glossary import/export,
+page and panel shortcuts, language-pack download progress and copyable diagnostics round out the release.

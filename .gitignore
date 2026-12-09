@@ -1,0 +1,9 @@
+# Local Chrome debug output
+chrome.log
+dump.html
+
+# Freebuff Desktop bookkeeping
+.freebuff/
+
+# Node
+node_modules/

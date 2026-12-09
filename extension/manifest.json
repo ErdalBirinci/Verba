@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "short_name": "Verba",
+  "version": "1.2.2",
+  "description": "__MSG_extDescription__",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "contextMenus", "activeTab", "scripting", "sidePanel", "webNavigation"],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "https://api.mymemory.translated.net/*",
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://openrouter.ai/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": [
+        "src/lib/stream.js",
+        "src/lib/i18n.js",
+        "src/content/base.js",
+        "src/content/page.js",
+        "src/content/hover.js",
+        "src/content/card.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "translate-selection": {
+      "suggested_key": { "default": "Alt+T" },
+      "description": "__MSG_cmdSelection__"
+    },
+    "translate-page": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "__MSG_cmdPage__"
+    },
+    "open-panel": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "__MSG_cmdPanel__"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

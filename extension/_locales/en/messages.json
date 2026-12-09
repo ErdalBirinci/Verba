@@ -1,0 +1,814 @@
+{
+  "extName": {
+    "message": "Verba — Free AI Translator"
+  },
+  "extDescription": {
+    "message": "Free AI translator: select, hover or translate whole pages on-device or with a keyless API. Glossary, tone and sync."
+  },
+  "actionTitle": {
+    "message": "Verba — translate"
+  },
+  "cmdSelection": {
+    "message": "Translate the selected text"
+  },
+  "cmdPage": {
+    "message": "Translate the whole page"
+  },
+  "cmdPanel": {
+    "message": "Open the Verba side panel"
+  },
+  "menuSelection": {
+    "message": "Translate “$SELECTION$” with Verba",
+    "placeholders": {
+      "SELECTION": { "content": "$1" }
+    }
+  },
+  "menuPage": {
+    "message": "Translate this page with Verba"
+  },
+  "menuDocument": {
+    "message": "Read this document in Verba"
+  },
+  "errorGeneric": {
+    "message": "Translation failed. Try another engine."
+  },
+  "engineAutoLabel": {
+    "message": "Auto"
+  },
+  "engineAutoBlurb": {
+    "message": "Use on-device AI when Chrome supports it, otherwise the free API."
+  },
+  "engineOnDeviceLabel": {
+    "message": "On-device"
+  },
+  "engineOnDeviceBlurb": {
+    "message": "Chrome's built-in AI translator. Nothing leaves your device."
+  },
+  "engineFreeApiLabel": {
+    "message": "Free API"
+  },
+  "engineFreeApiBlurb": {
+    "message": "MyMemory's free translation API. No key, no account."
+  },
+  "engineAiLabel": {
+    "message": "AI model"
+  },
+  "engineAiBlurb": {
+    "message": "Your own Groq, Gemini or OpenRouter key. Tone and glossary aware."
+  },
+  "toneNeutral": {
+    "message": "Neutral"
+  },
+  "toneFormal": {
+    "message": "Formal"
+  },
+  "toneCasual": {
+    "message": "Casual"
+  },
+  "toneTechnical": {
+    "message": "Technical"
+  },
+  "providerGroqNote": {
+    "message": "Free tier, extremely fast inference."
+  },
+  "providerGeminiNote": {
+    "message": "Free tier from Google AI Studio."
+  },
+  "providerOpenRouterNote": {
+    "message": "Many models, including free ones ending in :free."
+  },
+  "languageAuto": {
+    "message": "Detect language"
+  },
+  "popupTitle": {
+    "message": "Verba — translator"
+  },
+  "popupSubtitle": {
+    "message": "Free AI translator"
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "popupSettingsAria": {
+    "message": "Open settings"
+  },
+  "popupPlaceholder": {
+    "message": "Type or paste text — or select a word on any page…"
+  },
+  "popupSourceAria": {
+    "message": "Text to translate"
+  },
+  "popupUseSelection": {
+    "message": "Use page selection"
+  },
+  "popupClear": {
+    "message": "Clear"
+  },
+  "popupTranslateFrom": {
+    "message": "Translate from"
+  },
+  "popupTranslateInto": {
+    "message": "Translate into"
+  },
+  "popupEngineGroup": {
+    "message": "Translation engine"
+  },
+  "popupTone": {
+    "message": "Tone"
+  },
+  "popupToneTitle": {
+    "message": "Tone applies to the AI engine"
+  },
+  "popupTranslatePage": {
+    "message": "Translate whole page"
+  },
+  "popupTranslateFile": {
+    "message": "Translate a file"
+  },
+  "popupFileTypes": {
+    "message": "PDF · Word · Excel"
+  },
+  "popupTranslateButton": {
+    "message": "Translate <kbd>Ctrl ↵</kbd>"
+  },
+  "popupCopy": {
+    "message": "Copy"
+  },
+  "popupListen": {
+    "message": "Listen"
+  },
+  "popupUseAsInput": {
+    "message": "Use as input"
+  },
+  "popupFootShortcut": {
+    "message": "<kbd>Alt</kbd> + <kbd>T</kbd> translates the selection on any page"
+  },
+  "popupCounter": {
+    "message": "$COUNT$ / 5,000",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "popupTranslating": {
+    "message": "Translating…"
+  },
+  "popupWorking": {
+    "message": "Working"
+  },
+  "popupStreaming": {
+    "message": "Streaming"
+  },
+  "popupAddKey": {
+    "message": "Add an API key"
+  },
+  "popupCopied": {
+    "message": "Copied"
+  },
+  "popupErrorGeneric": {
+    "message": "Translation failed. Try another engine in Settings."
+  },
+  "popupClipboardError": {
+    "message": "Could not access the clipboard."
+  },
+  "popupNoSelection": {
+    "message": "Nothing is selected on this page. Select some text, then try again."
+  },
+  "popupPageBlocked": {
+    "message": "Chrome does not allow reading this page. Open a normal website and try again."
+  },
+  "popupInjectionBlocked": {
+    "message": "Chrome does not allow Verba on this page. Open a normal website and try again."
+  },
+  "popupNoTab": {
+    "message": "No active tab"
+  },
+  "popupMetaFrom": {
+    "message": "from $LANG$",
+    "placeholders": {
+      "LANG": { "content": "$1" }
+    }
+  },
+  "popupMetaCached": {
+    "message": "cached"
+  },
+  "popupMetaMemory": {
+    "message": "memory"
+  },
+  "popupMetaSameLanguage": {
+    "message": "already in this language"
+  },
+  "panelTitle": {
+    "message": "Verba history"
+  },
+  "panelSubtitle": {
+    "message": "Recent translations on this device"
+  },
+  "panelClear": {
+    "message": "Clear"
+  },
+  "panelEmpty": {
+    "message": "Nothing saved yet. Turn on <strong>Keep a local history</strong> in Settings, then translate something."
+  },
+  "panelOpenSettings": {
+    "message": "Open settings"
+  },
+  "panelStored": {
+    "message": "Stored locally · never synced"
+  },
+  "panelCopy": {
+    "message": "Copy"
+  },
+  "panelCopied": {
+    "message": "Copied"
+  },
+  "panelCopyBlocked": {
+    "message": "Blocked"
+  },
+  "welcomeTitle": {
+    "message": "Welcome to Verba"
+  },
+  "welcomeKicker": {
+    "message": "Installed"
+  },
+  "welcomeHeadline": {
+    "message": "Translate anything you can select."
+  },
+  "welcomeLede": {
+    "message": "Three small steps and you are done. No account, no subscription — and with the on-device engine the text never leaves your computer."
+  },
+  "welcomeStep1": {
+    "message": "<span>1</span> Pick the language you read in"
+  },
+  "welcomeStep1Body": {
+    "message": "Every translation lands here unless you choose another language in the popup."
+  },
+  "welcomeStep2": {
+    "message": "<span>2</span> Translate a word, a sentence or a page"
+  },
+  "welcomeChipShortcut": {
+    "message": "<kbd>Alt</kbd> + <kbd>T</kbd> translates the selection"
+  },
+  "welcomeChipPage": {
+    "message": "Right-click → <em>Translate this page</em>"
+  },
+  "welcomeChipToolbar": {
+    "message": "Toolbar icon opens the popup"
+  },
+  "welcomeStep3": {
+    "message": "<span>3</span> Hover to read faster"
+  },
+  "welcomeStep3Body": {
+    "message": "Hold the modifier and point at any word. No click, no selection."
+  },
+  "welcomeHoverToggle": {
+    "message": "Hover to translate"
+  },
+  "welcomeModifier": {
+    "message": "Modifier"
+  },
+  "welcomeModifierAria": {
+    "message": "Hover modifier"
+  },
+  "modifierAuto": {
+    "message": "Auto — Ctrl, or Option on Mac"
+  },
+  "modifierAlt": {
+    "message": "Alt / Option"
+  },
+  "modifierCtrl": {
+    "message": "Ctrl / Cmd"
+  },
+  "modifierShift": {
+    "message": "Shift"
+  },
+  "modifierOff": {
+    "message": "Off"
+  },
+  "welcomeOpenSettings": {
+    "message": "Open settings"
+  },
+  "welcomeStart": {
+    "message": "Start browsing"
+  },
+  "welcomeMeta": {
+    "message": "Verba $VERSION$ · <a id=\"privacy\" href=\"#\" target=\"_blank\" rel=\"noreferrer\">Privacy</a> · No account, no tracking.",
+    "placeholders": {
+      "VERSION": { "content": "$1" }
+    }
+  },
+  "optionsTitle": {
+    "message": "Verba — settings"
+  },
+  "optionsHeading": {
+    "message": "Verba settings"
+  },
+  "optionsSubtitle": {
+    "message": "Free AI translation, tuned to how you read"
+  },
+  "optionsSaved": {
+    "message": "Saved"
+  },
+  "optionsSaving": {
+    "message": "Saving…"
+  },
+  "optionsError": {
+    "message": "Error"
+  },
+  "optionsDefaultsTitle": {
+    "message": "Translation defaults"
+  },
+  "optionsDefaultsNote": {
+    "message": "These apply to the popup, the in-page card, hover and the keyboard shortcut."
+  },
+  "optionsTarget": {
+    "message": "Translate into"
+  },
+  "optionsTargetAria": {
+    "message": "Default target language"
+  },
+  "optionsTone": {
+    "message": "Tone (AI engine)"
+  },
+  "optionsToneAria": {
+    "message": "Default tone"
+  },
+  "optionsEngine": {
+    "message": "Default engine"
+  },
+  "optionsBehaviourTitle": {
+    "message": "Behaviour"
+  },
+  "optionsBehaviourNote": {
+    "message": "Small choices that make the extension feel native to your workflow."
+  },
+  "optionsFloatingTitle": {
+    "message": "Show the translate pill on selection"
+  },
+  "optionsFloatingNote": {
+    "message": "A small button appears next to any text you select. Turn it off if you prefer the shortcut only."
+  },
+  "optionsDoubleTitle": {
+    "message": "Translate on double-click"
+  },
+  "optionsDoubleNote": {
+    "message": "Double-click a single word to translate it right away. Best for language learners."
+  },
+  "optionsSpeakTitle": {
+    "message": "Read translations aloud"
+  },
+  "optionsSpeakNote": {
+    "message": "Uses your system voices to speak the result as soon as it arrives."
+  },
+  "optionsHoverNote": {
+    "message": "Hold a modifier key and point at a word to see its translation in place. No click, no selection."
+  },
+  "optionsPageTranslation": {
+    "message": "Page translation"
+  },
+  "optionsPageAria": {
+    "message": "Page translation mode"
+  },
+  "optionsPageReplace": {
+    "message": "Replace the page text"
+  },
+  "optionsPageBilingual": {
+    "message": "Show translations underneath"
+  },
+  "optionsSitesTitle": {
+    "message": "Sites"
+  },
+  "optionsSitesNote": {
+    "message": "One hostname per line. “Always” translates a page as soon as it opens; “never” leaves it untouched."
+  },
+  "optionsSitesAlways": {
+    "message": "Always translate"
+  },
+  "optionsSitesNever": {
+    "message": "Never translate"
+  },
+  "optionsSitesFootnote": {
+    "message": "Subdomains of a listed host are included, and “www.” is optional."
+  },
+  "optionsGlossaryTitle": {
+    "message": "Glossary"
+  },
+  "optionsGlossaryNote": {
+    "message": "Pin the terms that matter. The AI engine receives them directly; on-device and free API translations get a best-effort fix afterwards."
+  },
+  "optionsGlossaryAdd": {
+    "message": "Add term"
+  },
+  "optionsGlossaryExport": {
+    "message": "Export JSON"
+  },
+  "optionsGlossaryImport": {
+    "message": "Import JSON"
+  },
+  "optionsGlossaryCount": {
+    "message": "$COUNT$ / $MAX$ terms",
+    "placeholders": {
+      "COUNT": { "content": "$1" },
+      "MAX": { "content": "$2" }
+    }
+  },
+  "optionsGlossaryLimit": {
+    "message": "Limit reached — $MAX$ terms",
+    "placeholders": {
+      "MAX": { "content": "$1" }
+    }
+  },
+  "optionsGlossaryExample": {
+    "message": "Example: <strong>prompt → istem</strong>, <strong>API → API</strong>. Matching is case-insensitive and whole-word. Synonyms work best when the source term is a noun or a fixed phrase."
+  },
+  "optionsSourceTerm": {
+    "message": "Source term"
+  },
+  "optionsPreferredTranslation": {
+    "message": "Preferred translation"
+  },
+  "optionsRemoveTerm": {
+    "message": "Remove term"
+  },
+  "optionsAiTitle": {
+    "message": "AI model"
+  },
+  "optionsAiNote": {
+    "message": "Optional. Add a free-tier key to translate with a general AI model instead of a classic translation engine. Tone, glossary and streaming all shine here."
+  },
+  "optionsProviderAria": {
+    "message": "AI provider"
+  },
+  "optionsApiKey": {
+    "message": "API key"
+  },
+  "optionsApiKeyPlaceholder": {
+    "message": "Paste your key"
+  },
+  "optionsRevealAria": {
+    "message": "Show or hide API key"
+  },
+  "optionsShow": {
+    "message": "Show"
+  },
+  "optionsHide": {
+    "message": "Hide"
+  },
+  "optionsModel": {
+    "message": "Model override"
+  },
+  "optionsTest": {
+    "message": "Test connection"
+  },
+  "optionsTesting": {
+    "message": "Testing…"
+  },
+  "optionsTestSending": {
+    "message": "Sending a sample sentence to the provider…"
+  },
+  "optionsTestWorks": {
+    "message": "Works. “$TEXT$” ($ENGINE$, $MS$ ms)",
+    "placeholders": {
+      "TEXT": { "content": "$1" },
+      "ENGINE": { "content": "$2" },
+      "MS": { "content": "$3" }
+    }
+  },
+  "optionsTestRejected": {
+    "message": "The provider rejected the request."
+  },
+  "optionsKeyLink": {
+    "message": "Get a free $PROVIDER$ key →",
+    "placeholders": {
+      "PROVIDER": { "content": "$1" }
+    }
+  },
+  "optionsAiPrivacy": {
+    "message": "Your key is stored locally in this browser profile and sent only to the provider you choose. Nothing is shared with Verba — there is no Verba server. Free tiers change often; check the provider's limits."
+  },
+  "optionsMemoryTitle": {
+    "message": "Memory and sync"
+  },
+  "optionsMemoryNote": {
+    "message": "Verba remembers translations on this device, and your preferences follow you between signed-in Chrome profiles."
+  },
+  "optionsMemoryCountOne": {
+    "message": "1 saved translation on this device"
+  },
+  "optionsMemoryCount": {
+    "message": "$COUNT$ saved translations on this device",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "optionsRememberTitle": {
+    "message": "Keep a local history"
+  },
+  "optionsRememberNote": {
+    "message": "Stores your last 100 translations on this device only. Off by default."
+  },
+  "optionsClearMemory": {
+    "message": "Clear translation memory"
+  },
+  "optionsOpenPanel": {
+    "message": "Open history panel"
+  },
+  "optionsSyncMeta": {
+    "message": "Preferences sync; API keys never leave this device."
+  },
+  "optionsShortcutsTitle": {
+    "message": "Shortcuts and engine status"
+  },
+  "optionsShortcutsNote": {
+    "message": "Every way to translate, plus what the current browser can do on its own."
+  },
+  "optionsShortcutSelection": {
+    "message": "Translate the selection"
+  },
+  "optionsShortcutHover": {
+    "message": "Hover a word (modifier held)"
+  },
+  "optionsShortcutPage": {
+    "message": "Translate a whole page"
+  },
+  "optionsShortcutPanel": {
+    "message": "Open the history panel"
+  },
+  "optionsShortcutPopup": {
+    "message": "Open the popup"
+  },
+  "optionsToolbarIcon": {
+    "message": "Toolbar icon"
+  },
+  "optionsOnDeviceChecking": {
+    "message": "Checking Chrome's on-device translator…"
+  },
+  "optionsOnDeviceYes": {
+    "message": "Chrome's on-device translator is available. Auto picks it first, so nothing leaves your device."
+  },
+  "optionsOnDeviceNo": {
+    "message": "On-device translation is not available in this Chrome build. Auto falls back to the free API — no key needed."
+  },
+  "optionsChangeShortcut": {
+    "message": "Change keyboard shortcut"
+  },
+  "optionsDiagnostics": {
+    "message": "Copy diagnostics"
+  },
+  "optionsReset": {
+    "message": "Reset settings"
+  },
+  "optionsDiagnosticsNote": {
+    "message": "Diagnostics copy your version, engine and language choices into a short block you can paste into a bug report. No text you translated is included."
+  },
+  "optionsFooter": {
+    "message": "Verba $VERSION$ · No account, no tracking, no Verba server.",
+    "placeholders": {
+      "VERSION": { "content": "$1" }
+    }
+  },
+  "optionsFooterMeta": {
+    "message": "68 languages · 3 engines"
+  },
+  "optionsImported": {
+    "message": "Imported $COUNT$ terms",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "optionsInvalidGlossary": {
+    "message": "Invalid glossary file"
+  },
+  "optionsMemoryCleared": {
+    "message": "Memory cleared"
+  },
+  "optionsDiagnosticsCopied": {
+    "message": "Diagnostics copied"
+  },
+  "optionsCopyBlocked": {
+    "message": "Copy blocked"
+  },
+  "optionsCopied": {
+    "message": "Copied"
+  },
+  "optionsResetConfirm": {
+    "message": "Reset every Verba setting, including saved API keys and your glossary?"
+  },
+  "cardSelected": {
+    "message": "Selected text"
+  },
+  "cardNoSelection": {
+    "message": "Select text on this page, then press Alt+T."
+  },
+  "cardAria": {
+    "message": "Verba translation"
+  },
+  "pillAria": {
+    "message": "Translate selection with Verba"
+  },
+  "pillTranslate": {
+    "message": "Translate"
+  },
+  "cardClose": {
+    "message": "Close"
+  },
+  "cardTargetAria": {
+    "message": "Translate into"
+  },
+  "cardReplaceSelection": {
+    "message": "Replace selection"
+  },
+  "cardReplaceParagraph": {
+    "message": "Replace paragraph"
+  },
+  "cardCopy": {
+    "message": "Copy"
+  },
+  "cardListen": {
+    "message": "Listen"
+  },
+  "cardSettings": {
+    "message": "Settings"
+  },
+  "cardEmpty": {
+    "message": "Select a word or a paragraph to translate it, or use Alt+T anytime."
+  },
+  "cardWorking": {
+    "message": "Working…"
+  },
+  "cardTranslating": {
+    "message": "Translating"
+  },
+  "cardNotTranslated": {
+    "message": "Not translated"
+  },
+  "cardUseFreeApi": {
+    "message": "Use the free API"
+  },
+  "cardDownloading": {
+    "message": "Downloading language pack · $PERCENT$%",
+    "placeholders": {
+      "PERCENT": { "content": "$1" }
+    }
+  },
+  "cardStreaming": {
+    "message": "Streaming…"
+  },
+  "cardCopied": {
+    "message": "Copied"
+  },
+  "cardCached": {
+    "message": "cached"
+  },
+  "cardOnDeviceUnavailable": {
+    "message": "on-device unavailable"
+  },
+  "cardMetaFrom": {
+    "message": "from $LANG$",
+    "placeholders": {
+      "LANG": { "content": "$1" }
+    }
+  },
+  "cardMetaSameLanguage": {
+    "message": "already in this language"
+  },
+  "tipText": {
+    "message": "Hold <kbd>Ctrl</kbd> and point at any word to translate it — no selection needed."
+  },
+  "tipClose": {
+    "message": "Got it"
+  },
+  "viewerTitle": {
+    "message": "Verba documents"
+  },
+  "viewerLayout": {
+    "message": "Layout"
+  },
+  "viewerText": {
+    "message": "Text"
+  },
+  "viewerTranslate": {
+    "message": "Translate document"
+  },
+  "viewerRestore": {
+    "message": "Show original"
+  },
+  "viewerOpen": {
+    "message": "Open in Chrome"
+  },
+  "viewerOpenFile": {
+    "message": "Open file"
+  },
+  "viewerDrop": {
+    "message": "Drop a PDF, Word (.docx) or Excel (.xlsx) file here, or use Open file."
+  },
+  "viewerUnsupported": {
+    "message": "Verba reads PDF, Word (.docx) and Excel (.xlsx) files."
+  },
+  "viewerLegacyFile": {
+    "message": "Old .doc and .xls files can not be read. Save the file as .docx or .xlsx first."
+  },
+  "viewerLoading": {
+    "message": "Loading document…"
+  },
+  "viewerPage": {
+    "message": "Page $NUMBER$",
+    "placeholders": {
+      "NUMBER": { "content": "$1" }
+    }
+  },
+  "viewerTranslating": {
+    "message": "Translating $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": { "content": "$1" },
+      "TOTAL": { "content": "$2" }
+    }
+  },
+  "viewerDone": {
+    "message": "Document translated"
+  },
+  "viewerStopped": {
+    "message": "Stopped"
+  },
+  "viewerFailed": {
+    "message": "The document could not be fetched. Sign in to the site, or open the file from your disk."
+  },
+  "viewerNoFile": {
+    "message": "No document was given."
+  },
+  "viewerNoText": {
+    "message": "This document has no selectable text — it may be a scan. OCR is not part of Verba yet."
+  },
+  "pageStop": {
+    "message": "Stop"
+  },
+  "pageRestore": {
+    "message": "Restore"
+  },
+  "pageContinue": {
+    "message": "Continue"
+  },
+  "pageTranslating": {
+    "message": "Translating page"
+  },
+  "pageNoText": {
+    "message": "No translatable text on this page"
+  },
+  "pageDone": {
+    "message": "Page translated"
+  },
+  "pageDoneSkipped": {
+    "message": "Page translated · $COUNT$ block(s) skipped",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "pageStopped": {
+    "message": "Stopped · $COUNT$ block(s) translated",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "pageRestored": {
+    "message": "Original text restored"
+  },
+  "pageSelectionInPlace": {
+    "message": "Selection translated in place"
+  },
+  "pageParagraphInPlace": {
+    "message": "Paragraph translated in place"
+  },
+  "pagePaused": {
+    "message": "New content paused · $COUNT$ of $BUDGET$ extra block(s) used",
+    "placeholders": {
+      "COUNT": { "content": "$1" },
+      "BUDGET": { "content": "$2" }
+    }
+  },
+  "pageSwitchEngine": {
+    "message": "Use $ENGINE$",
+    "placeholders": {
+      "ENGINE": { "content": "$1" }
+    }
+  },
+  "pageErrorMissingKey": {
+    "message": "No API key for the AI model. Switch to Free API, or add a key in Settings."
+  },
+  "pageErrorAuth": {
+    "message": "Your AI key was rejected. Check it in Settings, or switch to Free API."
+  },
+  "pageErrorQuota": {
+    "message": "Free daily limit is used up. Switch to On-device, or add an AI key in Settings."
+  },
+  "pageErrorRateLimit": {
+    "message": "AI rate limit reached. Switch to Free API, or wait a minute and try again."
+  },
+  "pageErrorOnDevice": {
+    "message": "On-device translation is not available here. Switch to Free API in Settings."
+  },
+  "pageReplaceBlocked": {
+    "message": "Restore the page translation before replacing a single paragraph."
+  },
+  "pageTooLong": {
+    "message": "That block is too long to replace. Select a shorter paragraph."
+  }
+}

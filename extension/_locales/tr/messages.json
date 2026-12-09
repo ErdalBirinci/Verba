@@ -1,0 +1,814 @@
+{
+  "extName": {
+    "message": "Verba — Ücretsiz Yapay Zekâ Çevirmeni"
+  },
+  "extDescription": {
+    "message": "Ücretsiz yapay zekâ çevirmeni: seçimi, fareyle üzerine gelinen sözcükleri veya tüm sayfayı cihaz üzerinde ya da anahtarsız bir API ile çevirin. Sözlük, ton ve eşitleme."
+  },
+  "actionTitle": {
+    "message": "Verba — çevir"
+  },
+  "cmdSelection": {
+    "message": "Seçili metni çevir"
+  },
+  "cmdPage": {
+    "message": "Tüm sayfayı çevir"
+  },
+  "cmdPanel": {
+    "message": "Verba yan panelini aç"
+  },
+  "menuSelection": {
+    "message": "“$SELECTION$” metnini Verba ile çevir",
+    "placeholders": {
+      "SELECTION": { "content": "$1" }
+    }
+  },
+  "menuPage": {
+    "message": "Bu sayfayı Verba ile çevir"
+  },
+  "menuDocument": {
+    "message": "Bu belgeyi Verba'da oku"
+  },
+  "errorGeneric": {
+    "message": "Çeviri başarısız oldu. Başka bir motor deneyin."
+  },
+  "engineAutoLabel": {
+    "message": "Otomatik"
+  },
+  "engineAutoBlurb": {
+    "message": "Chrome destekliyorsa cihaz üzerindeki yapay zekâyı, desteklemiyorsa ücretsiz API'yi kullanır."
+  },
+  "engineOnDeviceLabel": {
+    "message": "Cihaz üzerinde"
+  },
+  "engineOnDeviceBlurb": {
+    "message": "Chrome'un yerleşik yapay zekâ çevirmeni. Metin cihazınızdan çıkmaz."
+  },
+  "engineFreeApiLabel": {
+    "message": "Ücretsiz API"
+  },
+  "engineFreeApiBlurb": {
+    "message": "MyMemory'nin ücretsiz çeviri API'si. Anahtar ve hesap gerekmez."
+  },
+  "engineAiLabel": {
+    "message": "Yapay zekâ modeli"
+  },
+  "engineAiBlurb": {
+    "message": "Kendi Groq, Gemini veya OpenRouter anahtarınız. Ton ve sözlük desteklidir."
+  },
+  "toneNeutral": {
+    "message": "Nötr"
+  },
+  "toneFormal": {
+    "message": "Resmî"
+  },
+  "toneCasual": {
+    "message": "Günlük"
+  },
+  "toneTechnical": {
+    "message": "Teknik"
+  },
+  "providerGroqNote": {
+    "message": "Ücretsiz katman, son derece hızlı çıkarım."
+  },
+  "providerGeminiNote": {
+    "message": "Google AI Studio'dan ücretsiz katman."
+  },
+  "providerOpenRouterNote": {
+    "message": ":free ile biten ücretsiz modeller dahil birçok model."
+  },
+  "languageAuto": {
+    "message": "Dili algıla"
+  },
+  "popupTitle": {
+    "message": "Verba — çevirmen"
+  },
+  "popupSubtitle": {
+    "message": "Ücretsiz yapay zekâ çevirmeni"
+  },
+  "popupSettings": {
+    "message": "Ayarlar"
+  },
+  "popupSettingsAria": {
+    "message": "Ayarları aç"
+  },
+  "popupPlaceholder": {
+    "message": "Metin yazın veya yapıştırın — ya da herhangi bir sayfada bir sözcük seçin…"
+  },
+  "popupSourceAria": {
+    "message": "Çevrilecek metin"
+  },
+  "popupUseSelection": {
+    "message": "Sayfadaki seçimi kullan"
+  },
+  "popupClear": {
+    "message": "Temizle"
+  },
+  "popupTranslateFrom": {
+    "message": "Şu dilden çevir"
+  },
+  "popupTranslateInto": {
+    "message": "Şu dile çevir"
+  },
+  "popupEngineGroup": {
+    "message": "Çeviri motoru"
+  },
+  "popupTone": {
+    "message": "Ton"
+  },
+  "popupToneTitle": {
+    "message": "Ton yalnızca yapay zekâ motorunu etkiler"
+  },
+  "popupTranslatePage": {
+    "message": "Tüm sayfayı çevir"
+  },
+  "popupTranslateFile": {
+    "message": "Dosya çevir"
+  },
+  "popupFileTypes": {
+    "message": "PDF · Word · Excel"
+  },
+  "popupTranslateButton": {
+    "message": "Çevir <kbd>Ctrl ↵</kbd>"
+  },
+  "popupCopy": {
+    "message": "Kopyala"
+  },
+  "popupListen": {
+    "message": "Dinle"
+  },
+  "popupUseAsInput": {
+    "message": "Girdi olarak kullan"
+  },
+  "popupFootShortcut": {
+    "message": "<kbd>Alt</kbd> + <kbd>T</kbd> herhangi bir sayfadaki seçimi çevirir"
+  },
+  "popupCounter": {
+    "message": "$COUNT$ / 5.000",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "popupTranslating": {
+    "message": "Çevriliyor…"
+  },
+  "popupWorking": {
+    "message": "Çalışıyor"
+  },
+  "popupStreaming": {
+    "message": "Akış halinde"
+  },
+  "popupAddKey": {
+    "message": "API anahtarı ekle"
+  },
+  "popupCopied": {
+    "message": "Kopyalandı"
+  },
+  "popupErrorGeneric": {
+    "message": "Çeviri başarısız oldu. Ayarlar'dan başka bir motor deneyin."
+  },
+  "popupClipboardError": {
+    "message": "Panoya erişilemedi."
+  },
+  "popupNoSelection": {
+    "message": "Bu sayfada seçili metin yok. Bir metin seçip yeniden deneyin."
+  },
+  "popupPageBlocked": {
+    "message": "Chrome bu sayfayı okumaya izin vermiyor. Normal bir web sitesi açıp yeniden deneyin."
+  },
+  "popupInjectionBlocked": {
+    "message": "Chrome bu sayfada Verba'ya izin vermiyor. Normal bir web sitesi açıp yeniden deneyin."
+  },
+  "popupNoTab": {
+    "message": "Etkin sekme yok"
+  },
+  "popupMetaFrom": {
+    "message": "$LANG$ dilinden",
+    "placeholders": {
+      "LANG": { "content": "$1" }
+    }
+  },
+  "popupMetaCached": {
+    "message": "önbellek"
+  },
+  "popupMetaMemory": {
+    "message": "bellek"
+  },
+  "popupMetaSameLanguage": {
+    "message": "zaten bu dilde"
+  },
+  "panelTitle": {
+    "message": "Verba geçmişi"
+  },
+  "panelSubtitle": {
+    "message": "Bu cihazdaki son çeviriler"
+  },
+  "panelClear": {
+    "message": "Temizle"
+  },
+  "panelEmpty": {
+    "message": "Henüz kayıt yok. Ayarlar'dan <strong>Yerel geçmişi tut</strong> seçeneğini açıp bir metin çevirin."
+  },
+  "panelOpenSettings": {
+    "message": "Ayarları aç"
+  },
+  "panelStored": {
+    "message": "Yerel olarak saklanır · hiç eşitlenmez"
+  },
+  "panelCopy": {
+    "message": "Kopyala"
+  },
+  "panelCopied": {
+    "message": "Kopyalandı"
+  },
+  "panelCopyBlocked": {
+    "message": "Engellendi"
+  },
+  "welcomeTitle": {
+    "message": "Verba'ya hoş geldiniz"
+  },
+  "welcomeKicker": {
+    "message": "Kuruldu"
+  },
+  "welcomeHeadline": {
+    "message": "Seçebildiğiniz her şeyi çevirin."
+  },
+  "welcomeLede": {
+    "message": "Üç kısa adım ve hazır. Hesap yok, abonelik yok — cihaz üzerindeki motorla metin bilgisayarınızdan hiç çıkmaz."
+  },
+  "welcomeStep1": {
+    "message": "<span>1</span> Okuduğunuz dili seçin"
+  },
+  "welcomeStep1Body": {
+    "message": "Açılır pencerede başka bir dil seçmezseniz her çeviri buraya gelir."
+  },
+  "welcomeStep2": {
+    "message": "<span>2</span> Bir sözcüğü, cümleyi veya sayfayı çevirin"
+  },
+  "welcomeChipShortcut": {
+    "message": "<kbd>Alt</kbd> + <kbd>T</kbd> seçimi çevirir"
+  },
+  "welcomeChipPage": {
+    "message": "Sağ tık → <em>Bu sayfayı çevir</em>"
+  },
+  "welcomeChipToolbar": {
+    "message": "Araç çubuğu simgesi açılır pencereyi açar"
+  },
+  "welcomeStep3": {
+    "message": "<span>3</span> Daha hızlı okumak için üzerine gelin"
+  },
+  "welcomeStep3Body": {
+    "message": "Değiştirici tuşu basılı tutup herhangi bir sözcüğü işaret edin. Tıklama ve seçim gerekmez."
+  },
+  "welcomeHoverToggle": {
+    "message": "Üzerine gelince çevir"
+  },
+  "welcomeModifier": {
+    "message": "Değiştirici tuş"
+  },
+  "welcomeModifierAria": {
+    "message": "Üzerine gelme değiştirici tuşu"
+  },
+  "modifierAuto": {
+    "message": "Otomatik — Ctrl veya Mac'te Option"
+  },
+  "modifierAlt": {
+    "message": "Alt / Option"
+  },
+  "modifierCtrl": {
+    "message": "Ctrl / Cmd"
+  },
+  "modifierShift": {
+    "message": "Shift"
+  },
+  "modifierOff": {
+    "message": "Kapalı"
+  },
+  "welcomeOpenSettings": {
+    "message": "Ayarları aç"
+  },
+  "welcomeStart": {
+    "message": "Gezinmeye başla"
+  },
+  "welcomeMeta": {
+    "message": "Verba $VERSION$ · <a id=\"privacy\" href=\"#\" target=\"_blank\" rel=\"noreferrer\">Gizlilik</a> · Hesap yok, izleme yok.",
+    "placeholders": {
+      "VERSION": { "content": "$1" }
+    }
+  },
+  "optionsTitle": {
+    "message": "Verba — ayarlar"
+  },
+  "optionsHeading": {
+    "message": "Verba ayarları"
+  },
+  "optionsSubtitle": {
+    "message": "Okuma alışkanlığınıza göre ayarlanmış ücretsiz yapay zekâ çevirisi"
+  },
+  "optionsSaved": {
+    "message": "Kaydedildi"
+  },
+  "optionsSaving": {
+    "message": "Kaydediliyor…"
+  },
+  "optionsError": {
+    "message": "Hata"
+  },
+  "optionsDefaultsTitle": {
+    "message": "Çeviri varsayılanları"
+  },
+  "optionsDefaultsNote": {
+    "message": "Bunlar açılır pencere, sayfa içi kart, üzerine gelme ve klavye kısayolu için geçerlidir."
+  },
+  "optionsTarget": {
+    "message": "Şu dile çevir"
+  },
+  "optionsTargetAria": {
+    "message": "Varsayılan hedef dil"
+  },
+  "optionsTone": {
+    "message": "Ton (yapay zekâ motoru)"
+  },
+  "optionsToneAria": {
+    "message": "Varsayılan ton"
+  },
+  "optionsEngine": {
+    "message": "Varsayılan motor"
+  },
+  "optionsBehaviourTitle": {
+    "message": "Davranış"
+  },
+  "optionsBehaviourNote": {
+    "message": "Eklentiyi kendi çalışma biçiminize yaklaştıran küçük seçimler."
+  },
+  "optionsFloatingTitle": {
+    "message": "Seçimde çeviri düğmesini göster"
+  },
+  "optionsFloatingNote": {
+    "message": "Seçtiğiniz her metnin yanında küçük bir düğme çıkar. Yalnızca kısayolu kullanmayı tercih ediyorsanız kapatın."
+  },
+  "optionsDoubleTitle": {
+    "message": "Çift tıklamada çevir"
+  },
+  "optionsDoubleNote": {
+    "message": "Tek bir sözcüğe çift tıklayarak hemen çevirin. Dil öğrenenler için idealdir."
+  },
+  "optionsSpeakTitle": {
+    "message": "Çevirileri sesli oku"
+  },
+  "optionsSpeakNote": {
+    "message": "Sonuç gelir gelmez sistem seslerinizle seslendirir."
+  },
+  "optionsHoverNote": {
+    "message": "Değiştirici tuşu basılı tutup bir sözcüğü işaret ederek çevirisini yerinde görün. Tıklama ve seçim gerekmez."
+  },
+  "optionsPageTranslation": {
+    "message": "Sayfa çevirisi"
+  },
+  "optionsPageAria": {
+    "message": "Sayfa çeviri modu"
+  },
+  "optionsPageReplace": {
+    "message": "Sayfa metnini değiştir"
+  },
+  "optionsPageBilingual": {
+    "message": "Çevirileri altında göster"
+  },
+  "optionsSitesTitle": {
+    "message": "Siteler"
+  },
+  "optionsSitesNote": {
+    "message": "Her satıra bir alan adı. “Her zaman” bir sayfayı açılır açılmaz çevirir; “asla” sayfaya dokunmaz."
+  },
+  "optionsSitesAlways": {
+    "message": "Her zaman çevir"
+  },
+  "optionsSitesNever": {
+    "message": "Asla çevirme"
+  },
+  "optionsSitesFootnote": {
+    "message": "Listelenen alan adının alt alan adları da kapsanır; “www.” isteğe bağlıdır."
+  },
+  "optionsGlossaryTitle": {
+    "message": "Sözlük"
+  },
+  "optionsGlossaryNote": {
+    "message": "Önemli terimleri sabitleyin. Yapay zekâ motoru bunları doğrudan alır; cihaz üzerindeki ve ücretsiz API çevirilerinde sonradan elden geldiğince uygulanır."
+  },
+  "optionsGlossaryAdd": {
+    "message": "Terim ekle"
+  },
+  "optionsGlossaryExport": {
+    "message": "JSON dışa aktar"
+  },
+  "optionsGlossaryImport": {
+    "message": "JSON içe aktar"
+  },
+  "optionsGlossaryCount": {
+    "message": "$COUNT$ / $MAX$ terim",
+    "placeholders": {
+      "COUNT": { "content": "$1" },
+      "MAX": { "content": "$2" }
+    }
+  },
+  "optionsGlossaryLimit": {
+    "message": "Sınıra ulaşıldı — $MAX$ terim",
+    "placeholders": {
+      "MAX": { "content": "$1" }
+    }
+  },
+  "optionsGlossaryExample": {
+    "message": "Örnek: <strong>prompt → istem</strong>, <strong>API → API</strong>. Eşleşme büyük-küçük harfe duyarsızdır ve tam sözcük üzerinden yapılır. Eş anlamlılar en iyi kaynak terim bir isim ya da kalıp ifade olduğunda çalışır."
+  },
+  "optionsSourceTerm": {
+    "message": "Kaynak terim"
+  },
+  "optionsPreferredTranslation": {
+    "message": "Tercih edilen çeviri"
+  },
+  "optionsRemoveTerm": {
+    "message": "Terimi kaldır"
+  },
+  "optionsAiTitle": {
+    "message": "Yapay zekâ modeli"
+  },
+  "optionsAiNote": {
+    "message": "İsteğe bağlı. Klasik bir çeviri motoru yerine genel bir yapay zekâ modeliyle çevirmek için ücretsiz katman anahtarı ekleyin. Ton, sözlük ve akış burada en iyi çalışır."
+  },
+  "optionsProviderAria": {
+    "message": "Yapay zekâ sağlayıcısı"
+  },
+  "optionsApiKey": {
+    "message": "API anahtarı"
+  },
+  "optionsApiKeyPlaceholder": {
+    "message": "Anahtarınızı yapıştırın"
+  },
+  "optionsRevealAria": {
+    "message": "API anahtarını göster veya gizle"
+  },
+  "optionsShow": {
+    "message": "Göster"
+  },
+  "optionsHide": {
+    "message": "Gizle"
+  },
+  "optionsModel": {
+    "message": "Model geçersiz kılma"
+  },
+  "optionsTest": {
+    "message": "Bağlantıyı sına"
+  },
+  "optionsTesting": {
+    "message": "Sınanıyor…"
+  },
+  "optionsTestSending": {
+    "message": "Sağlayıcıya örnek bir cümle gönderiliyor…"
+  },
+  "optionsTestWorks": {
+    "message": "Çalışıyor. “$TEXT$” ($ENGINE$, $MS$ ms)",
+    "placeholders": {
+      "TEXT": { "content": "$1" },
+      "ENGINE": { "content": "$2" },
+      "MS": { "content": "$3" }
+    }
+  },
+  "optionsTestRejected": {
+    "message": "Sağlayıcı isteği reddetti."
+  },
+  "optionsKeyLink": {
+    "message": "Ücretsiz $PROVIDER$ anahtarı alın →",
+    "placeholders": {
+      "PROVIDER": { "content": "$1" }
+    }
+  },
+  "optionsAiPrivacy": {
+    "message": "Anahtarınız yalnızca bu tarayıcı profilinde saklanır ve sadece seçtiğiniz sağlayıcıya gönderilir. Verba ile hiçbir şey paylaşılmaz — Verba sunucusu yoktur. Ücretsiz katmanlar sık değişir; sağlayıcının sınırlarına bakın."
+  },
+  "optionsMemoryTitle": {
+    "message": "Bellek ve eşitleme"
+  },
+  "optionsMemoryNote": {
+    "message": "Verba çevirileri bu cihazda hatırlar; tercihleriniz oturum açtığınız Chrome profilleri arasında sizi izler."
+  },
+  "optionsMemoryCountOne": {
+    "message": "Bu cihazda 1 kayıtlı çeviri"
+  },
+  "optionsMemoryCount": {
+    "message": "Bu cihazda $COUNT$ kayıtlı çeviri",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "optionsRememberTitle": {
+    "message": "Yerel geçmişi tut"
+  },
+  "optionsRememberNote": {
+    "message": "Son 100 çevirinizi yalnızca bu cihazda saklar. Varsayılan olarak kapalıdır."
+  },
+  "optionsClearMemory": {
+    "message": "Çeviri belleğini temizle"
+  },
+  "optionsOpenPanel": {
+    "message": "Geçmiş panelini aç"
+  },
+  "optionsSyncMeta": {
+    "message": "Tercihler eşitlenir; API anahtarları bu cihazdan hiç çıkmaz."
+  },
+  "optionsShortcutsTitle": {
+    "message": "Kısayollar ve motor durumu"
+  },
+  "optionsShortcutsNote": {
+    "message": "Çevirmenin tüm yolları ve mevcut tarayıcının kendi başına neler yapabildiği."
+  },
+  "optionsShortcutSelection": {
+    "message": "Seçimi çevir"
+  },
+  "optionsShortcutHover": {
+    "message": "Sözcüğün üzerine gel (tuş basılıyken)"
+  },
+  "optionsShortcutPage": {
+    "message": "Tüm sayfayı çevir"
+  },
+  "optionsShortcutPanel": {
+    "message": "Geçmiş panelini aç"
+  },
+  "optionsShortcutPopup": {
+    "message": "Açılır pencereyi aç"
+  },
+  "optionsToolbarIcon": {
+    "message": "Araç çubuğu simgesi"
+  },
+  "optionsOnDeviceChecking": {
+    "message": "Chrome'un cihaz üzerindeki çevirmeni denetleniyor…"
+  },
+  "optionsOnDeviceYes": {
+    "message": "Chrome'un cihaz üzerindeki çevirmeni kullanılabilir. Otomatik önce onu seçer, böylece hiçbir metin cihazınızdan çıkmaz."
+  },
+  "optionsOnDeviceNo": {
+    "message": "Bu Chrome sürümünde cihaz üzerinde çeviri yok. Otomatik, ücretsiz API'ye geçer — anahtar gerekmez."
+  },
+  "optionsChangeShortcut": {
+    "message": "Klavye kısayolunu değiştir"
+  },
+  "optionsDiagnostics": {
+    "message": "Tanılamayı kopyala"
+  },
+  "optionsReset": {
+    "message": "Ayarları sıfırla"
+  },
+  "optionsDiagnosticsNote": {
+    "message": "Tanılama; sürümünüzü, motor ve dil seçimlerinizi bir hata bildirimine yapıştırabileceğiniz kısa bir bloğa kopyalar. Çevirdiğiniz metinler eklenmez."
+  },
+  "optionsFooter": {
+    "message": "Verba $VERSION$ · Hesap yok, izleme yok, Verba sunucusu yok.",
+    "placeholders": {
+      "VERSION": { "content": "$1" }
+    }
+  },
+  "optionsFooterMeta": {
+    "message": "68 dil · 3 motor"
+  },
+  "optionsImported": {
+    "message": "$COUNT$ terim içe aktarıldı",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "optionsInvalidGlossary": {
+    "message": "Geçersiz sözlük dosyası"
+  },
+  "optionsMemoryCleared": {
+    "message": "Bellek temizlendi"
+  },
+  "optionsDiagnosticsCopied": {
+    "message": "Tanılama kopyalandı"
+  },
+  "optionsCopyBlocked": {
+    "message": "Kopyalama engellendi"
+  },
+  "optionsCopied": {
+    "message": "Kopyalandı"
+  },
+  "optionsResetConfirm": {
+    "message": "Kayıtlı API anahtarları ve sözlüğünüz dahil tüm Verba ayarları sıfırlansın mı?"
+  },
+  "cardSelected": {
+    "message": "Seçili metin"
+  },
+  "cardNoSelection": {
+    "message": "Bu sayfada metin seçin, sonra Alt+T'ye basın."
+  },
+  "cardAria": {
+    "message": "Verba çevirisi"
+  },
+  "pillAria": {
+    "message": "Seçimi Verba ile çevir"
+  },
+  "pillTranslate": {
+    "message": "Çevir"
+  },
+  "cardClose": {
+    "message": "Kapat"
+  },
+  "cardTargetAria": {
+    "message": "Şu dile çevir"
+  },
+  "cardReplaceSelection": {
+    "message": "Seçimi değiştir"
+  },
+  "cardReplaceParagraph": {
+    "message": "Paragrafı değiştir"
+  },
+  "cardCopy": {
+    "message": "Kopyala"
+  },
+  "cardListen": {
+    "message": "Dinle"
+  },
+  "cardSettings": {
+    "message": "Ayarlar"
+  },
+  "cardEmpty": {
+    "message": "Çevirmek için bir sözcük veya paragraf seçin ya da istediğiniz an Alt+T kullanın."
+  },
+  "cardWorking": {
+    "message": "Çalışıyor…"
+  },
+  "cardTranslating": {
+    "message": "Çevriliyor"
+  },
+  "cardNotTranslated": {
+    "message": "Çevrilmedi"
+  },
+  "cardUseFreeApi": {
+    "message": "Ücretsiz API'yi kullan"
+  },
+  "cardDownloading": {
+    "message": "Dil paketi indiriliyor · %$PERCENT$",
+    "placeholders": {
+      "PERCENT": { "content": "$1" }
+    }
+  },
+  "cardStreaming": {
+    "message": "Akış halinde…"
+  },
+  "cardCopied": {
+    "message": "Kopyalandı"
+  },
+  "cardCached": {
+    "message": "önbellek"
+  },
+  "cardOnDeviceUnavailable": {
+    "message": "cihaz üzerinde kullanılamıyor"
+  },
+  "cardMetaFrom": {
+    "message": "$LANG$ dilinden",
+    "placeholders": {
+      "LANG": { "content": "$1" }
+    }
+  },
+  "cardMetaSameLanguage": {
+    "message": "zaten bu dilde"
+  },
+  "tipText": {
+    "message": "<kbd>Ctrl</kbd> tuşunu basılı tutup herhangi bir sözcüğü işaret edin — seçim gerekmez."
+  },
+  "tipClose": {
+    "message": "Anladım"
+  },
+  "viewerTitle": {
+    "message": "Verba belgeleri"
+  },
+  "viewerLayout": {
+    "message": "Sayfa düzeni"
+  },
+  "viewerText": {
+    "message": "Metin"
+  },
+  "viewerTranslate": {
+    "message": "Belgeyi çevir"
+  },
+  "viewerRestore": {
+    "message": "Özgün metni göster"
+  },
+  "viewerOpen": {
+    "message": "Chrome'da aç"
+  },
+  "viewerOpenFile": {
+    "message": "Dosya aç"
+  },
+  "viewerDrop": {
+    "message": "PDF, Word (.docx) veya Excel (.xlsx) dosyasını buraya bırakın ya da Dosya aç'a basın."
+  },
+  "viewerUnsupported": {
+    "message": "Verba PDF, Word (.docx) ve Excel (.xlsx) dosyalarını okur."
+  },
+  "viewerLegacyFile": {
+    "message": "Eski .doc ve .xls dosyaları okunamaz. Dosyayı önce .docx ya da .xlsx olarak kaydedin."
+  },
+  "viewerLoading": {
+    "message": "Belge yükleniyor…"
+  },
+  "viewerPage": {
+    "message": "Sayfa $NUMBER$",
+    "placeholders": {
+      "NUMBER": { "content": "$1" }
+    }
+  },
+  "viewerTranslating": {
+    "message": "Çevriliyor $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": { "content": "$1" },
+      "TOTAL": { "content": "$2" }
+    }
+  },
+  "viewerDone": {
+    "message": "Belge çevrildi"
+  },
+  "viewerStopped": {
+    "message": "Durduruldu"
+  },
+  "viewerFailed": {
+    "message": "Belge alınamadı. Siteye giriş yapmanız gerekebilir; dosyayı diskten açmayı deneyin."
+  },
+  "viewerNoFile": {
+    "message": "Belge verilmedi."
+  },
+  "viewerNoText": {
+    "message": "Bu belgede seçilebilir metin yok — taranmış olabilir. OCR henüz Verba'da yok."
+  },
+  "pageStop": {
+    "message": "Durdur"
+  },
+  "pageRestore": {
+    "message": "Geri al"
+  },
+  "pageContinue": {
+    "message": "Devam et"
+  },
+  "pageTranslating": {
+    "message": "Sayfa çevriliyor"
+  },
+  "pageNoText": {
+    "message": "Bu sayfada çevrilecek metin yok"
+  },
+  "pageDone": {
+    "message": "Sayfa çevrildi"
+  },
+  "pageDoneSkipped": {
+    "message": "Sayfa çevrildi · $COUNT$ blok atlandı",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "pageStopped": {
+    "message": "Durduruldu · $COUNT$ blok çevrildi",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "pageRestored": {
+    "message": "Özgün metin geri getirildi"
+  },
+  "pageSelectionInPlace": {
+    "message": "Seçim yerinde çevrildi"
+  },
+  "pageParagraphInPlace": {
+    "message": "Paragraf yerinde çevrildi"
+  },
+  "pagePaused": {
+    "message": "Yeni içerik duraklatıldı · $BUDGET$ ek bloktan $COUNT$ tanesi kullanıldı",
+    "placeholders": {
+      "COUNT": { "content": "$1" },
+      "BUDGET": { "content": "$2" }
+    }
+  },
+  "pageSwitchEngine": {
+    "message": "$ENGINE$ kullan",
+    "placeholders": {
+      "ENGINE": { "content": "$1" }
+    }
+  },
+  "pageErrorMissingKey": {
+    "message": "Yapay zekâ modeli için API anahtarı yok. Ücretsiz API'ye geçin veya Ayarlar'dan anahtar ekleyin."
+  },
+  "pageErrorAuth": {
+    "message": "Yapay zekâ anahtarınız reddedildi. Ayarlar'dan denetleyin veya Ücretsiz API'ye geçin."
+  },
+  "pageErrorQuota": {
+    "message": "Ücretsiz günlük sınır doldu. Cihaz üzerine geçin veya Ayarlar'dan bir anahtar ekleyin."
+  },
+  "pageErrorRateLimit": {
+    "message": "Yapay zekâ istek sınırına ulaşıldı. Ücretsiz API'ye geçin ya da bir dakika bekleyip yeniden deneyin."
+  },
+  "pageErrorOnDevice": {
+    "message": "Cihaz üzerinde çeviri burada kullanılamıyor. Ayarlar'dan Ücretsiz API'ye geçin."
+  },
+  "pageReplaceBlocked": {
+    "message": "Tek bir paragrafı değiştirmeden önce sayfa çevirisini geri alın."
+  },
+  "pageTooLong": {
+    "message": "Bu blok değiştirmek için çok uzun. Daha kısa bir paragraf seçin."
+  }
+}

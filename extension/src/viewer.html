@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="viewerTitle">Verba documents</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body class="viewer" data-view="layout">
+    <header class="vbar">
+      <div class="vbar__brand">
+        <span class="brand__mark" aria-hidden="true">›</span>
+        <div class="vbar__names">
+          <h1 class="vbar__title" data-i18n="viewerTitle">Verba documents</h1>
+          <p class="vbar__file" id="file-name"></p>
+        </div>
+      </div>
+
+      <div id="views" class="vbar__views" role="group" hidden>
+        <button id="view-layout" class="seg" type="button" aria-pressed="true" data-i18n="viewerLayout">Layout</button>
+        <button id="view-text" class="seg" type="button" aria-pressed="false" data-i18n="viewerText">Text</button>
+      </div>
+
+      <p class="vbar__status" id="status" role="status"></p>
+
+      <div class="vbar__actions">
+        <button id="open-file" class="btn btn--sm" type="button" data-i18n="viewerOpenFile">Open file</button>
+        <input
+          id="pick"
+          type="file"
+          hidden
+          accept=".pdf,.docx,.docm,.xlsx,.xlsm,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        />
+        <button id="restore" class="btn btn--sm" type="button" hidden data-i18n="viewerRestore">Show original</button>
+        <button id="translate" class="btn btn--sm btn--primary" type="button" data-i18n="viewerTranslate">Translate document</button>
+        <a id="source" class="btn btn--sm" target="_blank" rel="noreferrer" hidden data-i18n="viewerOpen">Open in Chrome</a>
+      </div>
+    </header>
+
+    <p id="error" class="error viewer__error" hidden></p>
+    <p id="empty" class="viewer__empty" hidden data-i18n="viewerNoText">
+      This document has no selectable text — it may be a scan. OCR is not part of Verba yet.
+    </p>
+    <section id="start" class="viewer__start" hidden>
+      <p data-i18n="viewerDrop">Drop a PDF, Word (.docx) or Excel (.xlsx) file here, or use Open file.</p>
+    </section>
+
+    <main class="vdoc" id="doc"></main>
+
+    <script src="../vendor/pdf.min.js"></script>
+    <script type="module" src="viewer.js"></script>
+  </body>
+</html>

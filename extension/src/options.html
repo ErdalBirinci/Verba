@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="optionsTitle">Verba — settings</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-head">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">›</span>
+          <div>
+            <h1 class="brand__title" data-i18n="optionsHeading">Verba settings</h1>
+            <p class="brand__sub" data-i18n="optionsSubtitle">Free AI translation, tuned to how you read</p>
+          </div>
+        </div>
+        <span id="save-state" class="save-state" data-i18n="optionsSaved">Saved</span>
+      </header>
+
+      <main class="sections">
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="optionsDefaultsTitle">Translation defaults</h2>
+            <p data-i18n="optionsDefaultsNote">These apply to the popup, the in-page card, hover and the keyboard shortcut.</p>
+          </div>
+
+          <div class="row row--split">
+            <div class="field">
+              <span class="label" data-i18n="optionsTarget">Translate into</span>
+              <select id="default-target" class="select" data-i18n-aria-label="optionsTargetAria" aria-label="Default target language"></select>
+            </div>
+            <div class="field">
+              <span class="label" data-i18n="optionsTone">Tone (AI engine)</span>
+              <select id="tone" class="select" data-i18n-aria-label="optionsToneAria" aria-label="Default tone"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-i18n="optionsEngine">Default engine</span>
+            <div id="engine-list" class="option-list" role="radiogroup" data-i18n-aria-label="optionsEngine" aria-label="Default engine"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="optionsBehaviourTitle">Behaviour</h2>
+            <p data-i18n="optionsBehaviourNote">Small choices that make the extension feel native to your workflow.</p>
+          </div>
+
+          <label class="switch">
+            <span class="switch__copy">
+              <span class="switch__title" data-i18n="optionsFloatingTitle">Show the translate pill on selection</span>
+              <span class="switch__note" data-i18n="optionsFloatingNote">A small button appears next to any text you select. Turn it off if you prefer the shortcut only.</span>
+            </span>
+            <input id="floating" type="checkbox" />
+          </label>
+
+          <label class="switch">
+            <span class="switch__copy">
+              <span class="switch__title" data-i18n="optionsDoubleTitle">Translate on double-click</span>
+              <span class="switch__note" data-i18n="optionsDoubleNote">Double-click a single word to translate it right away. Best for language learners.</span>
+            </span>
+            <input id="double-click" type="checkbox" />
+          </label>
+
+          <label class="switch">
+            <span class="switch__copy">
+              <span class="switch__title" data-i18n="optionsSpeakTitle">Read translations aloud</span>
+              <span class="switch__note" data-i18n="optionsSpeakNote">Uses your system voices to speak the result as soon as it arrives.</span>
+            </span>
+            <input id="speak" type="checkbox" />
+          </label>
+
+          <label class="switch">
+            <span class="switch__copy">
+              <span class="switch__title" data-i18n="welcomeHoverToggle">Hover to translate</span>
+              <span class="switch__note" data-i18n="optionsHoverNote">Hold a modifier key and point at a word to see its translation in place. No click, no selection.</span>
+            </span>
+            <input id="hover" type="checkbox" />
+          </label>
+
+          <div class="field field--inline" id="hover-mods">
+            <span class="label" data-i18n="welcomeModifierAria">Hover modifier</span>
+            <select id="hover-modifier" class="select" data-i18n-aria-label="welcomeModifierAria" aria-label="Hover modifier">
+              <option value="auto" data-i18n="modifierAuto">Auto — Ctrl, or Option on Mac</option>
+              <option value="alt" data-i18n="modifierAlt">Alt / Option</option>
+              <option value="ctrl" data-i18n="modifierCtrl">Ctrl / Cmd</option>
+              <option value="shift" data-i18n="modifierShift">Shift</option>
+              <option value="off" data-i18n="modifierOff">Off</option>
+            </select>
+          </div>
+
+          <div class="field field--inline">
+            <span class="label" data-i18n="optionsPageTranslation">Page translation</span>
+            <select id="page-mode" class="select" data-i18n-aria-label="optionsPageAria" aria-label="Page translation mode">
+              <option value="replace" data-i18n="optionsPageReplace">Replace the page text</option>
+              <option value="bilingual" data-i18n="optionsPageBilingual">Show translations underneath</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="optionsSitesTitle">Sites</h2>
+            <p data-i18n="optionsSitesNote">One hostname per line. “Always” translates a page as soon as it opens; “never” leaves it untouched.</p>
+          </div>
+
+          <div class="row row--split">
+            <div class="field">
+              <span class="label" data-i18n="optionsSitesAlways">Always translate</span>
+              <textarea id="sites-always" class="text-input" rows="4" spellcheck="false" placeholder="news.example.com"></textarea>
+            </div>
+            <div class="field">
+              <span class="label" data-i18n="optionsSitesNever">Never translate</span>
+              <textarea id="sites-never" class="text-input" rows="4" spellcheck="false" placeholder="bank.example.com"></textarea>
+            </div>
+          </div>
+          <p class="note" data-i18n="optionsSitesFootnote">Subdomains of a listed host are included, and “www.” is optional.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="optionsGlossaryTitle">Glossary</h2>
+            <p data-i18n="optionsGlossaryNote">
+              Pin the terms that matter. The AI engine receives them directly; on-device and free API translations get a
+              best-effort fix afterwards.
+            </p>
+          </div>
+
+          <div id="glossary-list" class="glossary"></div>
+
+          <div class="test-row">
+            <button id="glossary-add" class="btn" type="button" data-i18n="optionsGlossaryAdd">Add term</button>
+            <button id="glossary-export" class="btn" type="button" data-i18n="optionsGlossaryExport">Export JSON</button>
+            <button id="glossary-import" class="btn" type="button" data-i18n="optionsGlossaryImport">Import JSON</button>
+            <input id="glossary-file" type="file" accept="application/json,.json" hidden />
+            <span id="glossary-count" class="meta">0 / 40 terms</span>
+          </div>
+
+          <p class="note" data-i18n-html="optionsGlossaryExample">
+            Example: <strong>prompt → istem</strong>, <strong>API → API</strong>. Matching is case-insensitive and
+            whole-word. Synonyms work best when the source term is a noun or a fixed phrase.
+          </p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="optionsAiTitle">AI model</h2>
+            <p data-i18n="optionsAiNote">
+              Optional. Add a free-tier key to translate with a general AI model instead of a classic translation
+              engine. Tone, glossary and streaming all shine here.
+            </p>
+          </div>
+
+          <div id="provider-list" class="provider-list" role="radiogroup" data-i18n-aria-label="optionsProviderAria" aria-label="AI provider"></div>
+
+          <div class="row row--split">
+            <div class="field">
+              <span class="label" data-i18n="optionsApiKey">API key</span>
+              <div class="key-row">
+                <input id="api-key" class="text-input" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="optionsApiKeyPlaceholder" placeholder="Paste your key" />
+                <button id="reveal" class="btn" type="button" data-i18n="optionsShow" data-i18n-aria-label="optionsRevealAria" aria-label="Show or hide API key">Show</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label" data-i18n="optionsModel">Model override</span>
+              <input id="model" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="" />
+            </div>
+          </div>
+
+          <div class="test-row">
+            <button id="test" class="btn" type="button" data-i18n="optionsTest">Test connection</button>
+            <a id="key-link" class="link" href="#" target="_blank" rel="noreferrer">Get a free key →</a>
+          </div>
+
+          <p id="test-result" class="test-result" hidden></p>
+          <p class="note" data-i18n="optionsAiPrivacy">
+            Your key is stored locally in this browser profile and sent only to the provider you choose. Nothing is
+            shared with Verba — there is no Verba server. Free tiers change often; check the provider's limits.
+          </p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="optionsMemoryTitle">Memory and sync</h2>
+            <p data-i18n="optionsMemoryNote">Verba remembers translations on this device, and your preferences follow you between signed-in Chrome profiles.</p>
+          </div>
+
+          <div class="status-row">
+            <span class="status-dot status-dot--on" aria-hidden="true"></span>
+            <p id="memory-count">0 saved translations</p>
+          </div>
+
+          <label class="switch">
+            <span class="switch__copy">
+              <span class="switch__title" data-i18n="optionsRememberTitle">Keep a local history</span>
+              <span class="switch__note" data-i18n="optionsRememberNote">Stores your last 100 translations on this device only. Off by default.</span>
+            </span>
+            <input id="remember-history" type="checkbox" />
+          </label>
+
+          <div class="test-row">
+            <button id="clear-memory" class="btn" type="button" data-i18n="optionsClearMemory">Clear translation memory</button>
+            <button id="open-panel" class="btn" type="button" data-i18n="optionsOpenPanel">Open history panel</button>
+            <span class="meta" data-i18n="optionsSyncMeta">Preferences sync; API keys never leave this device.</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 data-i18n="optionsShortcutsTitle">Shortcuts and engine status</h2>
+            <p data-i18n="optionsShortcutsNote">Every way to translate, plus what the current browser can do on its own.</p>
+          </div>
+
+          <ul class="shortcut-list">
+            <li><span data-i18n="optionsShortcutSelection">Translate the selection</span><kbd id="shortcut">Alt + T</kbd></li>
+            <li><span data-i18n="optionsShortcutHover">Hover a word (modifier held)</span><kbd id="shortcut-hover">Ctrl</kbd></li>
+            <li><span data-i18n="optionsShortcutPage">Translate a whole page</span><kbd id="shortcut-page">Alt + Shift + T</kbd></li>
+            <li><span data-i18n="optionsShortcutPanel">Open the history panel</span><kbd id="shortcut-panel">Alt + Shift + V</kbd></li>
+            <li><span data-i18n="optionsShortcutPopup">Open the popup</span><kbd data-i18n="optionsToolbarIcon">Toolbar icon</kbd></li>
+          </ul>
+
+          <div class="status-row">
+            <span class="status-dot" id="ondevice-dot" aria-hidden="true"></span>
+            <p id="ondevice-status" data-i18n="optionsOnDeviceChecking">Checking Chrome's on-device translator…</p>
+          </div>
+
+          <div class="test-row">
+            <button id="shortcuts" class="btn" type="button" data-i18n="optionsChangeShortcut">Change keyboard shortcut</button>
+            <button id="diagnostics" class="btn" type="button" data-i18n="optionsDiagnostics">Copy diagnostics</button>
+            <button id="reset" class="btn btn--danger" type="button" data-i18n="optionsReset">Reset settings</button>
+          </div>
+          <p class="note" data-i18n="optionsDiagnosticsNote">
+            Diagnostics copy your version, engine and language choices into a short block you can paste into a bug
+            report. No text you translated is included.
+          </p>
+        </section>
+      </main>
+
+      <footer class="page-foot">
+        <span id="footer-version">Verba 1.2.2 · No account, no tracking, no Verba server.</span>
+        <span class="meta" data-i18n="optionsFooterMeta">68 languages · 3 engines</span>
+      </footer>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
