@@ -1,0 +1,325 @@
+# Verba — free AI translator for Chrome
+
+Verba translates what you read. Select a word, hover a sentence, translate a whole page, or open a PDF, Word
+or Excel file in its own reader. It runs on Chrome's on-device model, a keyless free API, or your own AI key.
+There is no account, no analytics and no Verba server.
+
+[![checks](https://github.com/ErdalBirinci/Verba/actions/workflows/checks.yml/badge.svg)](https://github.com/ErdalBirinci/Verba/actions/workflows/checks.yml)
+[![pages](https://github.com/ErdalBirinci/Verba/actions/workflows/pages.yml/badge.svg)](https://github.com/ErdalBirinci/Verba/actions/workflows/pages.yml)
+![version](https://img.shields.io/badge/version-1.2.2-7c3aed)
+![chrome](https://img.shields.io/badge/Chrome-116%2B-4285F4)
+![manifest](https://img.shields.io/badge/Manifest-V3-1f9d55)
+
+**[Live site](https://erdalbirinci.github.io/Verba/)** · **[Download 1.2.2](https://erdalbirinci.github.io/Verba/download/verba-1.2.2.zip)** ·
+**[Privacy policy](https://erdalbirinci.github.io/Verba/privacy.html)** · **[Store sheet](store/listing.md)**
+
+![Verba result card over an article](store/screenshots/01-hero-card.png)
+
+## Table of contents
+
+- [What it does](#what-it-does)
+- [Screenshots](#screenshots)
+- [Engines](#engines)
+- [Install](#install)
+- [Document reader](#document-reader)
+- [Repository layout](#repository-layout)
+- [How the extension is built](#how-the-extension-is-built)
+- [Development](#development)
+- [Tests and the CI workflows](#tests-and-the-ci-workflows)
+- [Release process](#release-process)
+- [Store submission](#store-submission)
+- [Privacy and permissions](#privacy-and-permissions)
+- [Known limitations](#known-limitations)
+- [License](#license)
+
+## What it does
+
+**Translate text where it is**
+
+- Select text and use the in-page pill, press <kbd>Alt</kbd>+<kbd>T</kbd>, or use the right-click menu.
+- Hold <kbd>Ctrl</kbd> (<kbd>Option</kbd> on Mac) and hover a word for a tooltip in place.
+- Replace a single paragraph, or only the selected phrase, and leave the rest of the page alone.
+- Paste up to 5,000 characters into the popup.
+
+**Translate a whole page**
+
+- Replace mode rewrites the page; bilingual mode keeps the original and shows the translation under it.
+- Stop and Restore at any time.
+- New content in endless feeds is translated as it arrives, with a per-page limit and a continue button.
+- Per-site rules: translate a site automatically when it opens, or never touch it.
+
+**Translate documents**
+
+- PDF links open in Verba's own reader: translate page by page with a progress count, switch between layout and
+  text, restore the original, or hand the file back to Chrome's viewer.
+- Word (`.docx`) and Excel (`.xlsx`) files open in the same reader: open from the popup, drop the file on the
+  page, or right-click a document link. Headings, paragraphs, tables and cells are translated in place.
+
+**Read it your way**
+
+- 68 languages with automatic detection and right-to-left output.
+- Three engines plus `Auto`, which falls back when on-device is not available.
+- Glossary terms, local translation memory, tone control for the AI engine.
+- Copy, listen with system voices, or send a result back into the input.
+- Optional local history panel with the last 100 translations.
+- Preferences sync between signed-in Chrome profiles; API keys stay on the device.
+- Shortcuts: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> for the page, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> for the panel.
+
+## Screenshots
+
+All frames come from the real extension in Chrome at 1280×800, device pixel ratio 1. They are the same files the
+store listing uses.
+
+| Whole page, in progress | Popup |
+| --- | --- |
+| ![Page translation with progress](store/screenshots/03-page-translation.png) | ![Popup with the Translate a file row](store/screenshots/05-popup.png) |
+| The bar counts through the article's own paragraphs. | Text, engines, tone, and the full-width **Translate a file** button. |
+
+| PDF reader | Word reader |
+| --- | --- |
+| ![PDF translated in the reader](store/screenshots/04-pdf-viewer.png) | ![Word document translated in the reader](store/screenshots/06-document-reader.png) |
+| A public PDF translated end to end, with Layout/Text, Show original and Open in Chrome. | A real `.docx` report: headings, paragraphs and a table, translated in place. |
+
+![Hover tooltip on a single word](store/screenshots/02-hover-tooltip.png)
+
+The hover tooltip on one word, with the modifier held. This frame is held in reserve for a later store update.
+
+## Engines
+
+| Engine | What it is | Needs | Where the text goes |
+| --- | --- | --- | --- |
+| **On-device** | Chrome's built-in Translator API | Chrome 116+, a one-time language-pack download | Nowhere. The model runs on your computer. |
+| **Free API** | MyMemory public API | Nothing | MyMemory (`api.mymemory.translated.net`) |
+| **AI model** | Groq, Google Gemini or OpenRouter | Your own free-tier key | The provider you chose, with your key |
+| **Auto** | On-device when available, MyMemory otherwise | Nothing | Depends on the pick above |
+
+The AI engine adds tone control, glossary terms, context-aware translation and streamed replies. Whole-page AI
+runs are batched, so a page costs a fraction of the requests.
+
+## Install
+
+**From the package (recommended)**
+
+1. Download [verba-1.2.2.zip](https://erdalbirinci.github.io/Verba/download/verba-1.2.2.zip).
+2. Extract it. `manifest.json` must sit at the top of the folder.
+3. Open `chrome://extensions`, turn on **Developer mode**.
+4. Click **Load unpacked** and pick the extracted folder.
+
+**From this repository (development)**
+
+1. Clone the repository.
+2. Open `chrome://extensions`, turn on **Developer mode**.
+3. Click **Load unpacked** and pick the `extension/` folder.
+
+Chrome loads `_locales/<lang>/messages.json` from your browser's interface language. English and Turkish ship
+today; `default_locale` is `en`, so other languages fall back to English.
+
+## Document reader
+
+The reader is a normal extension page (`src/viewer.html`), which is the only way an extension may translate a PDF:
+Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
+
+- **PDF** — parsed with the bundled pdf.js (`vendor/pdf.min.js`, Apache-2.0). The worker notices a tab that
+  navigates to a `.pdf` address and reopens it in the reader.
+- **Word and Excel** — no dependency. `lib/unzip.js` reads the ZIP container, `lib/xml.js` parses
+  `word/document.xml` and `xl/worksheets/*.xml`, and `lib/docx.js` / `lib/xlsx.js` turn them into blocks.
+- **Numbers and dates stay as they are.** A cell or line that is only digits, currency or a date is drawn, not
+  sent to an engine.
+- **Old formats are refused.** `.doc` and `.xls` get a clear message instead of a broken render.
+- **A run has a budget.** One press translates up to 600 units, and the status line always shows the count.
+
+## Repository layout
+
+```
+.
+├── extension/                 the unpacked Chrome extension (this is what ships)
+│   ├── manifest.json          MV3 manifest; version lives only here
+│   ├── _locales/{en,tr}/      every interface string
+│   ├── icons/                 16, 32, 48, 128
+│   ├── vendor/                pdf.js + worker + license
+│   └── src/
+│       ├── background.js      service worker: engines, menus, PDF redirect, streams
+│       ├── content.js         content-script entry
+│       ├── content/           card, hover, page mode, shared base
+│       ├── popup.html/.js/.css
+│       ├── options.html/.js/.css
+│       ├── sidepanel.html/.js/.css
+│       ├── welcome.html/.js/.css
+│       ├── viewer.html/.js/.css      the document reader
+│       ├── theme.css                 shared tokens
+│       └── lib/               settings, engines, languages, memory, history,
+│                              pdf, document, docx, xlsx, unzip, xml, i18n, stream
+├── landing/                   the public site, and the download it points at
+│   ├── index.html, privacy.html, styles.css, app.js
+│   ├── assets/logo.svg
+│   └── download/verba-1.2.2.zip
+├── store/
+│   ├── listing.md             copy-paste store sheet: descriptions, permissions, frames
+│   └── screenshots/           01…06, all 1280×800
+├── sites/                     alternative host (Freebuff Sites) for the same landing folder
+│   ├── manifest.json          assetsDirectory points at ../landing
+│   └── worker.js
+├── tools/                     build, test and screenshot scripts
+└── .github/workflows/         checks.yml, pages.yml
+```
+
+## How the extension is built
+
+- **Manifest V3**, one module service worker (`src/background.js`). All engine calls, the context menus, the PDF
+  redirect and the streaming port live there.
+- **Content scripts** are injected at `document_idle` on `http/https`. They draw the pill and the card inside a
+  closed shadow root, so page CSS cannot break them.
+- **One source for text.** Every string lives in `_locales`, pages mark elements with `data-i18n*` attributes, and
+  `lib/i18n.js` writes them. No interface string is hard-coded in HTML.
+- **No build step.** The extension runs from source as-is. `vendor/pdf.min.js` is the only third-party code, and
+  its license sits next to it.
+- **One source for the version.** `tools/package.ps1` reads `extension/manifest.json` and names the archive after
+  it, so the file name cannot drift from the manifest.
+
+## Development
+
+Requirements: Node 18+ (CI uses 20), Chrome 116+, and PowerShell for packaging on Windows. There are no npm
+dependencies and no `package.json`.
+
+| Command | What it does |
+| --- | --- |
+| `node tools/serve.mjs` | Serves `landing/` on `127.0.0.1:4173` (second argument = port, first = another folder). |
+| `node tools/check.mjs` | Parses every shipped script and runs the offline smoke suite. This is the CI gate. |
+| `node tools/smoke.mjs` | The suite on its own: settings, engine fallbacks, AI batch parsing, stream client, manifest targets, locale parity. |
+| `powershell -File tools/package.ps1` | Builds `landing/download/verba-<manifest version>.zip` with forward-slash entries. |
+| `node tools/screenshots.mjs` | Takes the store frames: `card hover page pdf popup document`. |
+| `node tools/screenshots.mjs pdf --engine ondevice --ext <unzipped build>` | Takes one frame from the package that ships. Options: `--engine ondevice`, `--ext <dir>`, `--pdf <url>`. |
+| `node tools/make-icons.mjs` | Regenerates the icon set from the source mark. |
+
+The screenshot tool drives the real extension over the DevTools pipe. Branded Chrome ignores `--load-extension`,
+so it starts with `--enable-unsafe-extension-debugging` and loads the folder through `Extensions.loadUnpacked`.
+Set `CHROME_PATH` if Chrome lives somewhere else.
+
+`tools/zip.mjs` (ZIP writer) and `tools/doc-fixtures.mjs` (generates `quarterly-report.docx` for the document
+frame) are shared by the scripts above.
+
+## Tests and the CI workflows
+
+Two workflows run on GitHub Actions. Neither needs a secret or a token.
+
+### 1. `checks.yml` — every push and pull request
+
+```yaml
+name: checks
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax and smoke tests
+        run: node tools/check.mjs
+```
+
+- **Trigger:** every push to any branch, and every pull request. No path filter, because an engine change can
+  break anything.
+- **Runner:** `ubuntu-latest`, Node 20 from `actions/setup-node`.
+- **What it checks:** `tools/check.mjs` copies each `extension/src/**/*.js` file and `landing/app.js` to a temp
+  folder with an `.mjs` name and runs `node --check` on it, then runs `tools/smoke.mjs`. The smoke suite stubs
+  `chrome.storage` and `chrome.i18n`, then asserts settings defaults and persistence, engine fallback order, AI
+  batch parsing, the stream client, every file the manifest points at, and that `en` and `tr` carry the same
+  message keys. Current state: **34/34 passed** locally, about 15 seconds in CI.
+- **Failure means:** a syntax error in a shipped script, or a real behaviour change in the libraries above.
+- **Run it locally:** `node tools/check.mjs`.
+
+### 2. `pages.yml` — deploys `landing/` to GitHub Pages
+
+```yaml
+name: pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - "landing/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+```
+
+- **Trigger:** a push to `main` that changes anything under `landing/`, or this workflow file itself. A push that
+  touches only `extension/` or documentation does not redeploy the site. `workflow_dispatch` adds a manual
+  **Run workflow** button.
+- **Permissions:** `contents: read`, `pages: write`, `id-token: write`. The last two are what let the job publish
+  and mint the OIDC token Pages expects.
+- **Concurrency:** group `pages`, `cancel-in-progress: true`. A newer push cancels a deploy still in progress, so
+  the last commit always wins.
+- **Environment:** the job runs in the `github-pages` environment, and its URL comes from
+  `steps.deployment.outputs.page_url`.
+- **Steps:** `actions/checkout@v4` → `actions/configure-pages@v5` → `actions/upload-pages-artifact@v3` with
+  `path: landing` (artifact name `github-pages`) → `actions/deploy-pages@v4`.
+- **What gets published:** the contents of `landing/` only, at the site root. `index.html`, `privacy.html`,
+  `styles.css`, `app.js`, `assets/` and `download/verba-1.2.2.zip` are all relative, so they work under the
+  `/Verba/` sub-path without changes.
+- **Site:** <https://erdalbirinci.github.io/Verba/>
+- **Repository setting:** Pages must use **Source: GitHub Actions** (`build_type: workflow`). No `gh-pages` branch
+  is used or needed; the branch that existed for the first deploy was deleted.
+- **Note on the first run:** a deploy can fail once with `Found 0 artifact(s)` even though the upload step passed.
+  The deploy call read the artifact list a moment too early. Re-running the job fixes it, and later runs are
+  normally fine.
+- **Deploy by hand:** Actions → **pages** → **Run workflow**, or `gh workflow run pages.yml`.
+
+### Alternative host
+
+`sites/` holds a Freebuff Sites manifest for the same `landing/` folder (`assetsDirectory: ../landing`). That
+deployment lives at <https://verba-615pwy.freebuff.site/> and is independent of GitHub Pages. Change a page once,
+then update both hosts.
+
+## Release process
+
+1. Change the version in `extension/manifest.json`. That is the only place it is written.
+2. Update the two footer labels (`src/options.html`, `src/welcome.html`) and every download link in
+   `landing/index.html`.
+3. Run `powershell -File tools/package.ps1`. It writes `landing/download/verba-<version>.zip`; delete the old
+   archive.
+4. Run `node tools/check.mjs`, then load the new zip with **Load unpacked** and try the changed flow.
+5. Re-take any frame that shows the changed surface (`node tools/screenshots.mjs …`).
+6. Update `store/listing.md` (version, package path, release notes) and push. The `pages` workflow republishes the
+   site, including the new zip, because `landing/` changed.
+
+## Store submission
+
+`store/listing.md` is the copy-paste sheet: name, short and detailed description, category, permission
+justifications, data-usage answers, the five-frame running order and release notes. Publishing itself needs the
+owner's Chrome Web Store developer account.
+
+The zipped package is 46 files and about 512 KB, with `manifest.json` at the root, which is what the Web Store
+expects.
+
+## Privacy and permissions
+
+No account, no analytics, no telemetry, no Verba server. Only the text you choose is sent, and only to the engine
+you chose. The full policy is at <https://erdalbirinci.github.io/Verba/privacy.html>.
+
+| Permission | Why |
+| --- | --- |
+| `storage` | Target language, engine, tone, glossary, toggles, translation memory. |
+| `contextMenus` | The translate and "read this document" menu items. |
+| `activeTab` | Read the selection only when you invoke Verba. |
+| `scripting` | Inject the in-page card into tabs that were open at install time. |
+| `sidePanel` | Optional local history panel. |
+| `webNavigation` | Notice a tab that opens a PDF and reopen it in the reader. No history is stored. |
+| `http/https` + translation hosts | Draw the card, and call MyMemory, Groq, Gemini or OpenRouter. |
+
+## Known limitations
+
+- Scanned PDFs have no selectable text. OCR is not part of Verba.
+- `.doc` and `.xls` are refused with a message; save as `.docx` or `.xlsx`.
+- On-device mode downloads a language pack the first time you use a language pair. A fresh profile can refuse
+  the first call; the second one usually works.
+- The AI engine needs your own key. Without a key, use on-device or the free API.
+- A Microsoft Store or Edge port does not exist. The code targets Chrome's APIs only.
+
+## License
+
+No license file is included yet. The pdf.js copy in `extension/vendor/` is Apache-2.0 and ships with its own
+`pdf.LICENSE`. Until a project license is added, ask the repository owner before reusing the code.
