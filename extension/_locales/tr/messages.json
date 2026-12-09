@@ -726,6 +726,12 @@
   "viewerDone": {
     "message": "Belge çevrildi"
   },
+  "viewerDoneSkipped": {
+    "message": "Belge çevrildi · özgün kalan blok: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
   "viewerStopped": {
     "message": "Durduruldu"
   },

@@ -563,7 +563,8 @@ async function framePdf(extensionId) {
       await sleep(3000);
       continue;
     }
-    if (now.status === "Document translated" && now.blocks > 0) state = now;
+    // A run that skipped a block ends with the same words plus a count.
+    if (now.status.startsWith("Document translated") && now.blocks > 0) state = now;
     else await sleep(400);
   }
   await sleep(600);

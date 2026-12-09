@@ -127,6 +127,10 @@ Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
   sent to an engine.
 - **Old formats are refused.** `.doc` and `.xls` get a clear message instead of a broken render.
 - **A run has a budget.** One press translates up to 600 units, and the status line always shows the count.
+- **One bad block is skipped, not fatal.** If the engine refuses a line (a label, a stray symbol, a language it
+  cannot read), that block keeps its original text and the rest of the file still translates. The status line
+  then reads `Document translated · blocks left as-is: 2`. The run only stops with an error when nothing at
+  all came back.
 
 ## Repository layout
 
@@ -229,7 +233,8 @@ jobs:
   folder with an `.mjs` name and runs `node --check` on it, then runs `tools/smoke.mjs`. The smoke suite stubs
   `chrome.storage` and `chrome.i18n`, then asserts settings defaults and persistence, engine fallback order, AI
   batch parsing, the stream client, every file the manifest points at, and that `en` and `tr` carry the same
-  message keys. Current state: **34/34 passed** locally, about 15 seconds in CI.
+  message keys, and that one refused block does not end a document run. Current state: **37/37 passed**
+  locally, about 15 seconds in CI.
 - **Failure means:** a syntax error in a shipped script, or a real behaviour change in the libraries above.
 - **Run it locally:** `node tools/check.mjs`.
 

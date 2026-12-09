@@ -726,6 +726,12 @@
   "viewerDone": {
     "message": "Document translated"
   },
+  "viewerDoneSkipped": {
+    "message": "Document translated · blocks left as-is: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
   "viewerStopped": {
     "message": "Stopped"
   },

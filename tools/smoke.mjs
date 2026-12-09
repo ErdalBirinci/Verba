@@ -617,6 +617,70 @@ test("every marked string has a message", async () => {
 });
 
 /* ------------------------------------------------------------------ */
+/* document run                                                        */
+/* ------------------------------------------------------------------ */
+
+const { translateChunk } = await import(src("lib/docrun.js"));
+
+/** A message helper that refuses the blocks listed in `bad`. */
+function engineThatRefuses(bad, seen = []) {
+  return async (message) => {
+    seen.push(message.payload.text);
+    if (bad.includes(message.payload.text)) {
+      return { ok: false, error: { code: "ondevice-unsupported", message: "Translation failed. Try another engine." } };
+    }
+    return { ok: true, result: { text: `TR:${message.payload.text}` } };
+  };
+}
+
+test("one refused block does not end a document run", async () => {
+  const seen = [];
+  const chunk = ["Hello world", "Septa", "Table 1", "The rest of the page"];
+  const { texts, failed, error } = await translateChunk({
+    chunk,
+    target: "tr",
+    engine: "ondevice",
+    send: engineThatRefuses(["Septa"], seen),
+  });
+
+  assert.equal(error, null, "a refused block must not raise a fatal error");
+  assert.deepEqual(failed, [1]);
+  assert.equal(texts[0], "TR:Hello world");
+  assert.equal(texts[1], null);
+  assert.equal(texts[2], "TR:Table 1");
+  assert.equal(texts[3], "TR:The rest of the page");
+  assert.deepEqual(seen, chunk, "every block is still offered to the engine");
+});
+
+test("a stopped run keeps the blocks it already did", async () => {
+  const controller = { aborted: false };
+  const { texts, failed } = await translateChunk({
+    chunk: ["One", "Two", "Three"],
+    target: "tr",
+    engine: "mymemory",
+    send: async (message) => {
+      if (message.payload.text === "Two") controller.aborted = true;
+      return { ok: true, result: { text: `TR:${message.payload.text}` } };
+    },
+    isAborted: () => controller.aborted,
+  });
+
+  assert.deepEqual(failed, []);
+  assert.deepEqual(texts, ["TR:One", "TR:Two", null]);
+});
+
+test("a failed AI batch stays fatal", async () => {
+  const { error } = await translateChunk({
+    chunk: ["One", "Two"],
+    target: "tr",
+    engine: "ai",
+    send: async () => ({ ok: false, error: { code: "ai-key", message: "Add a key first." } }),
+  });
+
+  assert.equal(error?.code, "ai-key");
+});
+
+/* ------------------------------------------------------------------ */
 /* run                                                                 */
 /* ------------------------------------------------------------------ */
 

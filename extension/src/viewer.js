@@ -18,6 +18,7 @@ import { loadSettings } from "./lib/settings.js";
 import { DocumentError, documentKind } from "./lib/document.js";
 import { readDocx } from "./lib/docx.js";
 import { readXlsx } from "./lib/xlsx.js";
+import { translateChunk } from "./lib/docrun.js";
 import "./lib/i18n.js";
 
 const t = globalThis.VerbaI18n.t;
@@ -457,29 +458,19 @@ function restore() {
   setStatus("");
 }
 
-async function translateChunk(chunk, target, engine) {
-  if (chunk.length > 1 && engine === "ai") {
-    const response = await send({
-      type: "verba:translate-batch",
-      payload: { items: chunk.map((block) => block.original), source: "auto", target, engine },
-    });
-    const items = response?.ok && Array.isArray(response.result?.items) ? response.result.items : [];
-    if (items.length === chunk.length) return { texts: items.map((item) => item?.text ?? "") };
-    if (!response?.ok) return { error: response?.error ?? { message: t("errorGeneric") } };
-    // The model drifted from the numbering: fall through and go block by block.
-  }
-
-  const texts = [];
-  for (const block of chunk) {
-    if (state.aborted) break;
-    const response = await send({
-      type: "verba:translate",
-      payload: { text: block.original, source: "auto", target, engine },
-    });
-    if (!response?.ok) return { error: response?.error ?? { message: t("errorGeneric") } };
-    texts.push(response.result?.text ?? "");
-  }
-  return { texts };
+/**
+ * One chunk, through the runner in `lib/docrun.js`. A block the engine refuses
+ * comes back as `failed`, not as an error, so the rest of the document still
+ * translates.
+ */
+function runChunk(chunk, target, engine) {
+  return translateChunk({
+    chunk,
+    target,
+    engine,
+    send,
+    isAborted: () => state.aborted,
+  });
 }
 
 async function translateDocument() {
@@ -509,10 +500,11 @@ async function translateDocument() {
 
   let done = 0;
   let fatal = null;
+  let skipped = 0;
 
   while (done < units.length && !state.aborted) {
     const chunk = units.slice(done, done + chunkSize);
-    const { texts, error } = await translateChunk(chunk, target, engine);
+    const { texts, failed, error } = await runChunk(chunk, target, engine);
     if (error) {
       fatal = error;
       break;
@@ -527,6 +519,7 @@ async function translateDocument() {
       block.node.classList.add("is-translated");
       state.translated += 1;
     });
+    skipped += failed.length;
 
     done += chunk.length;
     setStatus(t("viewerTranslating", [done, units.length]));
@@ -542,7 +535,22 @@ async function translateDocument() {
     showError(fatal.message ?? t("errorGeneric"));
     return;
   }
-  setStatus(state.aborted ? t("viewerStopped") : t("viewerDone"));
+
+  // Nothing came back at all: that is an engine problem, not one bad block, so
+  // the error still shows instead of a finished label over an untouched file.
+  if (state.translated === 0 && skipped > 0) {
+    setStatus("");
+    showError(t("errorGeneric"));
+    return;
+  }
+
+  setStatus(
+    state.aborted
+      ? t("viewerStopped")
+      : skipped > 0
+        ? t("viewerDoneSkipped", [String(skipped)])
+        : t("viewerDone")
+  );
 }
 
 /* ------------------------------------------------------------------ *
