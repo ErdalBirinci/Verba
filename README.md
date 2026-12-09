@@ -6,11 +6,11 @@ There is no account, no analytics and no Verba server.
 
 [![checks](https://github.com/ErdalBirinci/Verba/actions/workflows/checks.yml/badge.svg)](https://github.com/ErdalBirinci/Verba/actions/workflows/checks.yml)
 [![pages](https://github.com/ErdalBirinci/Verba/actions/workflows/pages.yml/badge.svg)](https://github.com/ErdalBirinci/Verba/actions/workflows/pages.yml)
-![version](https://img.shields.io/badge/version-1.2.2-7c3aed)
+![version](https://img.shields.io/badge/version-1.2.3-7c3aed)
 ![chrome](https://img.shields.io/badge/Chrome-116%2B-4285F4)
 ![manifest](https://img.shields.io/badge/Manifest-V3-1f9d55)
 
-**[Live site](https://erdalbirinci.github.io/Verba/)** · **[Download 1.2.2](https://erdalbirinci.github.io/Verba/download/verba-1.2.2.zip)** ·
+**[Live site](https://erdalbirinci.github.io/Verba/)** · **[Download 1.2.3](https://erdalbirinci.github.io/Verba/download/verba-1.2.3.zip)** ·
 **[Privacy policy](https://erdalbirinci.github.io/Verba/privacy.html)** · **[Store sheet](store/listing.md)**
 
 ![Verba result card over an article](store/screenshots/01-hero-card.png)
@@ -100,7 +100,7 @@ runs are batched, so a page costs a fraction of the requests.
 
 **From the package (recommended)**
 
-1. Download [verba-1.2.2.zip](https://erdalbirinci.github.io/Verba/download/verba-1.2.2.zip).
+1. Download [verba-1.2.3.zip](https://erdalbirinci.github.io/Verba/download/verba-1.2.3.zip).
 2. Extract it. `manifest.json` must sit at the top of the folder.
 3. Open `chrome://extensions`, turn on **Developer mode**.
 4. Click **Load unpacked** and pick the extracted folder.
@@ -152,11 +152,12 @@ Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
 │       ├── viewer.html/.js/.css      the document reader
 │       ├── theme.css                 shared tokens
 │       └── lib/               settings, engines, languages, memory, history,
-│                              pdf, document, docx, xlsx, unzip, xml, i18n, stream
+│                              pdf, document, docx, xlsx, unzip, xml, i18n,
+│                              stream, docrun (the document chunk runner)
 ├── landing/                   the public site, and the download it points at
 │   ├── index.html, privacy.html, styles.css, app.js
 │   ├── assets/logo.svg
-│   └── download/verba-1.2.2.zip
+│   └── download/verba-1.2.3.zip
 ├── store/
 │   ├── listing.md             copy-paste store sheet: descriptions, permissions, frames
 │   └── screenshots/           01…06, all 1280×800
@@ -263,7 +264,7 @@ on:
 - **Steps:** `actions/checkout@v4` → `actions/configure-pages@v5` → `actions/upload-pages-artifact@v3` with
   `path: landing` (artifact name `github-pages`) → `actions/deploy-pages@v4`.
 - **What gets published:** the contents of `landing/` only, at the site root. `index.html`, `privacy.html`,
-  `styles.css`, `app.js`, `assets/` and `download/verba-1.2.2.zip` are all relative, so they work under the
+  `styles.css`, `app.js`, `assets/` and `download/verba-1.2.3.zip` are all relative, so they work under the
   `/Verba/` sub-path without changes.
 - **Site:** <https://erdalbirinci.github.io/Verba/>
 - **Repository setting:** Pages must use **Source: GitHub Actions** (`build_type: workflow`). No `gh-pages` branch
@@ -297,7 +298,7 @@ then update both hosts.
 justifications, data-usage answers, the five-frame running order and release notes. Publishing itself needs the
 owner's Chrome Web Store developer account.
 
-The zipped package is 46 files and about 512 KB, with `manifest.json` at the root, which is what the Web Store
+The zipped package is 47 files and about 525 KB, with `manifest.json` at the root, which is what the Web Store
 expects.
 
 ## Privacy and permissions
