@@ -9,6 +9,8 @@
  *
  * - the archive is `landing/download/verba-<manifest version>.zip`, and no
  *   other zip sits in that folder (an old release left behind fails the run),
+ * - `landing/index.html` and `store/listing.md` name that same version, so the
+ *   page and the store sheet cannot point at an older zip,
  * - `manifest.json` is at the root of the zip and carries the same version,
  * - every file under `extension/` is in the zip with the same bytes, and the
  *   zip holds nothing else.
@@ -149,6 +151,59 @@ const note = (ok, message) => {
   if (!ok) problems.push(message);
 };
 
+/** Every `1.2.3`-style version a page or sheet writes by hand. */
+const VERSION_REFS = [
+  {
+    file: "landing/index.html",
+    pattern: /verba-(\d+\.\d+\.\d+)\.zip/g,
+    what: "download link",
+  },
+  {
+    file: "landing/index.html",
+    pattern: /\bv(\d+\.\d+\.\d+)\b/g,
+    what: "version label",
+  },
+  {
+    file: "store/listing.md",
+    pattern: /\*\*Version:\*\*\s*(\d+\.\d+\.\d+)/g,
+    what: "version line",
+  },
+  {
+    file: "store/listing.md",
+    pattern: /verba-(\d+\.\d+\.\d+)\.zip/g,
+    what: "package path",
+  },
+  {
+    file: "store/listing.md",
+    pattern: /^## Release notes for (\d+\.\d+\.\d+)$/gm,
+    what: "release notes heading",
+    first: true,
+  },
+];
+
+function checkVersionRefs({ file, pattern, what, first = false }) {
+  const lines = readFileSync(join(root, file), "utf8").split(/\r?\n/);
+  const found = [];
+  for (const [index, line] of lines.entries()) {
+    for (const match of line.matchAll(pattern)) {
+      found.push({ line: index + 1, value: match[1] });
+    }
+  }
+  const seen = first ? found.slice(0, 1) : found;
+  const wrong = seen.filter((item) => item.value !== version);
+
+  if (!seen.length) {
+    note(false, `${file} has no ${what}`);
+    return;
+  }
+  note(
+    wrong.length === 0,
+    wrong.length === 0
+      ? `${file}: ${seen.length} ${what}(s) all say ${version}`
+      : `${file} line ${wrong[0].line} has a ${what} for ${wrong[0].value}, expected ${version}`
+  );
+}
+
 const files = collect(source);
 const entries = new Map(files.map((file) => [file.name, file]));
 
@@ -167,6 +222,7 @@ note(
     ? `no other zip in landing/download`
     : `landing/download still holds ${others.join(", ")}; delete the old archive`
 );
+for (const spec of VERSION_REFS) checkVersionRefs(spec);
 
 // 2. manifest.json is at the root and carries this version.
 const shippedManifest = entries.get("manifest.json");

@@ -150,7 +150,7 @@ All six frames come from Chrome's on-device engine (`node tools/screenshots.mjs 
 document --engine ondevice`), so MyMemory's free daily allowance was not needed. The UI is the same; only the
 engine label in the card's meta line differs. Without the flag the script uses the free API again.
 
-All six frames were taken from the unpacked `verba-1.2.6.zip`, so each one shows the build that ships, not the
+All six frames were taken from the unpacked 1.2.6 build, so each one shows the build that ships, not the
 working copy. 1.2.7 changes only the store copy of the icon, which no frame shows, so the frames still match
 the current package. 02 is the same size and comes from the same run, so it can replace a frame later. To re-take any
 frame from a package: `node tools/screenshots.mjs card hover page pdf popup document --ext <unpacked
