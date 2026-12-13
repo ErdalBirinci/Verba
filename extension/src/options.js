@@ -64,10 +64,22 @@ function scheduleSave(patch, immediate = false) {
   // cannot drop the earlier text (for example a just-typed API key).
   const snapshot = settings;
   saveTimer = setTimeout(async () => {
+    saveTimer = null;
     settings = await saveSettings(snapshot);
     setSaveState(t("optionsSaved"));
   }, immediate ? 0 : 320);
 }
+
+/** Writes a pending snapshot now, so closing the page cannot lose a key press. */
+function flushSave() {
+  if (!saveTimer) return;
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  saveSettings(settings).catch(() => {});
+  setSaveState(t("optionsSaved"));
+}
+
+window.addEventListener("pagehide", flushSave);
 
 function renderTargets() {
   for (const language of [...LANGUAGES].sort((a, b) => a.name.localeCompare(b.name))) {

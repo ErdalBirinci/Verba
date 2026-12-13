@@ -318,6 +318,50 @@ test("on-device recovers when a short label is detected as another language", as
   delete globalThis.LanguageDetector;
 });
 
+test("a short label is not handed back as the target language", async () => {
+  engines.resetOnDeviceCache();
+  globalThis.LanguageDetector = {
+    create: async () => ({
+      detect: async (value) => [{ detectedLanguage: value.length > 24 ? "en" : "tr" }],
+      destroy() {},
+    }),
+  };
+  globalThis.Translator = {
+    availability: async () => "available",
+    create: async () => ({
+      translate: async () => "book",
+      destroy() {},
+    }),
+  };
+
+  // An English run first, so the remembered source language is the target of
+  // the next call. The Turkish word must still be detected and translated.
+  const first = await engines.translateOnDevice({
+    text: "This English sentence is long enough to be detected on its own.",
+    source: "auto",
+    target: "tr",
+  });
+  assert.equal(first.text, "book");
+
+  const second = await engines.translateOnDevice({ text: "kitap", source: "auto", target: "en" });
+  assert.equal(second.text, "book", "a short label must not be passed through unchanged");
+  assert.equal(second.detected, "tr");
+
+  engines.resetOnDeviceCache();
+  delete globalThis.Translator;
+  delete globalThis.LanguageDetector;
+});
+
+test("the free API chunks never cut a word in half", () => {
+  const words = Array.from({ length: 220 }, (_, index) => `kelime${index}`).join(" ");
+  const chunks = engines.splitChunks(words, 450);
+  assert.ok(chunks.length > 1, "the sample is long enough to need more than one chunk");
+  for (const chunk of chunks) {
+    assert.ok(/^kelime\d+(\s|$)/.test(chunk), `chunk starts mid-word: ${chunk.slice(0, 24)}`);
+  }
+  assert.equal(chunks.join(" ").replace(/\s+/g, " ").trim(), words);
+});
+
 test("on-device still reports a pair it cannot do at all", async () => {
   globalThis.LanguageDetector = {
     create: async () => ({ detect: async () => [{ detectedLanguage: "ms" }], destroy() {} }),

@@ -366,10 +366,9 @@
     state.card.addEventListener("click", (event) => {
       const retry = event.target.closest?.("[data-retry]");
       if (retry) translate({ engine: retry.dataset.retry });
-      const expand = event.target.closest?.("[data-expand]");
-      if (expand) {
-        state.card.querySelector('[data-role="source"]').classList.toggle("verba-source--expanded");
-      }
+      // A long selection is clamped to four lines; one click shows all of it.
+      const source = event.target.closest?.('[data-role="source"]');
+      if (source) source.classList.toggle("verba-source--expanded");
     });
   }
 

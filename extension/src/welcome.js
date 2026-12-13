@@ -8,7 +8,8 @@ const target = el("target");
 const hover = el("hover");
 const modifier = el("hover-modifier");
 
-const PRIVACY_URL = "https://verba-615pwy.freebuff.site/privacy";
+// The site the store listing points at, so the two can never disagree again.
+const PRIVACY_URL = "https://erdalbirinci.github.io/Verba/privacy.html";
 
 function syncModifierState() {
   modifier.disabled = !hover.checked;

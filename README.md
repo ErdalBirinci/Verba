@@ -6,11 +6,11 @@ There is no account, no analytics and no Verba server.
 
 [![checks](https://github.com/ErdalBirinci/Verba/actions/workflows/checks.yml/badge.svg)](https://github.com/ErdalBirinci/Verba/actions/workflows/checks.yml)
 [![pages](https://github.com/ErdalBirinci/Verba/actions/workflows/pages.yml/badge.svg)](https://github.com/ErdalBirinci/Verba/actions/workflows/pages.yml)
-![version](https://img.shields.io/badge/version-1.2.5-7c3aed)
+![version](https://img.shields.io/badge/version-1.2.6-7c3aed)
 ![chrome](https://img.shields.io/badge/Chrome-116%2B-4285F4)
 ![manifest](https://img.shields.io/badge/Manifest-V3-1f9d55)
 
-**[Live site](https://erdalbirinci.github.io/Verba/)** · **[Download 1.2.5](https://erdalbirinci.github.io/Verba/download/verba-1.2.5.zip)** ·
+**[Live site](https://erdalbirinci.github.io/Verba/)** · **[Download 1.2.6](https://erdalbirinci.github.io/Verba/download/verba-1.2.6.zip)** ·
 **[Privacy policy](https://erdalbirinci.github.io/Verba/privacy.html)** · **[Store sheet](store/listing.md)**
 
 ![Verba result card over an article](store/screenshots/01-hero-card.png)
@@ -100,7 +100,7 @@ runs are batched, so a page costs a fraction of the requests.
 
 **From the package (recommended)**
 
-1. Download [verba-1.2.5.zip](https://erdalbirinci.github.io/Verba/download/verba-1.2.5.zip).
+1. Download [verba-1.2.6.zip](https://erdalbirinci.github.io/Verba/download/verba-1.2.6.zip).
 2. Extract it. `manifest.json` must sit at the top of the folder.
 3. Open `chrome://extensions`, turn on **Developer mode**.
 4. Click **Load unpacked** and pick the extracted folder.
@@ -157,7 +157,7 @@ Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
 ├── landing/                   the public site, and the download it points at
 │   ├── index.html, privacy.html, styles.css, app.js
 │   ├── assets/logo.svg
-│   └── download/verba-1.2.5.zip
+│   └── download/verba-1.2.6.zip
 ├── store/
 │   ├── listing.md             copy-paste store sheet: descriptions, permissions, frames
 │   └── screenshots/           01…06, all 1280×800
@@ -190,6 +190,7 @@ dependencies and no `package.json`.
 | --- | --- |
 | `node tools/serve.mjs` | Serves `landing/` on `127.0.0.1:4173` (second argument = port, first = another folder). |
 | `node tools/check.mjs` | Parses every shipped script and runs the offline smoke suite. This is the CI gate. |
+| `node tools/page-check.mjs` | Browser check: a link-first paragraph stays a paragraph, and Restore returns the exact HTML. Needs Chrome. |
 | `node tools/smoke.mjs` | The suite on its own: settings, engine fallbacks, AI batch parsing, stream client, manifest targets, locale parity. |
 | `powershell -File tools/package.ps1` | Builds `landing/download/verba-<manifest version>.zip` with forward-slash entries. |
 | `node tools/screenshots.mjs` | Takes the store frames: `card hover page pdf popup document`. |
@@ -234,7 +235,7 @@ jobs:
   folder with an `.mjs` name and runs `node --check` on it, then runs `tools/smoke.mjs`. The smoke suite stubs
   `chrome.storage` and `chrome.i18n`, then asserts settings defaults and persistence, engine fallback order, AI
   batch parsing, the stream client, every file the manifest points at, and that `en` and `tr` carry the same
-  message keys, and that one refused block does not end a document run. Current state: **37/37 passed**
+  message keys, and that one refused block does not end a document run. Current state: **42/42 passed**
   locally, about 15 seconds in CI.
 - **Failure means:** a syntax error in a shipped script, or a real behaviour change in the libraries above.
 - **Run it locally:** `node tools/check.mjs`.
@@ -264,7 +265,7 @@ on:
 - **Steps:** `actions/checkout@v4` → `actions/configure-pages@v5` → `actions/upload-pages-artifact@v3` with
   `path: landing` (artifact name `github-pages`) → `actions/deploy-pages@v4`.
 - **What gets published:** the contents of `landing/` only, at the site root. `index.html`, `privacy.html`,
-  `styles.css`, `app.js`, `assets/` and `download/verba-1.2.5.zip` are all relative, so they work under the
+  `styles.css`, `app.js`, `assets/` and `download/verba-1.2.6.zip` are all relative, so they work under the
   `/Verba/` sub-path without changes.
 - **Site:** <https://erdalbirinci.github.io/Verba/>
 - **Repository setting:** Pages must use **Source: GitHub Actions** (`build_type: workflow`). No `gh-pages` branch

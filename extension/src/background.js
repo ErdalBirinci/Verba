@@ -310,7 +310,6 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     sendToTab(tab?.id, {
       type: CARD_MESSAGE,
       text: (info.selectionText ?? "").trim(),
-      autoTranslate: true,
     });
     return;
   }
@@ -351,5 +350,5 @@ chrome.commands.onCommand.addListener(async (command) => {
     text = "";
   }
 
-  sendToTab(tab.id, { type: CARD_MESSAGE, text, autoTranslate: Boolean(text) });
+  sendToTab(tab.id, { type: CARD_MESSAGE, text });
 });

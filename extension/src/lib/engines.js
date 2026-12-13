@@ -155,8 +155,17 @@ export function splitChunks(text, max = MYMEMORY_CHUNK) {
       if (sentence.length > max) {
         push(current);
         current = "";
-        for (let index = 0; index < sentence.length; index += max) {
-          push(sentence.slice(index, index + max));
+        // Cut at a word boundary near the limit: the answers come back joined,
+        // so a word cut in half would stay cut in the translation.
+        let start = 0;
+        while (start < sentence.length) {
+          let end = Math.min(sentence.length, start + max);
+          if (end < sentence.length) {
+            const space = sentence.lastIndexOf(" ", end);
+            if (space > start + Math.floor(max * 0.6)) end = space;
+          }
+          push(sentence.slice(start, end));
+          start = end;
         }
         continue;
       }
@@ -257,6 +266,13 @@ function translatorApi() {
   return globalThis.Translator ?? globalThis.ai?.translator ?? null;
 }
 
+/** Test hook: drops the cached instances and the remembered source language. */
+export function resetOnDeviceCache() {
+  translators.clear();
+  detectorInstance = null;
+  lastSourceLanguage = "";
+}
+
 // The source language that worked for the last automatic on-device call. Short
 // labels are the ones detection gets wrong, and the block after one of them is
 // almost always in the same language as the block before it.
@@ -313,9 +329,14 @@ async function pickSource(Translator, { source, detected, target }) {
 
   if (source !== "auto") return { code: source, availability: await availability(source) };
 
+  // The detected language may genuinely be the target: nothing to translate.
+  if (detected && detected === target) return { code: target, availability: "available" };
+
   const tried = new Set();
   for (const code of [detected, lastSourceLanguage, "en"]) {
-    if (!code || tried.has(code)) continue;
+    // A fallback is never the target. "I do not know the language" must not
+    // become "it is already English" and hand a Turkish word back unchanged.
+    if (!code || code === target || tried.has(code)) continue;
     tried.add(code);
     const state = await availability(code);
     if (state !== "unavailable") return { code, availability: state };
@@ -342,7 +363,9 @@ export async function translateOnDevice({ text, source, target, onStatus }) {
   if (source === "auto") {
     // A word or a short label says too little about its language, and detection
     // on one is what goes wrong. The language of the text around it wins.
-    if (text.trim().length >= 24 || !lastSourceLanguage) {
+    // Detection is skipped for short labels only when the remembered language
+    // can be used: a remembered language that is the target would dead-end.
+    if (text.trim().length >= 24 || !lastSourceLanguage || lastSourceLanguage === target) {
       const Detector = globalThis.LanguageDetector;
       if (typeof Detector?.create !== "function") {
         throw new TranslateError(

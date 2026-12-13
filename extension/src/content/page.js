@@ -134,6 +134,7 @@
   function collectPageSegments(maxSegments = PAGE_MAX_SEGMENTS, maxChars = PAGE_MAX_CHARS) {
     const blocked = `#${HOST_ID},[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"],[translate="no"],.notranslate,[data-verba-translation]`;
     const segments = [];
+    const blockLengths = new Map();
     let chars = 0;
 
     const walker = document.createTreeWalker(pageRoot(), NodeFilter.SHOW_TEXT, {
@@ -151,9 +152,12 @@
         // paragraph, but a block with nothing to translate is skipped whole:
         // a rejected piece would otherwise stay behind in the translation.
         const block = parent.closest(BILINGUAL_SELECTOR) ?? parent;
-        if ((block.textContent ?? "").replace(/\s+/g, " ").trim().length < BLOCK_MIN_CHARS) {
-          return NodeFilter.FILTER_REJECT;
+        let length = blockLengths.get(block);
+        if (length === undefined) {
+          length = (block.textContent ?? "").replace(/\s+/g, " ").trim().length;
+          blockLengths.set(block, length);
         }
+        if (length < BLOCK_MIN_CHARS) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       },
     });
@@ -355,9 +359,10 @@
 
     // More text than one pass takes: the bar offers Continue instead of
     // claiming the page is done with half of it left in the original language.
-    const total = bilingual
-      ? collectPageBlocks(Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY).length
-      : collectPageSegments(Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY).length;
+    // A pass that stayed under both budgets reached the end of the page, so
+    // there is no second walk over the whole document just to count.
+    const covered = units.reduce((sum, unit) => sum + unit.text.length, 0);
+    const capped = units.length >= PAGE_MAX_SEGMENTS || covered >= PAGE_MAX_CHARS;
 
     state.page.running = true;
     state.page.aborted = false;
@@ -365,7 +370,7 @@
     state.page.index = 0;
     state.page.followed = 0;
     state.page.switchCode = "";
-    state.page.truncated = units.length < total;
+    state.page.truncated = capped;
 
     const finished = await runPageQueue(units, bilingual ? addBilingual : applySegment);
     if (!finished || state.page.aborted) return;
@@ -424,7 +429,6 @@
   }
 
   function applySegment(segment, text) {
-    const first = segment.nodes[0];
     const leading = segment.raws[0].match(/^\s*/)?.[0] ?? "";
     const trailing = segment.raws[segment.raws.length - 1].match(/\s*$/)?.[0] ?? "";
 
@@ -432,12 +436,29 @@
       if (!state.page.originals.has(node)) state.page.originals.set(node, segment.raws[index]);
     });
 
-    // The whole translation sits in the block's first text node; the other
-    // inline pieces are emptied. Restore puts each original back.
-    first.nodeValue = `${leading}${text}${trailing}`;
-    for (let index = 1; index < segment.nodes.length; index += 1) {
-      segment.nodes[index].nodeValue = "";
+    // The translation goes into a text node the block owns, never into a link
+    // or a bold run: a paragraph that starts with a link would otherwise become
+    // one long link, styled and clickable as a whole.
+    const home = homeTextNode(segment.element);
+    if (home) {
+      if (!state.page.originals.has(home)) state.page.originals.set(home, home.nodeValue ?? "");
+      home.nodeValue = `${leading}${text}${trailing}`;
     }
+
+    for (const node of segment.nodes) {
+      if (node !== home) node.nodeValue = "";
+    }
+  }
+
+  /** A text node that is a direct child of the block, made when it has none. */
+  function homeTextNode(block) {
+    if (!block) return null;
+    for (const child of block.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) return child;
+    }
+    const created = document.createTextNode("");
+    block.insertBefore(created, block.firstChild);
+    return created;
   }
 
   function pageFatal(response) {
