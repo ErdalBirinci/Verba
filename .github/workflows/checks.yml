@@ -16,3 +16,5 @@ jobs:
         run: node tools/check.mjs
       - name: Store image rules
         run: node tools/store-images.mjs
+      - name: Package name and contents
+        run: node tools/package.mjs

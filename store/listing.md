@@ -190,8 +190,8 @@ It writes both files again, so a brand change reaches the tiles in one run.
 2. Verify the contact email and enable 2FA on the publisher account.
 3. Hosting is done: `landing/` runs on GitHub Pages at https://erdalbirinci.github.io/Verba/ with the
    policy at https://erdalbirinci.github.io/Verba/privacy.html. A push to `main` deploys it.
-4. Zip the contents of `extension/` so `manifest.json` sits at the zip root —
-   `powershell -File tools/package.ps1` does this.
+4. Zip the contents of `extension/` so `manifest.json` sits at the zip root — `node tools/package.mjs` does this,
+   and checks the result against the manifest. CI runs the same check on every push.
 5. Upload, paste the description, attach the five screenshots, add the privacy URL.
 6. Fill the permission justifications above; reviewers reject vague answers.
 7. Submit for review. Expect a few days; a policy rejection comes with a specific reason to fix.

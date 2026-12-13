@@ -176,13 +176,13 @@ Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
   `lib/i18n.js` writes them. No interface string is hard-coded in HTML.
 - **No build step.** The extension runs from source as-is. `vendor/pdf.min.js` is the only third-party code, and
   its license sits next to it.
-- **One source for the version.** `tools/package.ps1` reads `extension/manifest.json` and names the archive after
-  it, so the file name cannot drift from the manifest.
+- **One source for the version.** `tools/package.mjs` reads `extension/manifest.json`, names the archive after it
+  and checks the package against the sources, so the file name and the zip contents cannot drift from the
+  manifest.
 
 ## Development
 
-Requirements: Node 18+ (CI uses 20), Chrome 116+, and PowerShell for packaging on Windows. There are no npm
-dependencies and no `package.json`.
+Requirements: Node 18+ (CI uses 20) and Chrome 116+. There are no npm dependencies and no `package.json`.
 
 | Command | What it does |
 | --- | --- |
@@ -190,7 +190,7 @@ dependencies and no `package.json`.
 | `node tools/check.mjs` | Parses every shipped script and runs the offline smoke suite. This is the CI gate. |
 | `node tools/page-check.mjs` | Browser check: a link-first paragraph stays a paragraph, and Restore returns the exact HTML. Needs Chrome. |
 | `node tools/smoke.mjs` | The suite on its own: settings, engine fallbacks, AI batch parsing, stream client, manifest targets, locale parity. |
-| `powershell -File tools/package.ps1` | Builds `landing/download/verba-<manifest version>.zip` with forward-slash entries. |
+| `node tools/package.mjs` | Builds `landing/download/verba-<manifest version>.zip` with forward-slash entries, then checks the name, the root `manifest.json` and every file in it. Exits 1 on a mismatch. |
 | `node tools/screenshots.mjs` | Takes the store frames: `card hover page pdf popup document`. |
 | `node tools/screenshots.mjs pdf --engine ondevice --ext <unzipped build>` | Takes one frame from the package that ships. Options: `--engine ondevice`, `--ext <dir>`, `--pdf <url>`. |
 | `node tools/store-images.mjs` | Lists the icon, the five screenshots and both promo tiles, and checks each against the store's image rules. |
@@ -228,6 +228,8 @@ jobs:
         run: node tools/check.mjs
       - name: Store image rules
         run: node tools/store-images.mjs
+      - name: Package name and contents
+        run: node tools/package.mjs
 ```
 
 - **Trigger:** every push to any branch, and every pull request. No path filter, because an engine change can
@@ -239,10 +241,14 @@ jobs:
   batch parsing, the stream client, every file the manifest points at, and that `en` and `tr` carry the same
   message keys, and that one refused block does not end a document run. Current state: **42/42 passed**
   locally, about 15 seconds in CI.
-- **Store images:** the second step, `tools/store-images.mjs`, lists the icon, the five screenshots and both
+- **Store images:** `tools/store-images.mjs` lists the icon, the five screenshots and both
   promo tiles, and checks each one against the store's image rules: 128×128 icon with 96×96 artwork and 16 px
   of padding, 1280×800 screenshots at 24-bit PNG without alpha, 440×280 and 1400×560 promo tiles. The job
   fails when a file is missing or breaks a rule, so a re-take cannot reach the store off-spec.
+- **Package:** `tools/package.mjs` reads the version from `extension/manifest.json` and requires
+  `landing/download/verba-<version>.zip` to be the only zip there. It checks that `manifest.json` sits at the zip
+  root with the same version, that all 47 files of `extension/` are inside with the same bytes, and that the zip
+  holds nothing else. A source change without a new package, or a leftover release, fails the job.
 - **Failure means:** a syntax error in a shipped script, a real behaviour change in the libraries above, or a
   store image that no longer matches the rules.
 - **Run it locally:** `node tools/check.mjs` and `node tools/store-images.mjs`.
@@ -287,8 +293,8 @@ on:
 1. Change the version in `extension/manifest.json`. That is the only place it is written.
 2. Update the two footer labels (`src/options.html`, `src/welcome.html`) and every download link in
    `landing/index.html`.
-3. Run `powershell -File tools/package.ps1`. It writes `landing/download/verba-<version>.zip`; delete the old
-   archive.
+3. Delete the old archive, then run `node tools/package.mjs`. It writes `landing/download/verba-<version>.zip`
+   and stops if the name or the contents do not match the manifest.
 4. Run `node tools/check.mjs`, then load the new zip with **Load unpacked** and try the changed flow.
 5. Re-take any frame that shows the changed surface (`node tools/screenshots.mjs …`).
 6. Update `store/listing.md` (version, package path, release notes) and push. The `pages` workflow republishes the
