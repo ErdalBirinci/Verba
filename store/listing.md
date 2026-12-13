@@ -10,8 +10,8 @@ from this workspace.
 - **Short description (132 max):** Translate a selection, hovered word, page, PDF, Word or Excel file with free AI engines. On-device, keyless API or your own key.
 - **Category:** Productivity → Tools
 - **Language:** English
-- **Version:** 1.2.4
-- **Package:** `landing/download/verba-1.2.4.zip` (manifest at the zip root, 47 files)
+- **Version:** 1.2.5
+- **Package:** `landing/download/verba-1.2.5.zip` (manifest at the zip root, 47 files)
 - **Icon:** `extension/icons/icon128.png`
 - **Homepage:** https://verba-615pwy.freebuff.site/
 - **Privacy policy URL:** https://verba-615pwy.freebuff.site/privacy
@@ -105,7 +105,7 @@ device pixel ratio 1; the paths point at the files on disk.
 3. PDF in Verba's own reader: the Usenix sample paper (css4.pub/2015/usenix/example.pdf) translated end to
    end, with "Document translated" in the status line, "Show original" and the "Open file" button in the
    top bar — `store/screenshots/04-pdf-viewer.png`. `node tools/screenshots.mjs pdf --engine ondevice --ext
-   <unpacked verba-1.2.4.zip>` re-takes it from the package that ships. (The "Translating" counter only
+   <unpacked verba-1.2.5.zip>` re-takes it from the package that ships. (The "Translating" counter only
    shows while the run is going and the restore button appears once it ends, so a frame holds one or the
    other.)
 4. Whole-page translation in progress, the bar counting through the article's own paragraphs, caught at
@@ -128,10 +128,10 @@ Chrome's on-device engine (`node tools/screenshots.mjs card page pdf popup docum
 is the same; only the engine label in the card's meta line differs. Without the flag the script uses the free API
 again.
 
-All five frames show the 1.2.4 UI. 01, 03, 05 and 06 were taken from `extension/`, which is the source of the
-package; 04 was re-taken from the unpacked `verba-1.2.4.zip`, so the reader frame comes from the build that
+All five frames show the 1.2.5 UI. 01, 03, 05 and 06 were taken from `extension/`, which is the source of the
+package; 04 was re-taken from the unpacked `verba-1.2.5.zip`, so the reader frame comes from the build that
 ships. Any frame can be taken from the package the same way: `node tools/screenshots.mjs card page pdf popup
-document --ext <unpacked verba-1.2.4.zip> --engine ondevice` reads that folder instead of `extension/`.
+document --ext <unpacked verba-1.2.5.zip> --engine ondevice` reads that folder instead of `extension/`.
 
 Capture these after loading the unpacked extension, on a real content page or a public PDF, with the browser at
 1280×800 and device pixel ratio 1. Store screenshots must show the real UI.
@@ -153,6 +153,16 @@ the mark inside the safe area; no screenshots in this tile.
 6. Fill the permission justifications above; reviewers reject vague answers.
 7. Submit for review. Expect a few days; a policy rejection comes with a specific reason to fix.
 8. After approval, replace the zip download with the store link on the landing page.
+
+## Release notes for 1.2.5
+
+Whole-page translation works on the block now, not on every piece of inline text. A paragraph that carries
+links, bold or italics used to reach the engine as a dozen fragments, so the result read like a word list
+("A nehir doğal akarsu of tatlısu"). Verba now sends the whole paragraph in one request and writes the answer
+back into it, so a translated page reads as sentences again. Inline elements stay where they are, and Restore
+still brings the exact original text and markup back. Short pieces that used to be left behind, such as a
+comma between two links, travel with their paragraph. Paragraphs longer than 2,000 characters are split into
+parts, so one very long block cannot pass the per-request limit and be skipped.
 
 ## Release notes for 1.2.4
 

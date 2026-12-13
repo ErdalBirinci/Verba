@@ -115,6 +115,22 @@
     if (state.page.switchCode) swap.textContent = t("pageSwitchEngine", [engineLabelFor(state.page.switchCode)]);
   }
 
+  /**
+   * One unit per block, not per text node.
+   *
+   * A paragraph that carries links or emphasis is split into many text nodes.
+   * Translating each one on its own turns the sentence into word salad, so the
+   * nodes of one block travel together in one request and the translation is
+   * written back into the block. Every node keeps its own original, which is
+   * what Restore puts back.
+   */
+  // A paragraph longer than this is handed over in parts, so one huge block
+  // cannot pass the engine's per-request limit and be skipped.
+  const SEGMENT_MAX_CHARS = 2000;
+  // A block shorter than this holds a number, a label or a stray mark, not a
+  // sentence worth a request.
+  const BLOCK_MIN_CHARS = 4;
+
   function collectPageSegments(maxSegments = PAGE_MAX_SEGMENTS, maxChars = PAGE_MAX_CHARS) {
     const blocked = `#${HOST_ID},[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"],[translate="no"],.notranslate,[data-verba-translation]`;
     const segments = [];
@@ -123,7 +139,7 @@
     const walker = document.createTreeWalker(pageRoot(), NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const raw = node.nodeValue ?? "";
-        if (raw.trim().length < 4) return NodeFilter.FILTER_REJECT;
+        if (!raw.trim()) return NodeFilter.FILTER_REJECT;
         const parent = node.parentElement;
         if (!parent || !parent.isConnected) return NodeFilter.FILTER_REJECT;
         if (PAGE_SKIP_TAGS.has(parent.tagName) || parent.isContentEditable) return NodeFilter.FILTER_REJECT;
@@ -131,6 +147,13 @@
         if (state.host?.contains?.(node)) return NodeFilter.FILTER_REJECT;
         const style = window.getComputedStyle(parent);
         if (style.display === "none" || style.visibility === "hidden") return NodeFilter.FILTER_REJECT;
+        // The block is the unit. A short piece (" of ", ", ") belongs to its
+        // paragraph, but a block with nothing to translate is skipped whole:
+        // a rejected piece would otherwise stay behind in the translation.
+        const block = parent.closest(BILINGUAL_SELECTOR) ?? parent;
+        if ((block.textContent ?? "").replace(/\s+/g, " ").trim().length < BLOCK_MIN_CHARS) {
+          return NodeFilter.FILTER_REJECT;
+        }
         return NodeFilter.FILTER_ACCEPT;
       },
     });
@@ -140,12 +163,30 @@
       const raw = node.nodeValue ?? "";
       const text = raw.replace(/\s+/g, " ").trim();
       if (!text) continue;
-      segments.push({ node, raw, text });
+
+      const element = blockOf(node);
+      const last = segments[segments.length - 1];
+      if (last && element && last.element === element && last.text.length + text.length <= SEGMENT_MAX_CHARS) {
+        // Same block, next inline piece: one sentence, one request.
+        last.nodes.push(node);
+        last.raws.push(raw);
+        last.text = `${last.text} ${text}`.trim();
+      } else {
+        segments.push({ element, nodes: [node], raws: [raw], text });
+      }
+
       chars += text.length;
       if (segments.length >= maxSegments || chars >= maxChars) break;
     }
 
     return segments;
+  }
+
+  /** The block a text node belongs to: its nearest paragraph-like ancestor. */
+  function blockOf(node) {
+    const parent = node.parentElement;
+    if (!parent) return null;
+    return parent.closest(BILINGUAL_SELECTOR) ?? parent;
   }
 
   /** Whole blocks, innermost first, for the side-by-side reading mode. */
@@ -347,7 +388,7 @@
     const fresh = (bilingual
       ? collectPageBlocks(PAGE_MAX_SEGMENTS, PAGE_MAX_CHARS)
       : collectPageSegments(PAGE_MAX_SEGMENTS, PAGE_MAX_CHARS)
-    ).filter((unit) => !taken.has(bilingual ? unit.element : unit.node));
+    ).filter((unit) => !taken.has(bilingual ? unit.element : unit.nodes[0]));
 
     if (!fresh.length) {
       state.page.truncated = false;
@@ -383,10 +424,20 @@
   }
 
   function applySegment(segment, text) {
-    const leading = segment.raw.match(/^\s*/)?.[0] ?? "";
-    const trailing = segment.raw.match(/\s*$/)?.[0] ?? "";
-    if (!state.page.originals.has(segment.node)) state.page.originals.set(segment.node, segment.raw);
-    segment.node.nodeValue = `${leading}${text}${trailing}`;
+    const first = segment.nodes[0];
+    const leading = segment.raws[0].match(/^\s*/)?.[0] ?? "";
+    const trailing = segment.raws[segment.raws.length - 1].match(/\s*$/)?.[0] ?? "";
+
+    segment.nodes.forEach((node, index) => {
+      if (!state.page.originals.has(node)) state.page.originals.set(node, segment.raws[index]);
+    });
+
+    // The whole translation sits in the block's first text node; the other
+    // inline pieces are emptied. Restore puts each original back.
+    first.nodeValue = `${leading}${text}${trailing}`;
+    for (let index = 1; index < segment.nodes.length; index += 1) {
+      segment.nodes[index].nodeValue = "";
+    }
   }
 
   function pageFatal(response) {
@@ -550,7 +601,7 @@
 
     const fresh = bilingual
       ? collectPageBlocks(200, 20000).filter((unit) => !state.page.added.has(unit.element))
-      : collectPageSegments(200, 20000).filter((segment) => !state.page.originals.has(segment.node));
+      : collectPageSegments(200, 20000).filter((segment) => !state.page.originals.has(segment.nodes[0]));
     const batch = fresh.slice(0, Math.min(PAGE_BATCH_SIZE * 2, left));
     if (!batch.length) return;
 
