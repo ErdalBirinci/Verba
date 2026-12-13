@@ -10,8 +10,8 @@ from this workspace.
 - **Short description (132 max):** Translate a selection, hovered word, page, PDF, Word or Excel file with free AI engines. On-device, keyless API or your own key.
 - **Category:** Productivity → Tools
 - **Language:** English
-- **Version:** 1.2.6
-- **Package:** `landing/download/verba-1.2.6.zip` (manifest at the zip root, 47 files)
+- **Version:** 1.2.7
+- **Package:** `landing/download/verba-1.2.7.zip` (manifest at the zip root, 47 files)
 - **Icon:** `extension/icons/icon128.png` — 128×128 PNG, 96×96 artwork with 16 px of transparent padding on
   every side
 - **Homepage:** https://erdalbirinci.github.io/Verba/
@@ -126,7 +126,7 @@ paths point at the files on disk.
 3. PDF in Verba's own reader: the Usenix sample paper (css4.pub/2015/usenix/example.pdf) translated end to
    end, with "Document translated" in the status line, "Show original" and the "Open file" button in the
    top bar — `store/screenshots/04-pdf-viewer.png`. `node tools/screenshots.mjs pdf --engine ondevice --ext
-   <unpacked verba-1.2.6.zip>` re-takes it from the package that ships. (The "Translating" counter only
+   <unpacked verba-1.2.7.zip>` re-takes it from the package that ships. (The "Translating" counter only
    shows while the run is going and the restore button appears once it ends, so a frame holds one or the
    other.)
 4. Whole-page translation in progress, the bar counting through the article's own paragraphs, caught at
@@ -151,9 +151,10 @@ document --engine ondevice`), so MyMemory's free daily allowance was not needed.
 engine label in the card's meta line differs. Without the flag the script uses the free API again.
 
 All six frames were taken from the unpacked `verba-1.2.6.zip`, so each one shows the build that ships, not the
-working copy. 02 is the same size and comes from the same run, so it can replace a frame later. To re-take any
+working copy. 1.2.7 changes only the store copy of the icon, which no frame shows, so the frames still match
+the current package. 02 is the same size and comes from the same run, so it can replace a frame later. To re-take any
 frame from a package: `node tools/screenshots.mjs card hover page pdf popup document --ext <unpacked
-verba-1.2.6.zip> --engine ondevice` reads that folder instead of `extension/`.
+verba-1.2.7.zip> --engine ondevice` reads that folder instead of `extension/`.
 
 Capture these after loading the unpacked extension, on a real content page or a public PDF, with the browser at
 1280×800 and device pixel ratio 1. Store screenshots must show the real UI.
@@ -195,6 +196,13 @@ It writes both files again, so a brand change reaches the tiles in one run.
 6. Fill the permission justifications above; reviewers reject vague answers.
 7. Submit for review. Expect a few days; a policy rejection comes with a specific reason to fix.
 8. After approval, replace the zip download with the store link on the landing page.
+
+## Release notes for 1.2.7
+
+The store copy of the icon now keeps 16 px of empty space on every side, as the Chrome Web Store asks, so the
+mark is not cropped or shrunk in the listing. The toolbar icons are unchanged. The store images are checked on
+every build now: `node tools/store-images.mjs` runs in CI, and a missing file or a frame that breaks a size,
+colour or padding rule fails the run.
 
 ## Release notes for 1.2.6
 

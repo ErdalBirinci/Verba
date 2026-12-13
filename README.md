@@ -6,11 +6,11 @@ There is no account, no analytics and no Verba server.
 
 [![checks](https://github.com/ErdalBirinci/Verba/actions/workflows/checks.yml/badge.svg)](https://github.com/ErdalBirinci/Verba/actions/workflows/checks.yml)
 [![pages](https://github.com/ErdalBirinci/Verba/actions/workflows/pages.yml/badge.svg)](https://github.com/ErdalBirinci/Verba/actions/workflows/pages.yml)
-![version](https://img.shields.io/badge/version-1.2.6-7c3aed)
+![version](https://img.shields.io/badge/version-1.2.7-7c3aed)
 ![chrome](https://img.shields.io/badge/Chrome-116%2B-4285F4)
 ![manifest](https://img.shields.io/badge/Manifest-V3-1f9d55)
 
-**[Live site](https://erdalbirinci.github.io/Verba/)** · **[Download 1.2.6](https://erdalbirinci.github.io/Verba/download/verba-1.2.6.zip)** ·
+**[Live site](https://erdalbirinci.github.io/Verba/)** · **[Download 1.2.7](https://erdalbirinci.github.io/Verba/download/verba-1.2.7.zip)** ·
 **[Privacy policy](https://erdalbirinci.github.io/Verba/privacy.html)** · **[Store sheet](store/listing.md)**
 
 ![Verba result card over an article](store/screenshots/01-hero-card.png)
@@ -100,7 +100,7 @@ runs are batched, so a page costs a fraction of the requests.
 
 **From the package (recommended)**
 
-1. Download [verba-1.2.6.zip](https://erdalbirinci.github.io/Verba/download/verba-1.2.6.zip).
+1. Download [verba-1.2.7.zip](https://erdalbirinci.github.io/Verba/download/verba-1.2.7.zip).
 2. Extract it. `manifest.json` must sit at the top of the folder.
 3. Open `chrome://extensions`, turn on **Developer mode**.
 4. Click **Load unpacked** and pick the extracted folder.
@@ -157,7 +157,7 @@ Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
 ├── landing/                   the public site, and the download it points at
 │   ├── index.html, privacy.html, styles.css, app.js
 │   ├── assets/logo.svg
-│   └── download/verba-1.2.6.zip
+│   └── download/verba-1.2.7.zip
 ├── store/
 │   ├── listing.md             copy-paste store sheet: descriptions, permissions, frames
 │   ├── screenshots/           01…06, all 1280×800
@@ -226,6 +226,8 @@ jobs:
           node-version: 20
       - name: Syntax and smoke tests
         run: node tools/check.mjs
+      - name: Store image rules
+        run: node tools/store-images.mjs
 ```
 
 - **Trigger:** every push to any branch, and every pull request. No path filter, because an engine change can
@@ -237,8 +239,13 @@ jobs:
   batch parsing, the stream client, every file the manifest points at, and that `en` and `tr` carry the same
   message keys, and that one refused block does not end a document run. Current state: **42/42 passed**
   locally, about 15 seconds in CI.
-- **Failure means:** a syntax error in a shipped script, or a real behaviour change in the libraries above.
-- **Run it locally:** `node tools/check.mjs`.
+- **Store images:** the second step, `tools/store-images.mjs`, lists the icon, the five screenshots and both
+  promo tiles, and checks each one against the store's image rules: 128×128 icon with 96×96 artwork and 16 px
+  of padding, 1280×800 screenshots at 24-bit PNG without alpha, 440×280 and 1400×560 promo tiles. The job
+  fails when a file is missing or breaks a rule, so a re-take cannot reach the store off-spec.
+- **Failure means:** a syntax error in a shipped script, a real behaviour change in the libraries above, or a
+  store image that no longer matches the rules.
+- **Run it locally:** `node tools/check.mjs` and `node tools/store-images.mjs`.
 
 ### 2. `pages.yml` — deploys `landing/` to GitHub Pages
 
@@ -265,7 +272,7 @@ on:
 - **Steps:** `actions/checkout@v4` → `actions/configure-pages@v5` → `actions/upload-pages-artifact@v3` with
   `path: landing` (artifact name `github-pages`) → `actions/deploy-pages@v4`.
 - **What gets published:** the contents of `landing/` only, at the site root. `index.html`, `privacy.html`,
-  `styles.css`, `app.js`, `assets/` and `download/verba-1.2.6.zip` are all relative, so they work under the
+  `styles.css`, `app.js`, `assets/` and `download/verba-1.2.7.zip` are all relative, so they work under the
   `/Verba/` sub-path without changes.
 - **Site:** <https://erdalbirinci.github.io/Verba/>
 - **Repository setting:** Pages must use **Source: GitHub Actions** (`build_type: workflow`). No `gh-pages` branch

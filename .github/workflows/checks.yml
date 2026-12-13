@@ -14,3 +14,5 @@ jobs:
           node-version: 20
       - name: Syntax and smoke tests
         run: node tools/check.mjs
+      - name: Store image rules
+        run: node tools/store-images.mjs
