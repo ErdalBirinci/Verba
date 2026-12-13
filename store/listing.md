@@ -109,7 +109,7 @@ device pixel ratio 1; the paths point at the files on disk.
    shows while the run is going and the restore button appears once it ends, so a frame holds one or the
    other.)
 4. Whole-page translation in progress, the bar counting through the article's own paragraphs, caught at
-   10 / 17 with the first paragraphs already Turkish — `store/screenshots/03-page-translation.png`. `node
+   10 / 30 with the first paragraphs already Turkish — `store/screenshots/03-page-translation.png`. `node
    tools/screenshots.mjs page` takes just this frame (danluu.com/teach-debugging, light theme); the frame is
    written as soon as ten blocks are done, because one late block of the article has no on-device model.
 5. Popup with a translated result, the engine and tone pickers, and the full-width "Translate a file" row
@@ -123,15 +123,14 @@ feature.
 In reserve: the hover tooltip on a single word with Ctrl held (`store/screenshots/02-hover-tooltip.png`),
 settings with glossary rows and per-site rules, the side panel with the local history list.
 
-MyMemory's free daily allowance was spent while these frames were taken, so 01, 03, 04, 05 and 06 come from
-Chrome's on-device engine (`node tools/screenshots.mjs card page pdf popup document --engine ondevice`). The UI
-is the same; only the engine label in the card's meta line differs. Without the flag the script uses the free API
-again.
+All six frames come from Chrome's on-device engine (`node tools/screenshots.mjs card hover page pdf popup
+document --engine ondevice`), so MyMemory's free daily allowance was not needed. The UI is the same; only the
+engine label in the card's meta line differs. Without the flag the script uses the free API again.
 
-All five frames show the 1.2.6 UI. 01, 03, 05 and 06 were taken from `extension/`, which is the source of the
-package; 04 was re-taken from the unpacked `verba-1.2.6.zip`, so the reader frame comes from the build that
-ships. Any frame can be taken from the package the same way: `node tools/screenshots.mjs card page pdf popup
-document --ext <unpacked verba-1.2.6.zip> --engine ondevice` reads that folder instead of `extension/`.
+All six frames were taken from the unpacked `verba-1.2.6.zip`, so each one shows the build that ships, not the
+working copy. 02 is the same size and comes from the same run, so it can replace a frame later. To re-take any
+frame from a package: `node tools/screenshots.mjs card hover page pdf popup document --ext <unpacked
+verba-1.2.6.zip> --engine ondevice` reads that folder instead of `extension/`.
 
 Capture these after loading the unpacked extension, on a real content page or a public PDF, with the browser at
 1280×800 and device pixel ratio 1. Store screenshots must show the real UI.
