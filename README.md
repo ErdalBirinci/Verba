@@ -160,8 +160,9 @@ Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
 │   └── download/verba-1.2.6.zip
 ├── store/
 │   ├── listing.md             copy-paste store sheet: descriptions, permissions, frames
-│   └── screenshots/           01…06, all 1280×800
-├── tools/                     build, test and screenshot scripts
+│   ├── screenshots/           01…06, all 1280×800
+│   └── promo/                 tiles: small 440×280, marquee 1400×560, LinkedIn card
+├── tools/                     build, test, screenshot and promo scripts
 └── .github/workflows/         checks.yml, pages.yml
 ```
 
@@ -192,6 +193,7 @@ dependencies and no `package.json`.
 | `powershell -File tools/package.ps1` | Builds `landing/download/verba-<manifest version>.zip` with forward-slash entries. |
 | `node tools/screenshots.mjs` | Takes the store frames: `card hover page pdf popup document`. |
 | `node tools/screenshots.mjs pdf --engine ondevice --ext <unzipped build>` | Takes one frame from the package that ships. Options: `--engine ondevice`, `--ext <dir>`, `--pdf <url>`. |
+| `node tools/promo.mjs` | Draws the store promo tiles, `store/promo/small-verba-440x280.png` and `store/promo/marquee-verba-1400x560.png`, with the landing colours and fonts. Needs Chrome. |
 | `node tools/make-icons.mjs` | Regenerates the icon set from the source mark. |
 
 The screenshot tool drives the real extension over the DevTools pipe. Branded Chrome ignores `--load-extension`,
