@@ -142,14 +142,16 @@ function shade(u, v) {
   return [r, g, b, 1];
 }
 
-function renderIcon(size, supersample = 4) {
+function renderIcon(size, supersample = 4, padding = 0) {
   const big = size * supersample;
   const hi = new Float32Array(big * big * 4);
+  const art = (size - padding * 2) * supersample;
 
   for (let y = 0; y < big; y += 1) {
     for (let x = 0; x < big; x += 1) {
-      const u = (x + 0.5) / big;
-      const v = (y + 0.5) / big;
+      const u = (x + 0.5 - padding * supersample) / art;
+      const v = (y + 0.5 - padding * supersample) / art;
+      if (u < 0 || u > 1 || v < 0 || v > 1) continue;
       const [r, g, b, a] = shade(u, v);
       const index = (y * big + x) * 4;
       hi[index] = r * a;
@@ -193,8 +195,10 @@ function renderIcon(size, supersample = 4) {
   return encodePng(size, size, out);
 }
 
+// The store icon is 96x96 of artwork inside a 128x128 image with 16 px of
+// transparent padding on every side (Chrome Web Store, "Supplying Images").
 for (const size of [16, 32, 48, 128]) {
   const file = join(iconsDir, `icon${size}.png`);
-  writeFileSync(file, renderIcon(size));
+  writeFileSync(file, renderIcon(size, 4, size === 128 ? 16 : 0));
   console.log(`wrote ${file}`);
 }

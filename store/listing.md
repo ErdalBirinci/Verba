@@ -12,9 +12,29 @@ from this workspace.
 - **Language:** English
 - **Version:** 1.2.6
 - **Package:** `landing/download/verba-1.2.6.zip` (manifest at the zip root, 47 files)
-- **Icon:** `extension/icons/icon128.png`
+- **Icon:** `extension/icons/icon128.png` — 128×128 PNG, 96×96 artwork with 16 px of transparent padding on
+  every side
 - **Homepage:** https://erdalbirinci.github.io/Verba/
 - **Privacy policy URL:** https://erdalbirinci.github.io/Verba/privacy.html
+
+## Store images
+
+Every image the upload asks for, in upload order. `node tools/store-images.mjs` prints this list and checks
+each file, so a re-take cannot drift from the rules.
+
+| Upload slot | File | Size | Rule |
+| --- | --- | --- | --- |
+| Store icon | `extension/icons/icon128.png` | 128×128 | PNG with alpha; 96×96 artwork and 16 px transparent padding per side |
+| Screenshot 1 | `store/screenshots/01-hero-card.png` | 1280×800 | square corners, full bleed, 24-bit PNG, no alpha |
+| Screenshot 2 | `store/screenshots/06-document-reader.png` | 1280×800 | same |
+| Screenshot 3 | `store/screenshots/04-pdf-viewer.png` | 1280×800 | same |
+| Screenshot 4 | `store/screenshots/03-page-translation.png` | 1280×800 | same |
+| Screenshot 5 | `store/screenshots/05-popup.png` | 1280×800 | same |
+| Small promo tile | `store/promo/small-verba-440x280.png` | 440×280 | 24-bit PNG, brand first, no screenshot, fills the region |
+| Marquee promo tile | `store/promo/marquee-verba-1400x560.png` | 1400×560 | same |
+
+`store/screenshots/02-hover-tooltip.png` stays off the upload: its tooltip text is too small once the store
+shows the frame at 640 px. The store also accepts 640×400 screenshots, but 1280×800 is preferred.
 
 ## Detailed description
 
@@ -145,9 +165,10 @@ because its tooltip text is small at that size.
 
 ## Small promo tile (440×280)
 
-`store/promo/small-verba-440x280.png` — the logo mark on the indigo→cyan gradient, the wordmark "Verba" and the
-tagline "Read the world in your language." under it, with a thin gradient rule along the bottom. The mark sits
-36 px from the left edge, inside the safe area; no screenshots in this tile. 24-bit PNG, no transparency.
+`store/promo/small-verba-440x280.png` — the logo mark on the indigo→cyan gradient and the wordmark "Verba" beside
+it, with a thin gradient rule along the bottom. The tile carries no other text, so it still reads at half size;
+the mark sits 36 px from the left edge, inside the safe area, and there is no screenshot in it. 24-bit PNG, no
+transparency.
 
 ## Marquee promo tile (1400×560)
 

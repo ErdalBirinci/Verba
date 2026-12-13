@@ -76,7 +76,6 @@ const SMALL = HEAD(440, 280, `
 `) + `
   <div class="body">
     <div class="row"><div class="mark">${MARK}</div><div class="word">Verba</div></div>
-    <p class="tag">Read the world in your language.</p>
   </div>
   <div class="bar"></div>
 </div></body></html>`;
