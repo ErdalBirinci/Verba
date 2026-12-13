@@ -145,8 +145,8 @@ the mark inside the safe area; no screenshots in this tile.
 
 1. Create a Chrome Web Store developer account and pay the one-time US$5 fee.
 2. Verify the contact email and enable 2FA on the publisher account.
-3. Hosting is done: `landing/` runs on Freebuff Sites at https://verba-615pwy.freebuff.site/ with the
-   policy at https://verba-615pwy.freebuff.site/privacy. Redeploy with `sites_deploy` after site edits.
+3. Hosting is done: `landing/` runs on GitHub Pages at https://erdalbirinci.github.io/Verba/ with the
+   policy at https://erdalbirinci.github.io/Verba/privacy.html. A push to `main` deploys it.
 4. Zip the contents of `extension/` so `manifest.json` sits at the zip root —
    `powershell -File tools/package.ps1` does this.
 5. Upload, paste the description, attach the five screenshots, add the privacy URL.

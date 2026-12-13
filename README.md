@@ -161,9 +161,6 @@ Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
 ├── store/
 │   ├── listing.md             copy-paste store sheet: descriptions, permissions, frames
 │   └── screenshots/           01…06, all 1280×800
-├── sites/                     alternative host (Freebuff Sites) for the same landing folder
-│   ├── manifest.json          assetsDirectory points at ../landing
-│   └── worker.js
 ├── tools/                     build, test and screenshot scripts
 └── .github/workflows/         checks.yml, pages.yml
 ```
@@ -274,12 +271,6 @@ on:
   The deploy call read the artifact list a moment too early. Re-running the job fixes it, and later runs are
   normally fine.
 - **Deploy by hand:** Actions → **pages** → **Run workflow**, or `gh workflow run pages.yml`.
-
-### Alternative host
-
-`sites/` holds a Freebuff Sites manifest for the same `landing/` folder (`assetsDirectory: ../landing`). That
-deployment lives at <https://verba-615pwy.freebuff.site/> and is independent of GitHub Pages. Change a page once,
-then update both hosts.
 
 ## Release process
 

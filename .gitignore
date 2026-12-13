@@ -2,7 +2,7 @@
 chrome.log
 dump.html
 
-# Freebuff Desktop bookkeeping
+# Desktop bookkeeping
 .freebuff/
 
 # Node
