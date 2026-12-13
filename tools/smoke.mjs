@@ -287,6 +287,63 @@ test("on-device reports download progress", async () => {
   delete globalThis.Translator;
 });
 
+test("on-device recovers when a short label is detected as another language", async () => {
+  const asked = [];
+  globalThis.LanguageDetector = {
+    create: async () => ({
+      detect: async () => [{ detectedLanguage: "ms", confidence: 0.31 }],
+      destroy() {},
+    }),
+  };
+  globalThis.Translator = {
+    availability: async ({ sourceLanguage, targetLanguage }) => {
+      asked.push(`${sourceLanguage}>${targetLanguage}`);
+      return sourceLanguage === "en" && targetLanguage === "de" ? "available" : "unavailable";
+    },
+    create: async ({ sourceLanguage }) => ({
+      translate: async () => (sourceLanguage === "en" ? "Mekong" : "salah"),
+      destroy() {},
+    }),
+  };
+
+  // "Mekong" comes back as Malay inside an English article. Malay is not a pair
+  // the model can do, and that used to end a whole page run.
+  // A target of its own keeps this test off the translator cache.
+  const result = await engines.translateOnDevice({ text: "Mekong", source: "auto", target: "de" });
+  assert.equal(result.text, "Mekong");
+  assert.equal(asked[0], "ms>de", "the detected language is tried first");
+  assert.ok(asked.includes("en>de"), "then the language of the text around it");
+
+  delete globalThis.Translator;
+  delete globalThis.LanguageDetector;
+});
+
+test("on-device still reports a pair it cannot do at all", async () => {
+  globalThis.LanguageDetector = {
+    create: async () => ({ detect: async () => [{ detectedLanguage: "ms" }], destroy() {} }),
+  };
+  globalThis.Translator = {
+    availability: async () => "unavailable",
+    create: async () => ({ translate: async () => "x", destroy() {} }),
+  };
+  await assert.rejects(
+    () => engines.translateOnDevice({ text: "Mekong", source: "auto", target: "de" }),
+    (error) => error.code === "ondevice-unsupported"
+  );
+  delete globalThis.Translator;
+  delete globalThis.LanguageDetector;
+});
+
+test("page mode does not stop on one block the model cannot do", () => {
+  const source = readFileSync(src("content/page.js"), "utf8");
+  const block = source.match(/const PAGE_FATAL_CODES = new Set\(\[([\s\S]*?)\]\)/)?.[1] ?? "";
+  assert.ok(block, "PAGE_FATAL_CODES is where a run decides to stop");
+  assert.ok(
+    !block.includes('"ondevice-unsupported"'),
+    "one unsupported block must skip itself, not end the page"
+  );
+});
+
 test("AI batch parses numbered blocks", async () => {
   globalThis.fetch = async () =>
     new Response(

@@ -51,6 +51,7 @@
       index: 0,
       followed: 0,
       switchCode: "",
+      truncated: false,
       hideTimer: null,
       observer: null,
       followTimer: null,

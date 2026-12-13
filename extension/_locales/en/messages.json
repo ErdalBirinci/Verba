@@ -726,6 +726,12 @@
   "viewerDone": {
     "message": "Document translated"
   },
+  "viewerMoreBlocks": {
+    "message": "$COUNT$ block(s) translated · press Translate for the rest",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
   "viewerDoneSkipped": {
     "message": "Document translated · blocks left as-is: $COUNT$",
     "placeholders": {
@@ -788,6 +794,12 @@
     "placeholders": {
       "COUNT": { "content": "$1" },
       "BUDGET": { "content": "$2" }
+    }
+  },
+  "pageMoreBlocks": {
+    "message": "$COUNT$ block(s) translated · the rest of the page is waiting",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
     }
   },
   "pageSwitchEngine": {

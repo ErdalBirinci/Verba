@@ -452,6 +452,7 @@ function restore() {
   for (const block of state.blocks) {
     block.node.textContent = block.original;
     block.node.classList.remove("is-translated");
+    block.done = false;
   }
   state.translated = 0;
   nodes.restore.hidden = true;
@@ -479,11 +480,14 @@ async function translateDocument() {
     return;
   }
 
+  // A second press continues after the blocks the first one finished, so the
+  // budget never leaves the rest of a long file out of reach.
   const units = state.blocks
-    .filter((block) => block.original.length >= MIN_UNIT_LENGTH)
+    .filter((block) => block.original.length >= MIN_UNIT_LENGTH && !block.done)
     .slice(0, MAX_UNITS);
   if (!units.length) {
-    nodes.empty.hidden = false;
+    // A finished file has no blocks left; it is not an empty one.
+    if (!state.translated) nodes.empty.hidden = false;
     return;
   }
 
@@ -517,6 +521,7 @@ async function translateDocument() {
       block.node.textContent = text;
       block.node.dir = "auto";
       block.node.classList.add("is-translated");
+      block.done = true;
       state.translated += 1;
     });
     skipped += failed.length;
@@ -544,12 +549,19 @@ async function translateDocument() {
     return;
   }
 
+  // Blocks this press did not reach: say so rather than claim the whole file.
+  const remaining = state.blocks.some(
+    (block) => block.original.length >= MIN_UNIT_LENGTH && !block.done
+  );
+
   setStatus(
     state.aborted
       ? t("viewerStopped")
-      : skipped > 0
-        ? t("viewerDoneSkipped", [String(skipped)])
-        : t("viewerDone")
+      : remaining
+        ? t("viewerMoreBlocks", [String(state.translated)])
+        : skipped > 0
+          ? t("viewerDoneSkipped", [String(skipped)])
+          : t("viewerDone")
   );
 }
 

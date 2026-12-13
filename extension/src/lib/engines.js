@@ -257,6 +257,73 @@ function translatorApi() {
   return globalThis.Translator ?? globalThis.ai?.translator ?? null;
 }
 
+// The source language that worked for the last automatic on-device call. Short
+// labels are the ones detection gets wrong, and the block after one of them is
+// almost always in the same language as the block before it.
+let lastSourceLanguage = "";
+
+// Chrome builds a translator from the language pack each time, which costs far
+// more than the translation itself. One instance per pair serves the whole run.
+const translators = new Map();
+
+// One detector for the whole run: building it costs more than the detection.
+let detectorInstance = null;
+
+async function detectorFor(Detector) {
+  if (!detectorInstance) detectorInstance = await Detector.create();
+  return detectorInstance;
+}
+
+async function translatorFor(Translator, { source, target, onStatus }) {
+  const key = `${source}|${target}`;
+  const ready = translators.get(key);
+  if (ready) return ready;
+
+  const translator = await Translator.create({
+    sourceLanguage: source,
+    targetLanguage: target,
+    monitor(monitor) {
+      if (typeof onStatus !== "function") return;
+      try {
+        monitor.addEventListener("downloadprogress", (event) => {
+          onStatus({ stage: "downloading", progress: Number(event?.loaded ?? 0) });
+        });
+      } catch {
+        // Older Chrome builds do not emit download progress.
+      }
+    },
+  });
+  translators.set(key, translator);
+  return translator;
+}
+
+/**
+ * The source language to hand to the model.
+ *
+ * Detection on a short label goes wrong more often than on a sentence: "Mekong"
+ * inside an English article comes back as Malay. A pair the model cannot do
+ * must not end a run either, so the detected language is tried first, then the
+ * source of the previous block, then English.
+ */
+async function pickSource(Translator, { source, detected, target }) {
+  const availability = (code) =>
+    code === target
+      ? Promise.resolve("available")
+      : Translator.availability({ sourceLanguage: code, targetLanguage: target });
+
+  if (source !== "auto") return { code: source, availability: await availability(source) };
+
+  const tried = new Set();
+  for (const code of [detected, lastSourceLanguage, "en"]) {
+    if (!code || tried.has(code)) continue;
+    tried.add(code);
+    const state = await availability(code);
+    if (state !== "unavailable") return { code, availability: state };
+  }
+
+  return { code: detected ?? "en", availability: "unavailable" };
+}
+
 export function onDeviceSupported() {
   return typeof translatorApi()?.create === "function";
 }
@@ -270,66 +337,59 @@ export async function translateOnDevice({ text, source, target, onStatus }) {
     );
   }
 
-  let sourceCode = source;
   let detected = null;
 
-  if (sourceCode === "auto") {
-    const Detector = globalThis.LanguageDetector;
-    if (typeof Detector?.create !== "function") {
-      throw new TranslateError(
-        "On-device translation needs a known source language in this Chrome build. Pick one, or use Auto.",
-        "ondevice-source"
-      );
+  if (source === "auto") {
+    // A word or a short label says too little about its language, and detection
+    // on one is what goes wrong. The language of the text around it wins.
+    if (text.trim().length >= 24 || !lastSourceLanguage) {
+      const Detector = globalThis.LanguageDetector;
+      if (typeof Detector?.create !== "function") {
+        throw new TranslateError(
+          "On-device translation needs a known source language in this Chrome build. Pick one, or use Auto.",
+          "ondevice-source"
+        );
+      }
+      const detector = await detectorFor(Detector);
+      const results = await detector.detect(text);
+      const best = Array.isArray(results) ? results[0] : null;
+      if (!best?.detectedLanguage) {
+        throw new TranslateError("Could not detect the source language on this device.", "ondevice-detect");
+      }
+      detected = best.detectedLanguage;
     }
-    const detector = await Detector.create();
-    const results = await detector.detect(text);
-    detector.destroy?.();
-    const best = Array.isArray(results) ? results[0] : null;
-    if (!best?.detectedLanguage) {
-      throw new TranslateError("Could not detect the source language on this device.", "ondevice-detect");
-    }
-    sourceCode = best.detectedLanguage;
-    detected = best.detectedLanguage;
   }
+
+  const picked = await pickSource(Translator, { source, detected, target });
+  const sourceCode = picked.code;
 
   if (sourceCode === target) return { text, detected: sourceCode };
 
-  const availability = await Translator.availability({
-    sourceLanguage: sourceCode,
-    targetLanguage: target,
-  });
-
-  if (availability === "unavailable") {
+  if (picked.availability === "unavailable") {
     throw new TranslateError(
       `Chrome's on-device model does not support ${sourceCode} → ${target} yet. Try the free API instead.`,
       "ondevice-unsupported"
     );
   }
 
-  onStatus?.({ stage: availability });
+  onStatus?.({ stage: picked.availability });
 
-  const translator = await Translator.create({
-    sourceLanguage: sourceCode,
-    targetLanguage: target,
-    monitor(monitor) {
-      if (typeof onStatus !== "function") return;
-      try {
-        monitor.addEventListener("downloadprogress", (event) => {
-          onStatus({ stage: "downloading", progress: Number(event?.loaded ?? 0) });
-        });
-      } catch {
-        // Older Chrome builds do not emit download progress.
-      }
-    },
-  });
+  const translator = await translatorFor(Translator, { source: sourceCode, target, onStatus });
 
   onStatus?.({ stage: "ready" });
 
   try {
     const translated = await translator.translate(text);
-    return { text: translated, detected };
-  } finally {
-    translator.destroy?.();
+    // Remembered for the next block: one wrong detection on a short label is
+    // then corrected by the language of the text around it.
+    if (source === "auto") lastSourceLanguage = sourceCode;
+    // The language that produced the translation, not the one detection first
+    // guessed: a corrected short label must not be labelled with the wrong one.
+    return { text: translated, detected: source === "auto" ? sourceCode : detected };
+  } catch (error) {
+    // A broken instance is dropped, so the next block builds a fresh one.
+    translators.delete(`${sourceCode}|${target}`);
+    throw error;
   }
 }
 

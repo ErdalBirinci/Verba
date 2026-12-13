@@ -13,8 +13,11 @@
   const { state, send, bootstrap, ensureRoot, HOST_ID, MAX_SELECTION } = V;
   const { t } = globalThis.VerbaI18n;
 
-  const PAGE_MAX_SEGMENTS = 30;
-  const PAGE_MAX_CHARS = 3000;
+  // A long article holds several hundred text nodes. The first pass takes the
+  // whole page; these two numbers are only a guard against a runaway document,
+  // and the bar says so and offers Continue when they are reached.
+  const PAGE_MAX_SEGMENTS = 400;
+  const PAGE_MAX_CHARS = 24000;
   // The AI engine translates a page in batches of this many blocks per request.
   const PAGE_BATCH_SIZE = 8;
   // Infinite feeds keep rendering text forever, so following stops after this
@@ -22,13 +25,14 @@
   const FOLLOW_BUDGET = 240;
   // These errors repeat for every block (missing key, rejected key, quota),
   // so page mode stops at the first one instead of burning the whole budget.
+  // A language pair the on-device model cannot do is not here: it belongs to
+  // one block, and stopping the run would leave the rest of the page as it was.
   const PAGE_FATAL_CODES = new Set([
     "missing-key",
     "auth",
     "quota",
     "rate-limit",
     "ondevice-unavailable",
-    "ondevice-unsupported",
     "ondevice-source",
   ]);
   const BILINGUAL_SELECTOR = "p, li, h1, h2, h3, h4, h5, h6, blockquote, dd, dt, figcaption, td, th";
@@ -308,15 +312,61 @@
       return;
     }
 
+    // More text than one pass takes: the bar offers Continue instead of
+    // claiming the page is done with half of it left in the original language.
+    const total = bilingual
+      ? collectPageBlocks(Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY).length
+      : collectPageSegments(Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY).length;
+
     state.page.running = true;
     state.page.aborted = false;
     state.page.segments = units;
     state.page.index = 0;
     state.page.followed = 0;
     state.page.switchCode = "";
+    state.page.truncated = units.length < total;
 
     const finished = await runPageQueue(units, bilingual ? addBilingual : applySegment);
-    if (finished && !state.page.aborted) startFollowing();
+    if (!finished || state.page.aborted) return;
+    if (state.page.truncated) showPageMore();
+    else startFollowing();
+  }
+
+  /** "There is more on this page": the rest waits for one more press. */
+  function showPageMore() {
+    stopFollowing();
+    window.clearTimeout(state.page.hideTimer);
+    setPageBar({ visible: true, text: t("pageMoreBlocks", [String(state.page.index)]), mode: "paused" });
+  }
+
+  /** Translates the blocks the first pass did not reach. */
+  async function continuePage() {
+    if (state.page.running) return;
+    const bilingual = state.settings?.pageMode === "bilingual";
+    const taken = bilingual ? state.page.added : state.page.originals;
+    const fresh = (bilingual
+      ? collectPageBlocks(PAGE_MAX_SEGMENTS, PAGE_MAX_CHARS)
+      : collectPageSegments(PAGE_MAX_SEGMENTS, PAGE_MAX_CHARS)
+    ).filter((unit) => !taken.has(bilingual ? unit.element : unit.node));
+
+    if (!fresh.length) {
+      state.page.truncated = false;
+      setPageBar({ visible: true, text: t("pageDone"), mode: "done" });
+      window.clearTimeout(state.page.hideTimer);
+      state.page.hideTimer = window.setTimeout(() => setPageBar({ visible: false }), 9000);
+      return;
+    }
+
+    state.page.truncated = fresh.length >= PAGE_MAX_SEGMENTS;
+    state.page.running = true;
+    state.page.aborted = false;
+    state.page.index = 0;
+    state.page.segments = fresh;
+
+    const finished = await runPageQueue(fresh, bilingual ? addBilingual : applySegment);
+    if (!finished || state.page.aborted) return;
+    if (state.page.truncated) showPageMore();
+    else startFollowing();
   }
 
   function pageEngine() {
@@ -559,6 +609,7 @@
     state.page.index = 0;
     state.page.followed = 0;
     state.page.switchCode = "";
+    state.page.truncated = false;
     setPageBar({ visible: true, text: t("pageRestored"), mode: "done" });
     window.clearTimeout(state.page.hideTimer);
     state.page.hideTimer = window.setTimeout(() => setPageBar({ visible: false }), 3000);
@@ -586,7 +637,12 @@
     pageBar.querySelector('[data-action="page-restore"]').addEventListener("click", () => restorePage());
     pageBar.querySelector('[data-action="page-close"]').addEventListener("click", () => setPageBar({ visible: false }));
     pageBar.querySelector('[data-action="page-switch"]').addEventListener("click", () => switchPageEngine());
-    pageBar.querySelector('[data-action="page-continue"]').addEventListener("click", () => resumeFollowing());
+    pageBar.querySelector('[data-action="page-continue"]').addEventListener("click", () => {
+      // A page that stopped on the block budget continues where it stopped; a
+      // feed that stopped on its own budget keeps following new content.
+      if (state.page.truncated) continuePage();
+      else resumeFollowing();
+    });
   }
 
   V.page = { translatePage, blockFor, inlineRange, replaceSelection, replaceParagraph };
