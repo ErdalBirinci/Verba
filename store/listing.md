@@ -145,8 +145,22 @@ because its tooltip text is small at that size.
 
 ## Small promo tile (440×280)
 
-Logo mark on the indigo→cyan gradient, wordmark "Verba", tagline "Read the world in your language." Keep
-the mark inside the safe area; no screenshots in this tile.
+`store/promo/small-verba-440x280.png` — the logo mark on the indigo→cyan gradient, the wordmark "Verba" and the
+tagline "Read the world in your language." under it, with a thin gradient rule along the bottom. The mark sits
+36 px from the left edge, inside the safe area; no screenshots in this tile. 24-bit PNG, no transparency.
+
+## Marquee promo tile (1400×560)
+
+`store/promo/marquee-verba-1400x560.png` — the same mark and wordmark at a larger size on the left, the tagline
+"Read the world in your language." in Instrument Serif under it with "your language." in italic, a faint mark
+bleeding off the right edge, and a short gradient rule at the bottom left. 24-bit PNG, no transparency.
+
+Both tiles use the tokens from `landing/styles.css` (`#06050b` ground, `#f5f2fc` text, `#a6a1c0` muted, the
+indigo→violet→cyan gradient, Inter and Instrument Serif) and are drawn by Chrome at device pixel ratio 1:
+
+    node tools/promo.mjs
+
+It writes both files again, so a brand change reaches the tiles in one run.
 
 ## Submission checklist
 
