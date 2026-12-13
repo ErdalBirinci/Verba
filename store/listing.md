@@ -92,11 +92,12 @@ the engine you chose.
 ## Screenshot plan (1280×800)
 
 Chrome Web Store takes at most five, so this is the running order and one frame stays in reserve for the
-landing page or a later store update. Each frame comes from the unpacked extension in Chrome 158 at 1280×800,
-device pixel ratio 1; the paths point at the files on disk.
+landing page or a later store update. Each frame comes from the unpacked extension in Chrome 158 at 1280×800;
+every frame is captured at device pixel ratio 1 except 05, whose popup is drawn at about 1.2× (see below). The
+paths point at the files on disk.
 
-1. Hero: the result card over an article, target Turkish, the translated paragraph in place and the action
-   row on its own line under the meta line — `store/screenshots/01-hero-card.png`. `node tools/screenshots.mjs
+1. Hero: the result card over an article, target Turkish, the selected paragraph highlighted behind it and the
+   action row on its own line under the meta line — `store/screenshots/01-hero-card.png`. `node tools/screenshots.mjs
    card` re-takes it.
 2. Word document in Verba's reader: headings, paragraphs and a table taken from a real .docx and translated
    in place, with "Document translated" in the top bar — `store/screenshots/06-document-reader.png`. `node
@@ -113,7 +114,9 @@ device pixel ratio 1; the paths point at the files on disk.
    tools/screenshots.mjs page` takes just this frame (danluu.com/teach-debugging, light theme); the frame is
    written as soon as ten blocks are done, because one late block of the article has no on-device model.
 5. Popup with a translated result, the engine and tone pickers, and the full-width "Translate a file" row
-   (PDF · Word · Excel) under the Translate button — `store/screenshots/05-popup.png`. `node
+   (PDF · Word · Excel) under the Translate button — `store/screenshots/05-popup.png`. The popup is 384 px
+   wide, so it is drawn at about 1.2× on a plain dark surface: the whole popup fits the 800 px frame and the
+   text still reads once the store shows the frame at 640 px. No border, no shadow, nothing added. `node
    tools/screenshots.mjs popup` re-takes it. The result comes from the free API or the on-device engine, not
    a streamed AI reply, because the AI engine needs the owner's key.
 
@@ -134,6 +137,11 @@ verba-1.2.6.zip> --engine ondevice` reads that folder instead of `extension/`.
 
 Capture these after loading the unpacked extension, on a real content page or a public PDF, with the browser at
 1280×800 and device pixel ratio 1. Store screenshots must show the real UI.
+
+Checked against the store's image rules on 13 December 2026: every file is 1280×800 at 24-bit PNG with no alpha,
+full bleed with square corners, and no browser UI in any frame (no tab strip, address bar, window buttons or
+toolbar). The store shows each frame at 640×400, so read the half-size copy before upload. 02 is in reserve
+because its tooltip text is small at that size.
 
 ## Small promo tile (440×280)
 

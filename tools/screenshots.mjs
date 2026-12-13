@@ -186,7 +186,7 @@ function waitFor(fn, timeoutMs, label) {
  * Tabs
  * ---------------------------------------------------------------- */
 
-async function openTab(url, width = 1280, height = 800) {
+async function openTab(url, width = 1280, height = 800, deviceScaleFactor = 1) {
   const { targetId } = await send("Target.createTarget", { url });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   contexts.set(sessionId, []);
@@ -194,7 +194,7 @@ async function openTab(url, width = 1280, height = 800) {
   await send("Runtime.enable", {}, sessionId);
   await send(
     "Emulation.setDeviceMetricsOverride",
-    { width, height, deviceScaleFactor: 1, mobile: false },
+    { width, height, deviceScaleFactor, mobile: false },
     sessionId
   );
 
@@ -267,8 +267,14 @@ async function tellTab(bridge, match, message) {
  * Frames
  * ---------------------------------------------------------------- */
 
-async function openArticle() {
-  const article = await openTab(ARTICLE);
+/**
+ * The article frames are captured at 1:1. A 1.25x zoom was tried to make the
+ * card text larger, but Wikipedia's header overlaps itself at the narrower
+ * layout width, so the frame looked broken. The popup frame does scale, because
+ * its page is plain markup.
+ */
+async function openArticle(zoom = 1) {
+  const article = await openTab(ARTICLE, Math.round(1280 / zoom), Math.round(800 / zoom), zoom);
   await waitFor(
     async () => (await article.evaluate("document.readyState")) === "complete",
     45000,
@@ -609,26 +615,36 @@ async function framePopup(extensionId) {
   const { height } = await popup.evaluate(
     "({ height: Math.ceil(document.body.getBoundingClientRect().height) })"
   );
+  // The popup is drawn as large as the 800 px frame allows and no larger, so
+  // the whole popup stays in the picture and its text is still readable once
+  // the store shows the frame at 640 px wide. 760 px of height are free.
+  const popupHeight = Math.min(height, 860);
+  const scale = Math.min(2, Math.round((760 / popupHeight) * 100) / 100);
+  await send(
+    "Emulation.setDeviceMetricsOverride",
+    { width: 420, height: 900, deviceScaleFactor: scale, mobile: false },
+    popup.sessionId
+  );
+  await sleep(300);
   const raw = await send(
     "Page.captureScreenshot",
     {
       format: "png",
       captureBeyondViewport: true,
-      clip: { x: 0, y: 0, width: 384, height: Math.min(height, 860), scale: 1 },
+      clip: { x: 0, y: 0, width: 384, height: popupHeight, scale: 1 },
     },
     popup.sessionId
   );
 
-  // The popup's natural 384 px width is too narrow for the store frame, so it is
-  // placed on a 1280×800 stage; the popup itself is untouched.
+  // The popup's natural 384 px width is too narrow for the store frame, so the
+  // scaled capture is placed on a plain 1280×800 stage; the popup itself is
+  // untouched and no frame, border or shadow is drawn around it.
   const stage = await openTab(
     `data:text/html;charset=utf-8,${encodeURIComponent(`<!doctype html><html><head><meta charset="utf-8"><style>
       html,body{margin:0;width:1280px;height:800px;overflow:hidden}
       body{background:radial-gradient(900px 520px at 22% 18%, #2a1e52 0%, #14101f 48%, #0b0910 100%);
         display:grid;place-items:center;font-family:Inter,system-ui,sans-serif}
-      .frame{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);
-        box-shadow:0 34px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.4)}
-      .frame img{display:block;width:384px}
+      .frame img{display:block;width:${Math.round(384 * scale)}px}
     </style></head><body><div class="frame"><img id="popup" alt=""></div></body></html>`)}`
   );
   // The picture enters the stage through the page, so it never has to fit in a
