@@ -340,5 +340,5 @@ you chose. The full policy is at <https://erdalbirinci.github.io/Verba/privacy.h
 
 ## License
 
-No license file is included yet. The pdf.js copy in `extension/vendor/` is Apache-2.0 and ships with its own
-`pdf.LICENSE`. Until a project license is added, ask the repository owner before reusing the code.
+Verba is released under the MIT License. See [LICENSE](LICENSE). The pdf.js copy in `extension/vendor/`
+remains Apache-2.0 and ships with its own `pdf.LICENSE`.
