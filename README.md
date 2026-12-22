@@ -195,7 +195,7 @@ Requirements: Node 18+ (CI uses 20) and Chrome 116+. There are no npm dependenci
 | `node tools/screenshots.mjs pdf --engine ondevice --ext <unzipped build>` | Takes one frame from the package that ships. Options: `--engine ondevice`, `--ext <dir>`, `--pdf <url>`. |
 | `node tools/store-images.mjs` | Lists the icon, the five screenshots and both promo tiles, and checks each against the store's image rules. |
 | `node tools/promo.mjs` | Draws the store promo tiles, `store/promo/small-verba-440x280.png` and `store/promo/marquee-verba-1400x560.png`, with the landing colours and fonts. Needs Chrome. |
-| `node tools/video.mjs` | Builds `store/promo/verba-linkedin-30s.mp4`: a 30 s, 1920×1080, 30 fps promo clip from the store screenshots with on-screen English captions. Muxes the English voiceover track `store/promo/verba-linkedin-30s-en.mp3` when it exists; the narration lines sit at the top of the script. Needs ffmpeg and the Windows Segoe UI fonts. |
+| `node tools/video.mjs` | Builds `store/promo/verba-linkedin-30s.mp4`: a 30 s, 1920×1080, 30 fps promo clip from the store screenshots with on-screen English captions. Muxes the English voiceover track `store/promo/verba-linkedin-30s-en.mp3` when it exists and lays a quiet synthesised music bed under it; the narration lines sit at the top of the script. Needs ffmpeg and the Windows Segoe UI fonts. |
 | `node tools/make-icons.mjs` | Regenerates the icon set from the source mark. |
 
 The screenshot tool drives the real extension over the DevTools pipe. Branded Chrome ignores `--load-extension`,

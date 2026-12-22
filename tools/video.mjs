@@ -8,6 +8,9 @@
 //   4. Sixty eight languages, three engines: on-device, a free API, or your own AI key.
 //   5. PDF, Word and Excel files open in Verba's reader and translate in place.
 //   6. No account, no tracking. Free at erdalbirinci dot github dot io slash Verba.
+// Under the voice sits a quiet bed of synthesised sine pads (no samples, so no
+// licence to track). The chords are Am, F, C, G, Am, F, one every 5 s, mixed at
+// -33 LUFS so the voice stays about 17 LU above the music.
 // Usage: node tools/video.mjs [out.mp4]
 
 import { execFileSync } from "node:child_process";
@@ -156,6 +159,42 @@ scenes.push({
 
 const ff = (args) => execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", ...args], { stdio: "inherit" });
 
+// Synthesise a soft pad bed: four sine notes per chord, cross-faded every 5 s.
+const CHORDS = [
+  [110.0, 164.81, 220.0, 261.63], // Am
+  [87.31, 130.81, 174.61, 220.0], // F
+  [130.81, 196.0, 261.63, 329.63], // C
+  [98.0, 146.83, 196.0, 246.94], // G
+  [110.0, 164.81, 220.0, 261.63], // Am
+  [87.31, 130.81, 174.61, 220.0], // F
+];
+function makeMusic(file) {
+  const inputs = [];
+  const graph = [];
+  const labels = [];
+  let n = 0;
+  CHORDS.forEach((chord, k) => {
+    const ids = chord.map((f) => {
+      inputs.push("-f", "lavfi", "-i", `sine=frequency=${f}:duration=6.5:sample_rate=48000`);
+      return n++;
+    });
+    const delay = k === 0 ? 0 : k * 5000 - 750;
+    graph.push(
+      ids.map((i) => `[${i}:a]`).join("") +
+        `amix=inputs=${ids.length}:normalize=0,afade=t=in:st=0:d=1.6,afade=t=out:st=4.9:d=1.6,adelay=${delay}|${delay}[c${k}]`
+    );
+    labels.push(`[c${k}]`);
+  });
+  graph.push(
+    `${labels.join("")}amix=inputs=${CHORDS.length}:normalize=0:duration=longest,` +
+      `highpass=f=70,lowpass=f=1500,aecho=0.8:0.6:180|320:0.35|0.2,` +
+      `pan=stereo|c0=c0|c1=c0,stereowiden=delay=20:feedback=0.3:crossfeed=0.2:drymix=0.85,` +
+      `atrim=0:30,afade=t=in:st=0:d=0.6,afade=t=out:st=27.5:d=2.5,` +
+      `loudnorm=I=-33:TP=-2:LRA=3,aresample=48000[m]`
+  );
+  ff([...inputs, "-filter_complex", graph.join(";"), "-map", "[m]", "-c:a", "pcm_s16le", file]);
+}
+
 try {
   // Render each scene to its own exact 5.5 s segment first.
   const segs = scenes.map((scene, i) => {
@@ -184,10 +223,20 @@ try {
     last = label;
   }
   const withVo = existsSync(voTrack);
-  const audio = withVo ? ["-map", `${segs.length}:a`, "-c:a", "aac", "-b:a", "192k", "-ar", "48000"] : [];
+  const music = join(tmp, "music.wav");
+  if (withVo) {
+    makeMusic(music);
+    graph.push(
+      `[${segs.length}:a]anull[vo];[${segs.length + 1}:a]anull[mu];` +
+        `[vo][mu]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:level=disabled,afade=t=out:st=29.6:d=0.4[aout]`
+    );
+  }
+  const audio = withVo
+    ? ["-map", "[aout]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
+    : [];
   ff([
     ...inputs,
-    ...(withVo ? ["-i", voTrack] : []),
+    ...(withVo ? ["-i", voTrack, "-i", music] : []),
     "-filter_complex", graph.join(";"),
     "-map", "[vout]",
     ...audio,
@@ -203,7 +252,7 @@ try {
     ["-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height,r_frame_rate,duration", "-of", "compact=p=0", out],
     { encoding: "utf8" }
   ).trim().replace(/\n/g, " | ");
-  console.log(`wrote ${out} (${probe})${withVo ? " with voiceover" : " silent"}`);
+  console.log(`wrote ${out} (${probe})${withVo ? " with voiceover and music bed" : " silent"}`);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }
