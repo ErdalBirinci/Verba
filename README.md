@@ -190,7 +190,7 @@ Requirements: Node 18+ (CI uses 20) and Chrome 116+. There are no npm dependenci
 | `node tools/check.mjs` | Parses every shipped script and runs the offline smoke suite. This is the CI gate. |
 | `node tools/page-check.mjs` | Browser check: a link-first paragraph stays a paragraph, and Restore returns the exact HTML. Needs Chrome. |
 | `node tools/smoke.mjs` | The suite on its own: settings, engine fallbacks, AI batch parsing, stream client, manifest targets, locale parity. |
-| `node tools/package.mjs` | Builds `landing/download/verba-<manifest version>.zip` with forward-slash entries, then checks the name, the root `manifest.json`, every file in it, and that `landing/index.html`, `store/listing.md` and `README.md` name the same version. Exits 1 on a mismatch. |
+| `node tools/package.mjs` | Builds `landing/download/verba-<manifest version>.zip` with forward-slash entries, then checks the name, the root `manifest.json`, every file in it, and that `landing/index.html`, `store/listing.md`, `README.md` and the two extension page footers name the same version. Exits 1 on a mismatch. |
 | `node tools/screenshots.mjs` | Takes the store frames: `card hover page pdf popup document`. |
 | `node tools/screenshots.mjs pdf --engine ondevice --ext <unzipped build>` | Takes one frame from the package that ships. Options: `--engine ondevice`, `--ext <dir>`, `--pdf <url>`. |
 | `node tools/store-images.mjs` | Lists the icon, the five screenshots and both promo tiles, and checks each against the store's image rules. |
@@ -250,7 +250,8 @@ jobs:
   root with the same version, that all 47 files of `extension/` are inside with the same bytes, and that the zip
   holds nothing else. It also reads the hand-written version strings: every download link and `v`-label in
   `landing/index.html`, the version line, package paths and newest release-notes heading in `store/listing.md`,
-  and the badge, download label and every zip name in `README.md` must match the manifest. A source change
+  the badge, download label and every zip name in `README.md`, and the footer version in
+  `extension/src/options.html` and `extension/src/welcome.html` must match the manifest. A source change
   without a new package, a leftover release, or a document that still points at the old zip fails the job.
 - **Failure means:** a syntax error in a shipped script, a real behaviour change in the libraries above, or a
   store image that no longer matches the rules.

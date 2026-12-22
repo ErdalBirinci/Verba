@@ -9,9 +9,9 @@
  *
  * - the archive is `landing/download/verba-<manifest version>.zip`, and no
  *   other zip sits in that folder (an old release left behind fails the run),
- * - the hand-written version strings in `landing/index.html`, `store/listing.md`
- *   and `README.md` name the same version, so no document points at an older
- *   zip,
+ * - the hand-written version strings in `landing/index.html`, `store/listing.md`,
+ *   `README.md` and the two extension page footers name the same version, so no
+ *   page or document points at an older version,
  * - `manifest.json` is at the root of the zip and carries the same version,
  * - every file under `extension/` is in the zip with the same bytes, and the
  *   zip holds nothing else.
@@ -194,6 +194,16 @@ const VERSION_REFS = [
     file: "README.md",
     pattern: /verba-(\d+\.\d+\.\d+)\.zip/g,
     what: "package name",
+  },
+  {
+    file: "extension/src/options.html",
+    pattern: /Verba (\d+\.\d+\.\d+)/g,
+    what: "footer version",
+  },
+  {
+    file: "extension/src/welcome.html",
+    pattern: /Verba (\d+\.\d+\.\d+)/g,
+    what: "footer version",
   },
 ];
 
