@@ -156,7 +156,7 @@ Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
 │                              stream, docrun (the document chunk runner)
 ├── landing/                   the public site, and the download it points at
 │   ├── index.html, privacy.html, styles.css, app.js
-│   ├── assets/logo.svg
+│   ├── assets/                logo.svg, promo clip, poster, English captions
 │   └── download/verba-1.2.7.zip
 ├── store/
 │   ├── listing.md             copy-paste store sheet: descriptions, permissions, frames

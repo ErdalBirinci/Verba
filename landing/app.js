@@ -13,6 +13,46 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   /* ---------------------------------------------------------------- *
+   * Hero promo film
+   * ---------------------------------------------------------------- */
+
+  // The hero clip loops muted. Visitors who ask for less motion get the
+  // poster frame until they press play.
+  const promo = $("#promo-video");
+  if (promo) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      promo.removeAttribute("autoplay");
+      promo.pause();
+    }
+
+    // Subtitles print in a strip under the picture, because the browser sizes
+    // native cues from the clip height and they turn tiny in a small frame.
+    // The track stays in hidden mode so the player's CC button can still
+    // bring native captions back, for fullscreen; the strip then steps aside.
+    const track = promo.textTracks[0];
+    const sub = $("#promo-sub");
+    const paintSub = () => {
+      if (!track || !sub) return;
+      if (track.mode === "showing") {
+        if (sub.textContent) sub.textContent = "";
+        return;
+      }
+      track.mode = "hidden";
+      const cue = track.activeCues && track.activeCues[0];
+      const next = cue ? cue.text : "";
+      if (sub.textContent !== next) sub.textContent = next;
+    };
+    if (track) {
+      // The markup marks the track as default so it exists for the CC button.
+      // Start it hidden and let paintSub print the cues in the strip instead.
+      track.mode = "hidden";
+      track.addEventListener("cuechange", paintSub);
+      promo.addEventListener("timeupdate", paintSub);
+      paintSub();
+    }
+  }
+
+  /* ---------------------------------------------------------------- *
    * Scroll reveal
    * ---------------------------------------------------------------- */
 
