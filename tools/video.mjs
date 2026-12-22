@@ -1,5 +1,13 @@
 // Builds the 30-second LinkedIn promo clip from the real store screenshots.
 // Requires ffmpeg on PATH and the Segoe UI fonts that ship with Windows.
+// If store/promo/verba-linkedin-30s-en.mp3 exists, it is muxed as the English
+// voiceover track. That track is one line per scene, spoken by a neural voice:
+//   1. Read anything in your language. Verba is a free AI translator for Chrome.
+//   2. Select text, press Alt T, and the translation appears right where you are.
+//   3. Or translate a whole page: replace it, or keep both languages side by side.
+//   4. Sixty eight languages, three engines: on-device, a free API, or your own AI key.
+//   5. PDF, Word and Excel files open in Verba's reader and translate in place.
+//   6. No account, no tracking. Free at erdalbirinci dot github dot io slash Verba.
 // Usage: node tools/video.mjs [out.mp4]
 
 import { execFileSync } from "node:child_process";
@@ -18,6 +26,7 @@ if (!existsSync(BOLD) || !existsSync(REG)) {
 }
 
 const shot = (name) => join(root, "store/screenshots", name);
+const voTrack = join(root, "store/promo/verba-linkedin-30s-en.mp3");
 const tmp = mkdtempSync(join(tmpdir(), "verba-video-"));
 let fileNo = 0;
 const esc = (p) => p.replace(/\\/g, "/").replace(/:/g, "\\:");
@@ -174,10 +183,14 @@ try {
     );
     last = label;
   }
+  const withVo = existsSync(voTrack);
+  const audio = withVo ? ["-map", `${segs.length}:a`, "-c:a", "aac", "-b:a", "192k", "-ar", "48000"] : [];
   ff([
     ...inputs,
+    ...(withVo ? ["-i", voTrack] : []),
     "-filter_complex", graph.join(";"),
     "-map", "[vout]",
+    ...audio,
     "-r", String(FPS),
     "-t", "30",
     "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p",
@@ -187,10 +200,10 @@ try {
 
   const probe = execFileSync(
     "ffprobe",
-    ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate,duration", "-of", "csv=p=0", out],
+    ["-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height,r_frame_rate,duration", "-of", "compact=p=0", out],
     { encoding: "utf8" }
-  ).trim();
-  console.log(`wrote ${out} (${probe})`);
+  ).trim().replace(/\n/g, " | ");
+  console.log(`wrote ${out} (${probe})${withVo ? " with voiceover" : " silent"}`);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }
