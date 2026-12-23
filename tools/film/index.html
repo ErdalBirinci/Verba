@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verba — Understand more. Switch less.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="bg">
+    <div class="orb" id="orbP"></div>
+    <div class="orb" id="orbV"></div>
+    <div class="orb" id="orbC"></div>
+    <div class="orb" id="orbW"></div>
+  </div>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+
+  <!-- 1 · LOST IN TRANSLATION (0–15) -->
+  <section class="scene" id="sc1" data-start="0" data-end="15">
+    <div id="s1-glyphs" class="glyph-field"></div>
+    <div id="s1-hero">
+      <p class="eyebrow" id="s1-eyebrow">THE WORLD SPEAKS</p>
+      <h1 class="display" id="s1-title"><span class="lm"><span class="li">MANY</span></span> <span class="lm"><span class="li">LANGUAGES.</span></span></h1>
+      <p class="serif" id="s1-sub"><span class="lm"><span class="li grad">Verba helps you understand.</span></span></p>
+    </div>
+    <div class="shot" id="s1-shot" data-srcw="1280" data-srch="800" style="left:0;top:0;width:1080px;height:675px">
+      <div class="shot__win"><img src="../../store/screenshots/07-original-article.png" alt=""></div>
+    </div>
+    <div id="s1-chips"></div>
+    <div id="s1-tiles"></div>
+    <div id="s1-close">
+      <h2 class="display big" id="s1-c1"><span class="lm"><span class="li">LANGUAGE SHOULD <span class="grad">NEVER</span></span></span></h2>
+      <h2 class="display big" id="s1-c2"><span class="lm"><span class="li"><span class="grad2">SLOW YOU DOWN.</span></span></span></h2>
+      <div class="rule" id="s1-crule"></div>
+    </div>
+  </section>
+
+  <!-- 2 · THE FRAGMENTED WORKFLOW (15–30) -->
+  <section class="scene" id="sc2" data-start="15" data-end="30">
+    <div id="s2-glyphs" class="glyph-field"></div>
+    <div class="shot" id="s2-a" data-srcw="1280" data-srch="800" style="left:0;top:0;width:760px;height:475px">
+      <div class="shot__win"><img src="../../store/screenshots/07-original-article.png" alt=""></div>
+    </div>
+    <div class="shot" id="s2-b" data-srcw="1280" data-srch="800" data-crop="398,16,484,776" style="left:0;top:0;width:420px;height:673px">
+      <div class="shot__win"><img src="../../store/screenshots/05-popup.png" alt=""></div>
+    </div>
+    <div id="s2-pills"></div>
+    <div id="s2-chaos"></div>
+    <div id="s2-freeze"></div>
+    <div id="s2-clean">
+      <h2 class="display" id="s2-l1"><span class="lm"><span class="li">LESS SWITCHING.</span></span></h2>
+      <h2 class="display" id="s2-l2"><span class="lm"><span class="li"><span class="grad2">MORE UNDERSTANDING.</span></span></span></h2>
+      <div class="rule" id="s2-rule"></div>
+    </div>
+  </section>
+
+  <!-- 3 · INTRODUCING VERBA (30–45) -->
+  <section class="scene" id="sc3" data-start="30" data-end="45">
+    <div id="s3-ring"></div>
+    <div id="s3-logo">
+      <img id="s3-mark" src="../../landing/assets/logo.svg" alt="">
+      <div id="s3-word"></div>
+      <p id="s3-tag">UNDERSTAND MORE. SWITCH LESS.</p>
+    </div>
+    <div id="s3-copy">
+      <p class="eyebrow grad" id="s3-eyebrow">VERBA</p>
+      <h2 class="headline" id="s3-h1"><span class="lm"><span class="li">UNDERSTAND</span></span> <span class="lm"><span class="li">MORE.</span></span></h2>
+      <h2 class="headline" id="s3-h2"><span class="lm"><span class="li"><span class="grad2">SWITCH LESS.</span></span></span></h2>
+      <p class="sub" id="s3-sub">A free AI translator for Chrome.</p>
+    </div>
+    <div class="shot" id="s3-shot" data-srcw="1280" data-srch="800" style="left:0;top:0;width:1250px;height:781px">
+      <div class="shot__win"><img src="../../store/screenshots/01-hero-card.png" alt=""></div>
+    </div>
+    <div id="s3-keys" class="keys hud"><span class="key" id="s3-k1">Alt</span><span class="plus">+</span><span class="key" id="s3-k2">T</span></div>
+    <div id="s3-cursor" class="cursor"></div>
+  </section>
+
+  <!-- 4 · TRANSLATE WITHOUT INTERRUPTING YOUR READING (45–65) -->
+  <section class="scene" id="sc4" data-start="45" data-end="65">
+    <div class="shot" id="s4-a" data-srcw="1280" data-srch="800" style="left:0;top:0;width:1264px;height:790px">
+      <div class="shot__win"><img src="../../store/screenshots/01-hero-card.png" alt=""></div>
+    </div>
+    <div class="shot" id="s4-b" data-srcw="1280" data-srch="800" style="left:0;top:0;width:1264px;height:790px">
+      <div class="shot__win"><img src="../../store/screenshots/02-hover-tooltip.png" alt=""></div>
+    </div>
+    <div class="shot" id="s4-c" data-srcw="1280" data-srch="800" style="left:0;top:0;width:1264px;height:790px">
+      <div class="shot__win"><img src="../../store/screenshots/03-page-translation.png" alt=""><div class="scan" id="s4-scan"></div></div>
+    </div>
+    <div class="shot" id="s4-d" data-srcw="1280" data-srch="800" style="left:0;top:0;width:1264px;height:790px">
+      <div class="shot__win"><img src="../../store/screenshots/07-original-article.png" alt=""></div>
+    </div>
+    <div id="s4-stopring"></div>
+    <div id="s4-cursor" class="cursor"></div>
+
+    <div class="copy" id="s4-c1">
+      <p class="eyebrow">SELECT · TRANSLATE</p>
+      <h2 class="chapter"><span class="lm"><span class="li">INSTANT</span></span><br><span class="lm"><span class="li"><span class="grad">TRANSLATION.</span></span></span></h2>
+      <div class="keys" id="s4-keys"><span class="key" id="s4-k1">Alt</span><span class="plus">+</span><span class="key" id="s4-k2">T</span></div>
+    </div>
+    <div class="copy" id="s4-c2">
+      <p class="eyebrow">HOVER · DISCOVER</p>
+      <h2 class="chapter"><span class="lm"><span class="li">WORD-LEVEL</span></span><br><span class="lm"><span class="li"><span class="grad2">UNDERSTANDING.</span></span></span></h2>
+      <div class="keys"><span class="key wide" id="s4-ck">Ctrl</span><span class="plus">+</span><span class="key wide">hover</span></div>
+    </div>
+    <div class="copy" id="s4-c3">
+      <p class="eyebrow">WHOLE PAGE · BILINGUAL</p>
+      <h2 class="chapter"><span class="lm"><span class="li">BILINGUAL</span></span><br><span class="lm"><span class="li"><span class="grad">READING.</span></span></span></h2>
+      <p class="sub" id="s4-sub">Stop. Restore. Anytime.</p>
+    </div>
+
+    <div id="s4-trip">
+      <div class="trip-item" id="s4-t1">
+        <p class="trip-label">INSTANT TRANSLATION.</p>
+        <div class="shot" data-srcw="1280" data-srch="800" style="left:0;top:0;width:500px;height:312px;position:relative">
+          <div class="shot__win"><img src="../../store/screenshots/01-hero-card.png" alt=""></div>
+        </div>
+      </div>
+      <div class="trip-item" id="s4-t2">
+        <p class="trip-label">WORD-LEVEL UNDERSTANDING.</p>
+        <div class="shot" data-srcw="1280" data-srch="800" style="left:0;top:0;width:500px;height:312px;position:relative">
+          <div class="shot__win"><img src="../../store/screenshots/02-hover-tooltip.png" alt=""></div>
+        </div>
+      </div>
+      <div class="trip-item" id="s4-t3">
+        <p class="trip-label">BILINGUAL READING.</p>
+        <div class="shot" data-srcw="1280" data-srch="800" style="left:0;top:0;width:500px;height:312px;position:relative">
+          <div class="shot__win"><img src="../../store/screenshots/03-page-translation.png" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · MORE THAN WEB PAGES (65–85) -->
+  <section class="scene" id="sc5" data-start="65" data-end="85">
+    <div class="shot" id="s5-a" data-srcw="1280" data-srch="800" style="left:0;top:0;width:1250px;height:781px">
+      <div class="shot__win"><img src="../../store/screenshots/04-pdf-viewer.png" alt=""></div>
+    </div>
+    <div class="shot" id="s5-b" data-srcw="1280" data-srch="800" style="left:0;top:0;width:1250px;height:781px">
+      <div class="shot__win"><img src="../../store/screenshots/06-document-reader.png" alt=""></div>
+    </div>
+    <div class="shot" id="s5-c" data-srcw="1280" data-srch="800" style="left:0;top:0;width:1250px;height:781px">
+      <div class="shot__win"><img src="../../store/screenshots/08-xlsx-reader.png" alt=""></div>
+    </div>
+    <div class="copy" id="s5-c1">
+      <h2 class="doc-word"><span class="lm"><span class="li">PDF<span class="grad">.</span></span></span></h2>
+      <p class="sub">Page by page. Layout or text.</p>
+    </div>
+    <div class="copy" id="s5-c2">
+      <h2 class="doc-word"><span class="lm"><span class="li">WORD<span class="grad2">.</span></span></span></h2>
+      <p class="sub">Headings, paragraphs, tables.</p>
+    </div>
+    <div class="copy" id="s5-c3">
+      <h2 class="doc-word"><span class="lm"><span class="li">EXCEL<span class="grad">.</span></span></span></h2>
+      <p class="sub">Cells translated in place.</p>
+    </div>
+    <div id="s5-tri">
+      <h2 class="display tri-h" id="s5-t1"><span class="lm"><span class="li">ONE SEAMLESS</span></span></h2>
+      <h2 class="display tri-h" id="s5-t2"><span class="lm"><span class="li"><span class="grad2">EXPERIENCE.</span></span></span></h2>
+      <div id="s5-tiles">
+        <div class="tri-tile" id="s5-p1">
+          <p>PDF</p>
+          <div class="shot" data-srcw="1280" data-srch="800" style="left:0;top:0;width:440px;height:275px;position:relative">
+            <div class="shot__win"><img src="../../store/screenshots/04-pdf-viewer.png" alt=""></div>
+          </div>
+        </div>
+        <div class="tri-tile" id="s5-p2">
+          <p>WORD</p>
+          <div class="shot" data-srcw="1280" data-srch="800" style="left:0;top:0;width:440px;height:275px;position:relative">
+            <div class="shot__win"><img src="../../store/screenshots/06-document-reader.png" alt=""></div>
+          </div>
+        </div>
+        <div class="tri-tile" id="s5-p3">
+          <p>EXCEL</p>
+          <div class="shot" data-srcw="1280" data-srch="800" style="left:0;top:0;width:440px;height:275px;position:relative">
+            <div class="shot__win"><img src="../../store/screenshots/08-xlsx-reader.png" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · YOUR TRANSLATION. YOUR CHOICE. (85–100) -->
+  <section class="scene" id="sc6" data-start="85" data-end="100">
+    <div id="s6-cols"></div>
+    <div class="shot" id="s6-popup" data-srcw="1280" data-srch="800" data-crop="398,16,484,776" style="left:0;top:0;width:480px;height:768px">
+      <div class="shot__win"><img src="../../store/screenshots/05-popup.png" alt=""></div>
+      <div id="s6-spots"><i class="spot"></i><i class="spot"></i><i class="spot"></i></div>
+    </div>
+    <div class="copy" id="s6-c1">
+      <p class="eyebrow">ENGINES</p>
+      <h2 class="chapter big"><span class="lm"><span class="li">MULTIPLE</span></span><br><span class="lm"><span class="li"><span class="grad">ENGINES.</span></span></span></h2>
+      <ul class="engine-list" id="s6-list">
+        <li id="s6-e1"><i></i>ON-DEVICE</li>
+        <li id="s6-e2"><i></i>FREE API</li>
+        <li id="s6-e3"><i></i>AI ENGINES</li>
+      </ul>
+    </div>
+    <div id="s6-lang">
+      <p class="eyebrow">LANGUAGE SUPPORT</p>
+      <div class="lang-lock"><span class="lang-68 grad2">68</span><span class="lang-word">LANGUAGES.</span></div>
+      <p class="sub" id="s6-l-sub">Automatic detection. Right-to-left ready.</p>
+    </div>
+    <div id="s6-choice">
+      <h2 class="display huge"><span class="lm"><span class="li">YOUR</span></span> <span class="lm"><span class="li"><span class="grad">CHOICE.</span></span></span></h2>
+      <p class="sub" id="s6-y-sub">On-device · Free API · AI engines</p>
+      <p class="sub dim" id="s6-y-sub2">Groq · Gemini · OpenRouter</p>
+      <div class="rule" id="s6-rule"></div>
+    </div>
+  </section>
+
+  <!-- 7 · PRIVACY AND SIMPLICITY (100–112) -->
+  <section class="scene" id="sc7" data-start="100" data-end="112">
+    <div id="s7-chips"></div>
+    <div id="s7-intro">
+      <p class="eyebrow">PRIVACY BY DESIGN</p>
+      <h2 class="s7-big" id="s7-i1"><span class="lm"><span class="li">Designed with</span></span></h2>
+      <h2 class="s7-big serif" id="s7-i2"><span class="lm"><span class="li grad">privacy in mind.</span></span></h2>
+    </div>
+    <div id="s7-list">
+      <p class="s7-row" id="s7-r1"><span class="s7-bar"></span>No accounts.</p>
+      <p class="s7-row" id="s7-r2"><span class="s7-bar"></span>No sign-ups.</p>
+      <p class="s7-row" id="s7-r3"><span class="s7-bar"></span>No analytics.</p>
+      <p class="s7-row" id="s7-r4"><span class="s7-bar"></span>No tracking.</p>
+      <p class="s7-row" id="s7-r5"><span class="s7-bar"></span><span class="txt grad2">No distractions.</span></p>
+    </div>
+    <div class="shot" id="s7-popup" data-srcw="1280" data-srch="800" data-crop="398,16,484,776" style="left:0;top:0;width:430px;height:688px">
+      <div class="shot__win"><img src="../../store/screenshots/05-popup.png" alt=""></div>
+    </div>
+  </section>
+
+  <!-- 8 · FINAL BRAND REVEAL (112–120) -->
+  <section class="scene" id="sc8" data-start="112" data-end="120">
+    <div id="s8-glyphs" class="glyph-field"></div>
+    <div id="s8-flash"></div>
+    <div id="s8-lock">
+      <img id="s8-mark" src="../../landing/assets/logo.svg" alt="">
+      <div id="s8-word"></div>
+      <p id="s8-tag">UNDERSTAND MORE. SWITCH LESS.</p>
+      <div class="rule" id="s8-rule"></div>
+      <p id="s8-url">https://erdalbirinci.github.io/Verba/</p>
+    </div>
+  </section>
+
+  <div id="bug"><img src="../../landing/assets/logo.svg" alt=""><span>Verba</span></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="black"></div>
+</div>
+<script type="module" src="film.js"></script>
+</body>
+</html>

@@ -84,6 +84,9 @@ store listing uses.
 
 The hover tooltip on one word, with the modifier held. This frame is held in reserve for a later store update.
 
+Two more real frames, `07-original-article.png` (the untranslated article) and `08-xlsx-reader.png` (an Excel workbook
+translated in the reader), are used only by the launch film.
+
 ## Engines
 
 | Engine | What it is | Needs | Where the text goes |
@@ -160,9 +163,11 @@ Chrome's built-in PDF viewer is a browser-internal page and cannot be scripted.
 │   └── download/verba-1.2.7.zip
 ├── store/
 │   ├── listing.md             copy-paste store sheet: descriptions, permissions, frames
-│   ├── screenshots/           01…06, all 1280×800
-│   └── promo/                 tiles: small 440×280, marquee 1400×560, LinkedIn card
+│   ├── screenshots/           01…06 store frames + 07–08 film frames, all 1280×800
+│   ├── promo/                 tiles: small 440×280, marquee 1400×560, LinkedIn card, 30 s clip
+│   └── film/                  launch film: 120 s 4K video, voiceover, score, credits, script
 ├── tools/                     build, test, screenshot and promo scripts
+│   └── film/                  launch-film page (HTML/CSS/JS) and score synthesiser
 └── .github/workflows/         checks.yml, pages.yml
 ```
 
@@ -195,7 +200,10 @@ Requirements: Node 18+ (CI uses 20) and Chrome 116+. There are no npm dependenci
 | `node tools/screenshots.mjs pdf --engine ondevice --ext <unzipped build>` | Takes one frame from the package that ships. Options: `--engine ondevice`, `--ext <dir>`, `--pdf <url>`. |
 | `node tools/store-images.mjs` | Lists the icon, the five screenshots and both promo tiles, and checks each against the store's image rules. |
 | `node tools/promo.mjs` | Draws the store promo tiles, `store/promo/small-verba-440x280.png` and `store/promo/marquee-verba-1400x560.png`, with the landing colours and fonts. Needs Chrome. |
-| `node tools/video.mjs` | Builds `store/promo/verba-linkedin-30s.mp4`: a 30 s, 1920×1080, 30 fps promo clip from the store screenshots with on-screen English captions. Muxes the English voiceover track `store/promo/verba-linkedin-30s-en.mp3` when it exists and lays a quiet synthesised music bed under it; the narration lines sit at the top of the script. Needs ffmpeg and the Windows Segoe UI fonts. |
+| `node tools/video.mjs` | Builds `store/promo/verba-linkedin-30s.mp4`: a 30 s, 1920×1080, 30 fps promo clip from the store screenshots with on-screen English captions. Muxes the English voiceover track `store/promo/verba-linkedin-30s-en.mp3` when it exists and lays a quiet synthesised music bed under it; the narration lines sit at the top of the script. Needs ffmpeg and the Windows Segoe UI fonts. The landing hero plays a copy of this clip: a default build also copies it to `landing/assets/verba-promo.mp4` and redraws `verba-promo-poster.jpg` from the frame at 1.2 s. Update `landing/assets/verba-promo.vtt` by hand when the narration changes. |
+| `node tools/film-captures.mjs` | Takes the two extra launch-film frames: `07-original-article.png` (the untranslated article) and `08-xlsx-reader.png` (the Excel reader). Drives Chrome like `screenshots.mjs`; the xlsx frame uses MyMemory. |
+| `node tools/film-audio.mjs` | Builds the launch-film audio: narration segments in `store/film/voice/` via `edge-tts` 7.4+ (`en-US-AndrewNeural`; set `EDGE_TTS` if the binary lives elsewhere), the synthesised score and sound design from `tools/film/score.mjs` (no samples), then `store/film/verba-launch-film-voiceover-en.mp3`, `verba-launch-film-music.mp3` and `voiceover-script.md`. Needs ffmpeg. |
+| `node tools/film.mjs` | Renders the 120 s launch film `store/film/verba-launch-film-120s.mp4`: 3840×2160, 24 fps, H.264 + AAC 320k, 16:9, American English narration, no subtitles or counters. Calls `film-audio.mjs`, drives `tools/film/index.html` frame by frame in headless Chrome and muxes the mix. `--stills "3,31.3"` writes 1920×1080 review stills. Needs Chrome, ffmpeg and Node 20+. Credits and licences: `store/film/LICENSING.md`. |
 | `node tools/make-icons.mjs` | Regenerates the icon set from the source mark. |
 
 The screenshot tool drives the real extension over the DevTools pipe. Branded Chrome ignores `--load-extension`,
