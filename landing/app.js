@@ -13,34 +13,6 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   /* ---------------------------------------------------------------- *
-   * Hero promo film
-   * ---------------------------------------------------------------- */
-
-  const promo = $("#promo-video");
-  if (promo) {
-    // The clip loops muted. Visitors who ask for less motion get the poster
-    // frame until they press play.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) promo.pause();
-
-    // Native cues are sized from the clip height and land on the scenes' own
-    // captions, so the track runs hidden and its active cue prints in the strip
-    // under the picture. If a visitor turns captions on in the player (for
-    // fullscreen), the strip steps aside; turning them off brings it back.
-    const track = promo.textTracks[0];
-    const sub = $("#promo-sub");
-    if (track && sub) {
-      const paint = () => {
-        if (track.mode === "disabled") track.mode = "hidden";
-        const cue = track.mode === "hidden" && track.activeCues && track.activeCues[0];
-        sub.textContent = cue ? cue.text : "";
-      };
-      track.mode = "hidden";
-      promo.textTracks.addEventListener("change", paint);
-      track.addEventListener("cuechange", paint);
-    }
-  }
-
-  /* ---------------------------------------------------------------- *
    * Scroll reveal
    * ---------------------------------------------------------------- */
 

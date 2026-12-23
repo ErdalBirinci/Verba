@@ -135,27 +135,31 @@
             <video
               class="promo__video"
               id="promo-video"
-              src="assets/verba-promo.mp4"
-              poster="assets/verba-promo-poster.jpg"
-              width="1280"
-              height="720"
-              muted
-              autoplay
-              loop
-              playsinline
+              src="assets/verba-film.mp4"
+              poster="assets/verba-film-poster.jpg"
+              width="1920"
+              height="1080"
               controls
+              playsinline
               preload="metadata"
-              aria-label="Verba in 30 seconds: read anything in your language"
+              aria-label="Verba launch film: understand more, switch less. Two minutes."
             >
-              <track kind="captions" src="assets/verba-promo.vtt" srclang="en" label="English" />
-              Your browser cannot play this video. Download Verba from the button above instead.
+              Your browser cannot play this video. <a href="assets/verba-film.mp4" download>Download the film</a> instead.
             </video>
-            <p class="promo__sub" id="promo-sub"></p>
           </div>
           <figcaption class="promo__caption">
-            <span class="promo__badge">30-second tour</span>
-            <span>Muted, captioned. Every scene is a real screen from the extension.</span>
+            <span class="promo__badge">The film · 2 minutes</span>
+            <span>Sound on. Every scene is a real screen from the extension.</span>
           </figcaption>
+          <div class="promo__foot">
+            <a class="btn btn--ghost" href="assets/verba-film.mp4" download="verba-launch-film-1080p.mp4">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" /><path d="m6.5 10.5 5.5 5.5 5.5-5.5" /><path d="M4 20h16" />
+              </svg>
+              Download the film
+            </a>
+            <p class="promo__meta">2:00 · 1080p MP4 · 29 MB · American English narration</p>
+          </div>
         </figure>
       </header>
 
@@ -400,44 +404,6 @@
               <li><span aria-hidden="true">✓</span> Preferences sync across Chrome profiles; API keys never leave this device</li>
             </ul>
           </article>
-        </div>
-      </section>
-
-      <section class="section film" id="film">
-        <div class="section__head" data-reveal>
-          <p class="eyebrow">The film</p>
-          <h2>Two minutes. Understand more, switch less.</h2>
-          <p class="section__lede">
-            A short cinematic tour of Verba at work: real pages, real documents, real translations. Turn the sound
-            on.
-          </p>
-        </div>
-
-        <figure class="film__frame" data-reveal>
-          <video
-            class="film__video"
-            id="film-video"
-            src="assets/verba-film.mp4"
-            poster="assets/verba-film-poster.jpg"
-            width="1920"
-            height="1080"
-            controls
-            playsinline
-            preload="metadata"
-            aria-label="Verba launch film: understand more, switch less. Two minutes."
-          >
-            Your browser cannot play this video. <a href="assets/verba-film.mp4" download>Download the film</a> instead.
-          </video>
-        </figure>
-
-        <div class="film__foot" data-reveal>
-          <a class="btn btn--ghost" href="assets/verba-film.mp4" download="verba-launch-film-1080p.mp4">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12" /><path d="m6.5 10.5 5.5 5.5 5.5-5.5" /><path d="M4 20h16" />
-            </svg>
-            Download the film
-          </a>
-          <p class="film__meta">2:00 · 1080p MP4 · 29 MB · American English narration</p>
         </div>
       </section>
 

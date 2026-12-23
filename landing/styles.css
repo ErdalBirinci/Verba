@@ -447,26 +447,6 @@ code {
   background: #08060f;
 }
 
-.promo__video::cue {
-  background: rgba(8, 6, 15, 0.85);
-  color: #f5f2fc;
-}
-
-.promo__sub {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Two lines of room, so a longer cue never shifts the caption below. */
-  min-height: calc(3em + 19px);
-  padding: 9px 18px 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  background: #080610;
-  color: #d9d4ef;
-  font-size: clamp(12px, 1.05vw, 14.5px);
-  line-height: 1.5;
-  text-align: center;
-}
-
 .promo__caption {
   display: flex;
   flex-wrap: wrap;
@@ -490,6 +470,21 @@ code {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.promo__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  margin-top: 16px;
+}
+
+.promo__meta {
+  color: var(--dim);
+  font-size: 12px;
+  text-align: center;
 }
 
 /* Browser mock */
@@ -1260,43 +1255,6 @@ code {
   color: #86efac;
   font-weight: 700;
   line-height: 1.4;
-}
-
-/* ---------------------------------------------------------------- *
- * Film
- * ---------------------------------------------------------------- */
-
-.film__frame {
-  max-width: 980px;
-  margin: 0 auto;
-  border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: linear-gradient(180deg, #110e1d, #080610);
-  box-shadow: 0 50px 110px -60px #000, 0 0 0 1px rgba(255, 255, 255, 0.03),
-    0 24px 70px -46px rgba(139, 92, 246, 0.75);
-  overflow: hidden;
-}
-
-.film__video {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #08060f;
-}
-
-.film__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 18px;
-  margin-top: 20px;
-}
-
-.film__meta {
-  color: var(--dim);
-  font-size: 12px;
-  text-align: center;
 }
 
 /* ---------------------------------------------------------------- *
