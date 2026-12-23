@@ -16,39 +16,27 @@
    * Hero promo film
    * ---------------------------------------------------------------- */
 
-  // The hero clip loops muted. Visitors who ask for less motion get the
-  // poster frame until they press play.
   const promo = $("#promo-video");
   if (promo) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      promo.removeAttribute("autoplay");
-      promo.pause();
-    }
+    // The clip loops muted. Visitors who ask for less motion get the poster
+    // frame until they press play.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) promo.pause();
 
-    // Subtitles print in a strip under the picture, because the browser sizes
-    // native cues from the clip height and they turn tiny in a small frame.
-    // The track stays in hidden mode so the player's CC button can still
-    // bring native captions back, for fullscreen; the strip then steps aside.
+    // Native cues are sized from the clip height and land on the scenes' own
+    // captions, so the track runs hidden and its active cue prints in the strip
+    // under the picture. If a visitor turns captions on in the player (for
+    // fullscreen), the strip steps aside; turning them off brings it back.
     const track = promo.textTracks[0];
     const sub = $("#promo-sub");
-    const paintSub = () => {
-      if (!track || !sub) return;
-      if (track.mode === "showing") {
-        if (sub.textContent) sub.textContent = "";
-        return;
-      }
+    if (track && sub) {
+      const paint = () => {
+        if (track.mode === "disabled") track.mode = "hidden";
+        const cue = track.mode === "hidden" && track.activeCues && track.activeCues[0];
+        sub.textContent = cue ? cue.text : "";
+      };
       track.mode = "hidden";
-      const cue = track.activeCues && track.activeCues[0];
-      const next = cue ? cue.text : "";
-      if (sub.textContent !== next) sub.textContent = next;
-    };
-    if (track) {
-      // The markup marks the track as default so it exists for the CC button.
-      // Start it hidden and let paintSub print the cues in the strip instead.
-      track.mode = "hidden";
-      track.addEventListener("cuechange", paintSub);
-      promo.addEventListener("timeupdate", paintSub);
-      paintSub();
+      promo.textTracks.addEventListener("change", paint);
+      track.addEventListener("cuechange", paint);
     }
   }
 

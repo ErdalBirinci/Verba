@@ -11,15 +11,23 @@
 // Under the voice sits a quiet bed of synthesised sine pads (no samples, so no
 // licence to track). The chords are Am, F, C, G, Am, F, one every 5 s, mixed at
 // -33 LUFS so the voice stays about 17 LU above the music.
+// After the default output is written, the script copies it to
+// landing/assets/verba-promo.mp4 and redraws landing/assets/verba-promo-poster.jpg
+// from the frame at 1.2 s, so the site copy never differs from store/promo.
 // Usage: node tools/video.mjs [out.mp4]
 
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync, existsSync, copyFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const out = resolve(process.argv[2] ?? join(root, "store/promo/verba-linkedin-30s.mp4"));
+const defaultOut = resolve(root, "store/promo/verba-linkedin-30s.mp4");
+const out = resolve(process.argv[2] ?? defaultOut);
+const landingAssets = join(root, "landing/assets");
+const landingClip = join(landingAssets, "verba-promo.mp4");
+const landingPoster = join(landingAssets, "verba-promo-poster.jpg");
+const POSTER_AT = 1.2;
 
 const BOLD = "C:/Windows/Fonts/segoeuib.ttf";
 const REG = "C:/Windows/Fonts/segoeui.ttf";
@@ -253,6 +261,15 @@ try {
     { encoding: "utf8" }
   ).trim().replace(/\n/g, " | ");
   console.log(`wrote ${out} (${probe})${withVo ? " with voiceover and music bed" : " silent"}`);
+
+  // The landing hero plays the same clip. Refresh its copy and poster on every
+  // default build so the two files cannot drift apart. Skip a custom output.
+  if (out === defaultOut) {
+    mkdirSync(landingAssets, { recursive: true });
+    copyFileSync(out, landingClip);
+    ff(["-ss", String(POSTER_AT), "-i", out, "-frames:v", "1", "-vf", "scale=1280:720:flags=lanczos", "-q:v", "3", landingPoster]);
+    console.log(`synced ${landingClip} and ${landingPoster}`);
+  }
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

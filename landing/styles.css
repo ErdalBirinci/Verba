@@ -444,7 +444,6 @@ code {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   background: #08060f;
 }
 
@@ -457,13 +456,14 @@ code {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(2 * 1.45em + 19px);
+  /* Two lines of room, so a longer cue never shifts the caption below. */
+  min-height: calc(3em + 19px);
   padding: 9px 18px 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   background: #080610;
   color: #d9d4ef;
   font-size: clamp(12px, 1.05vw, 14.5px);
-  line-height: 1.45;
+  line-height: 1.5;
   text-align: center;
 }
 
@@ -2036,8 +2036,7 @@ code {
   .btn,
   .browser,
   .card,
-  .engine-card,
-  .promo__frame {
+  .engine-card {
     transition: none;
   }
 
