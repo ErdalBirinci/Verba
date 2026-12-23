@@ -71,7 +71,11 @@ node tools/film-captures.mjs     # refresh 07-original-article.png and 08-xlsx-r
 node tools/film-audio.mjs        # narration, score, sound design, stems (needs edge-tts 7.4+)
 node tools/film.mjs              # 4K render + mux -> store/film/verba-launch-film-120s.mp4
 node tools/film.mjs --stills "3,31.3,47.8"   # review stills at 1920×1080
+node tools/film.mjs --web        # rebuild landing/assets/verba-film.mp4 (1080p, 29 MB) + poster from the master
 ```
+
+The landing page plays the 1080p web copy, not the 4K master: GitHub Pages does not resolve Git LFS
+objects. The poster is the frame at 37.1 s.
 
 Visual timeline: `tools/film/index.html`, `film.css`, `film.js`. No subtitles, captions, slide numbers or
 counters appear in the film; only the brief's short marketing lines, the product interface and the logo.

@@ -4,6 +4,7 @@
  *   node tools/film.mjs                       full render (4K UHD, 24 fps) + audio mux
  *   node tools/film.mjs --stills "3,31.3,47.8"  PNG stills at 1920×1080 for review
  *   node tools/film.mjs --stills "30.8" --out ./some/dir
+ *   node tools/film.mjs --web                 rebuild only the landing copy and poster
  *
  * Visuals: tools/film/index.html (real screenshots from store/screenshots/ and the
  * official logo), driven frame by frame through window.__seek(t) in headless Chrome
@@ -12,18 +13,25 @@
  * verba-launch-film-music.mp3 and the mixed WAV used for the mux.
  *
  * Final file: store/film/verba-launch-film-120s.mp4
+ * Landing copy: landing/assets/verba-film.mp4 (1080p, 8-bit H.264 + AAC) and
+ * landing/assets/verba-film-poster.jpg. GitHub Pages does not serve Git LFS
+ * objects, so the page gets its own smaller copy. A default render refreshes
+ * both files; `--web` does only that from an existing master.
  * Needs: Chrome 116+, ffmpeg/ffprobe on PATH, Node 20+.
  */
 import { spawn, execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, normalize, resolve } from "node:path";
 import { once } from "node:events";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const FILM_OUT = resolve(ROOT, "store/film/verba-launch-film-120s.mp4");
+const WEB_OUT = resolve(ROOT, "landing/assets/verba-film.mp4");
+const POSTER_OUT = resolve(ROOT, "landing/assets/verba-film-poster.jpg");
+const POSTER_AT = 37.1;
 const FPS = 24, DURATION = 120, FRAMES = FPS * DURATION;
 const W = 1920, H = 1080;
 const ARGS = process.argv.slice(2);
@@ -54,6 +62,29 @@ const TYPES = {
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml",
   ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".wav": "audio/wav",
 };
+function ffmpeg(args) {
+  execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", ...args], { stdio: "inherit" });
+}
+
+// The landing page is served by GitHub Pages, which does not resolve Git LFS
+// pointers. Give it a 1080p H.264 copy it can stream and offer as a download,
+// plus a poster from the film. The 4K master stays in store/film/.
+function writeLandingCopy(master) {
+  mkdirSync(resolve(WEB_OUT, ".."), { recursive: true });
+  ffmpeg(["-i", master, "-vf", "scale=1920:1080:flags=lanczos",
+    "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-pix_fmt", "yuv420p", "-r", String(FPS), "-g", "48",
+    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", WEB_OUT]);
+  ffmpeg(["-ss", String(POSTER_AT), "-i", master, "-frames:v", "1", "-vf", "scale=1280:720:flags=lanczos", "-q:v", "3", POSTER_OUT]);
+  const mb = (statSync(WEB_OUT).size / 1048576).toFixed(1);
+  console.log(`[film] landing copy ${WEB_OUT} (${mb} MB) and poster ${POSTER_OUT} (frame at ${POSTER_AT} s)`);
+}
+
+if (ARGS.includes("--web")) {
+  if (!existsSync(FILM_OUT)) { console.error(`[film] missing master: ${FILM_OUT}`); process.exit(1); }
+  writeLandingCopy(FILM_OUT);
+  process.exit(0);
+}
+
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
@@ -126,9 +157,6 @@ fromChrome.on("data", (chunk) => {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const note = (text) => console.log(`[film] ${text}`);
 
-function ffmpeg(args) {
-  execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", ...args], { stdio: "inherit" });
-}
 function probeDuration(file) {
   return execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" }).trim();
 }
@@ -271,6 +299,7 @@ try {
       const parts = pj.streams.map((s) => s.codec_type === "video" ? `video ${s.codec_name} ${s.width}x${s.height} ${s.r_frame_rate}` : `audio ${s.codec_name} ${s.channels}ch ${s.sample_rate}Hz`);
       note(`wrote ${OUT}`);
       note(`${Number(pj.format.duration).toFixed(2)} s, ${(Number(pj.format.size) / 1048576).toFixed(1)} MB, ${parts.join(" + ")}`);
+      if (OUT === FILM_OUT) writeLandingCopy(FILM_OUT);
     } finally {
       rmSync(work, { recursive: true, force: true });
     }

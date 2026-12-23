@@ -18,6 +18,9 @@ const TYPES = {
   ".ico": "image/x-icon",
   ".zip": "application/zip",
   ".woff2": "font/woff2",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".vtt": "text/vtt; charset=utf-8",
 };
 
 createServer(async (request, response) => {
@@ -34,10 +37,33 @@ createServer(async (request, response) => {
     }
 
     const body = await readFile(filePath);
-    response.writeHead(200, {
-      "Content-Type": TYPES[extname(filePath).toLowerCase()] ?? "application/octet-stream",
-      "Cache-Control": "no-store",
-    });
+    const type = TYPES[extname(filePath).toLowerCase()] ?? "application/octet-stream";
+
+    // Byte ranges let the browser's video player start and seek without
+    // downloading the whole clip first. GitHub Pages does this in production.
+    const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? "");
+    if (range && (range[1] || range[2])) {
+      const size = body.length;
+      const start = Math.max(0, range[1] ? Number(range[1]) : size - Number(range[2]));
+      const end = Math.min(size - 1, range[1] && range[2] ? Number(range[2]) : size - 1);
+      if (start > end) {
+        response.writeHead(416, { "Content-Range": `bytes */${size}` });
+        response.end();
+        return;
+      }
+      const chunk = body.subarray(start, end + 1);
+      response.writeHead(206, {
+        "Content-Type": type,
+        "Content-Range": `bytes ${start}-${end}/${size}`,
+        "Accept-Ranges": "bytes",
+        "Content-Length": chunk.length,
+        "Cache-Control": "no-store",
+      });
+      response.end(chunk);
+      return;
+    }
+
+    response.writeHead(200, { "Content-Type": type, "Accept-Ranges": "bytes", "Cache-Control": "no-store" });
     response.end(body);
   } catch {
     response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
